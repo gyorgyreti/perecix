@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-title-en="Perecix Safe: Your passwords at hand. Locked.">Perecix Safe: A jelszavaid kéznél. Lezárva.</title>
-<meta name="description" content="A jelszavaid kéznél. Lezárva. Jelszókezelő, amely a képernyő szélén vár. Egy mozdulat, és nálad van a jelszó.">
+<title data-title-en="Perecix Safe: Never click “Forgot password” again.">Perecix Safe: Soha többé „elfelejtett jelszó”.</title>
+<meta name="description" content="Soha többé „elfelejtett jelszó”. Egyetlen mesterjelszót jegyzel meg. A többi ott vár a képernyő szélén, titkosítva, egyetlen mozdulatra tőled.">
 <meta property="og:title" content="Perecix Safe">
-<meta property="og:description" content="A jelszavaid kéznél. Lezárva.">
+<meta property="og:description" content="Soha többé „elfelejtett jelszó”.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-safe-512.png">
 <link rel="icon" href="../icon/perecix-safe.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
@@ -24,19 +24,20 @@
   <div>
     <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
     <h1>Safe</h1>
-    <p><span data-hu>A jelszavaid kéznél. Lezárva.</span><span data-en>Your passwords at hand. Locked.</span></p>
-    <p class="d"><span data-hu>Jelszókezelő, amely a képernyő szélén vár. Egy mozdulat, és nálad van a jelszó.</span><span data-en>A password manager that waits at the edge of your screen. One move and you have the password.</span></p>
+    <p><span data-hu>Soha többé „elfelejtett jelszó”.</span><span data-en>Never click “Forgot password” again.</span></p>
+    <p class="d"><span data-hu>Egyetlen mesterjelszót jegyzel meg. A többi ott vár a képernyő szélén, titkosítva, egyetlen mozdulatra tőled.</span><span data-en>You remember one master password. The rest wait at the edge of your screen, encrypted, one move away.</span></p>
     <ol class="story">
-      <li><button type="button" data-s="default"><span data-hu>Zárva, a helyén.</span><span data-en>Locked, in its place.</span></button></li>
+      <li><button type="button" data-s="default"><span data-hu>Zárva. Csak neked nyílik.</span><span data-en>Locked. It opens only for you.</span></button></li>
       <li><button type="button" data-s="error"><span data-hu>Az egyik jelszavad kiszivárgott.</span><span data-en>One of your passwords has leaked.</span></button></li>
-      <li><button type="button" data-s="ok"><span data-hu>Lecserélted. Újra biztonságos.</span><span data-en>You changed it. Safe again.</span></button></li>
+      <li><button type="button" data-s="ok"><span data-hu>Lecserélted. Alhatsz nyugodtan.</span><span data-en>You changed it. Sleep well.</span></button></li>
     </ol>
     <p class="fine"><span data-hu>Windows, macOS, Android.</span><span data-en>Windows, macOS, Android.</span></p>
   </div>
 </section>
+
 <section class="block">
-  <h3><span data-hu>Ott van a szélén. Ennyi.</span><span data-en>It is right there at the edge. That is all.</span></h3>
-  <p><span data-hu>Vidd az egeret a jobb szélen lévő fülre, vagy koppints rá. Ezek kitalált fiókok, a gombok itt nem másolnak semmit.</span><span data-en>Move the mouse to the tab on the right edge, or tap it. These accounts are made up and the buttons here copy nothing.</span></p>
+  <h3><span data-hu>Egér oda. Kattintás. Kész.</span><span data-en>Hover. Click. Done.</span></h3>
+  <p><span data-hu>Nem nyitsz meg semmit, nem keresgélsz. Próbáld ki: vidd az egeret a jobb szélen lévő fülre, vagy koppints rá. (A fiókok kitaláltak, a gombok itt nem másolnak.)</span><span data-en>Nothing to open, nothing to look for. Try it: move the mouse to the tab on the right edge, or tap it. (The accounts are made up and the buttons here copy nothing.)</span></p>
   <div class="demo screen" id="screen"><div class="win"><span data-hu>Épp dolgozol valamin.</span><span data-en>You are in the middle of something.</span></div><button type="button" class="tab" id="tab" aria-expanded="false" aria-controls="panel" aria-label="Safe"></button><div class="panel" id="panel"><div><span><span data-hu>Levelezés</span><span data-en>Mail</span><small>anna@example.com</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div><div><span><span data-hu>Bank</span><span data-en>Bank</span><small>anna.minta</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div><div><span><span data-hu>Filmek</span><span data-en>Movies</span><small>anna@example.com</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div><div><span><span data-hu>Könyvtár</span><span data-en>Library</span><small>10482</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div></div></div>
 <script>addEventListener('DOMContentLoaded',()=>{const s=$('screen'),t=$('tab'),p=$('panel');let timer,pinned=false;const open=o=>{clearTimeout(timer);s.classList.toggle('open',o);t.setAttribute('aria-expanded',o)};
 [t,p].forEach(e=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&open(true));e.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse'&&!pinned)timer=setTimeout(()=>open(false),250)})});
@@ -44,19 +45,20 @@ t.onclick=()=>{pinned=!pinned;open(pinned)};s.addEventListener('keydown',e=>{if(
 p.querySelectorAll('[data-copy]').forEach(b=>{const h=b.innerHTML;b.onclick=()=>{b.classList.add('done');b.innerHTML='<span data-hu>Kész</span><span data-en>Done</span>';setTimeout(()=>{b.classList.remove('done');b.innerHTML=h},1500)}})})</script>
 </section>
 <section class="block">
-  <h3><span data-hu>Amiben erős</span><span data-en>What it is good at</span></h3>
+  <h3><span data-hu>Amiért rábízhatod</span><span data-en>Why you can trust it</span></h3>
   <dl>
-    <div><dt><span data-hu>Mindig egy mozdulatra</span><span data-en>Always one move away</span></dt><dd><span data-hu>Nem kell ablakot keresned vagy appot váltanod. A fül bármelyik monitor bármelyik szélén ülhet.</span><span data-en>No window to find, no app to switch to. The tab can sit on any edge of any monitor.</span></dd></div>
-    <div><dt><span data-hu>Nálunk nincs belőle semmi</span><span data-en>We hold none of it</span></dt><dd><span data-hu>Nincs Perecix-fiók és nincs Perecix-szerver. A széf titkosítva megy a saját Google Drive-od rejtett mappájába.</span><span data-en>There is no Perecix account and no Perecix server. The vault goes encrypted into a hidden folder of your own Google Drive.</span></dd></div>
-    <div><dt><span data-hu>Komoly titkosítás</span><span data-en>Serious encryption</span></dt><dd><span data-hu>Argon2id a mesterjelszóhoz, XChaCha20-Poly1305 a tartalomhoz. A mesterjelszó nem hagyja el a gépedet.</span><span data-en>Argon2id for the master password, XChaCha20-Poly1305 for the content. The master password never leaves your machine.</span></dd></div>
-    <div><dt><span data-hu>Szól, ha baj van</span><span data-en>Tells you when something is wrong</span></dt><dd><span data-hu>Megmutatja a gyenge, ismételt, lejárt és kiszivárgott jelszavakat.</span><span data-en>It shows weak, repeated, expired and leaked passwords.</span></dd></div>
-    <div><dt><span data-hu>Nem felejti ott a vágólapon</span><span data-en>Leaves nothing in the clipboard history</span></dt><dd><span data-hu>A másolt jelszó kimarad a Windows vágólap-előzményeiből, és kérésre magától törlődik.</span><span data-en>A copied password stays out of the Windows clipboard history, and can clear itself.</span></dd></div>
-    <div><dt><span data-hu>Könnyű átköltözni</span><span data-en>Easy to move in</span></dt><dd><span data-hu>KeePass, Bitwarden, 1Password, LastPass, Chrome, Edge és Firefox jelszavait is beolvassa.</span><span data-en>It reads passwords from KeePass, Bitwarden, 1Password, LastPass, Chrome, Edge and Firefox.</span></dd></div>
+    <div><dt><span data-hu>Be is lép helyetted</span><span data-en>Signs in for you</span></dt><dd><span data-hu>A Chrome-bővítmény kitölti a nevet, a jelszót és a kétlépcsős kódot. Ha kéred, a belépés gombot is megnyomja.</span><span data-en>The Chrome extension fills in the name, the password and the two-step code. If you ask it to, it presses the sign-in button too.</span></dd></div>
+    <div><dt><span data-hu>Az adathalásznak nem ad semmit</span><span data-en>Gives phishers nothing</span></dt><dd><span data-hu>Csak azon a címen tölt ki, amelyet megadtál. A megtévesztésig hasonló hamis oldalon üresen marad a mező.</span><span data-en>It fills in only at the address you gave. On a fake page that looks just like the real one, the box stays empty.</span></dd></div>
+    <div><dt><span data-hu>Mi sem látjuk</span><span data-en>Not even we can see it</span></dt><dd><span data-hu>Nálunk nincs fiókod, és nincs szerverünk, ahol a jelszavaid lennének. A széfed titkosítva utazik a gépeid között, a saját Google Drive-odon át.</span><span data-en>You have no account with us, and we have no server holding your passwords. Your vault travels between your machines encrypted, through your own Google Drive.</span></dd></div>
+    <div><dt><span data-hu>Megmutatja a gyenge pontokat</span><span data-en>Shows your weak spots</span></dt><dd><span data-hu>Pillanatok alatt látod, melyik jelszavad gyenge, ismétlődő, lejárt vagy kiszivárgott. Az új, erős jelszót meg is írja helyetted.</span><span data-en>See at a glance which passwords are weak, repeated, expired or leaked. It writes the strong new one for you as well.</span></dd></div>
+    <div><dt><span data-hu>Ujjlenyomat, és nyitva</span><span data-en>Fingerprint, and it is open</span></dt><dd><span data-hu>Windows Hello, Touch ID vagy az androidos ujjlenyomatod. A mesterjelszót csak időnként kéri el.</span><span data-en>Windows Hello, Touch ID or your fingerprint on Android. It asks for the master password only now and then.</span></dd></div>
+    <div><dt><span data-hu>Nem kell elölről kezdened</span><span data-en>No starting from scratch</span></dt><dd><span data-hu>KeePass, Bitwarden, 1Password, LastPass, Chrome, Edge, Firefox: a régi jelszavaid jönnek veled.</span><span data-en>KeePass, Bitwarden, 1Password, LastPass, Chrome, Edge, Firefox: your old passwords come with you.</span></dd></div>
+    <div><dt><span data-hu>Komoly zár van rajta</span><span data-en>A serious lock</span></dt><dd><span data-hu>Argon2id és XChaCha20-Poly1305. Ha ez nem mond semmit, elég ennyi: a kulcsod nélkül a széf olvashatatlan.</span><span data-en>Argon2id and XChaCha20-Poly1305. If that means nothing to you, this is enough: without your key, the vault is unreadable.</span></dd></div>
   </dl>
 </section>
 <section class="block">
-  <h3><span data-hu>Mások mellett</span><span data-en>Next to the others</span></h3>
-  <p><span data-hu>A saját oszlopunk a mostani, készülő változatot írja le.</span><span data-en>Our own column describes the version in the making.</span></p>
+  <h3><span data-hu>Nézd meg a többiek mellett.</span><span data-en>See it next to the others.</span></h3>
+  <p><span data-hu>Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. A mi oszlopunk a most készülő változat.</span><span data-en>No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. Our column is the version in the making.</span></p>
   <p class="key"><span data-hu>Ebben erős.</span><span data-en>Strong at this.</span></p>
   <div class="cmp"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span hidden>-</span></th><th scope="col" role="columnheader" class="us">Perecix Safe</th><th scope="col" role="columnheader">Bitwarden</th><th scope="col" role="columnheader">1Password</th><th scope="col" role="columnheader">KeePassXC</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><th scope="row" role="rowheader"><span data-hu>Hol van a széf</span><span data-en>Where the vault is</span></th><td role="cell" data-name="Perecix Safe" class="us "><span data-hu>A gépeiden és a saját Google Drive-odon</span><span data-en>On your machines and your own Google Drive</span></td><td role="cell" data-name="Bitwarden" class=""><span data-hu>A Bitwarden szerverein, vagy a sajátodon</span><span data-en>On Bitwarden’s servers, or your own</span></td><td role="cell" data-name="1Password" class=""><span data-hu>Az 1Password szerverein</span><span data-en>On 1Password’s servers</span></td><td role="cell" data-name="KeePassXC" class=""><span data-hu>Egy fájlban, ahová te teszed</span><span data-en>In a file, wherever you put it</span></td></tr>
@@ -70,14 +72,14 @@ p.querySelectorAll('[data-copy]').forEach(b=>{const h=b.innerHTML;b.onclick=()=>
   <p class="src"><span data-hu>Források, 2026. december 22-i állapot:</span><span data-en>Sources, as of 22 December 2026:</span> <a href="https://bitwarden.com/help/password-manager-plans/"><span data-hu>Bitwarden: csomagok</span><span data-en>Bitwarden: plans</span></a>, <a href="https://bitwarden.com/help/integrated-authenticator/"><span data-hu>Bitwarden: 2FA-kódok</span><span data-en>Bitwarden: 2FA codes</span></a>, <a href="https://bitwarden.com/compliance/"><span data-hu>Bitwarden: vizsgálatok</span><span data-en>Bitwarden: audits</span></a>, <a href="https://1password.com/pricing/personal"><span data-hu>1Password: csomagok</span><span data-en>1Password: plans</span></a>, <a href="https://support.1password.com/quick-access/"><span data-hu>1Password: Quick Access</span><span data-en>1Password: Quick Access</span></a>, <a href="https://support.1password.com/security-assessments/"><span data-hu>1Password: vizsgálatok</span><span data-en>1Password: audits</span></a>, <a href="https://keepassxc.org/docs/"><span data-hu>KeePassXC: dokumentáció</span><span data-en>KeePassXC: documentation</span></a>, <a href="https://keepassxc.org/assets/pdf/Synacktiv-ANSSI-CSPN-KeePassXC-RTE-v1.3.pdf"><span data-hu>KeePassXC: vizsgálat</span><span data-en>KeePassXC: audit</span></a>. <span data-hu>A terméknevek a tulajdonosaikéi.</span><span data-en>Product names belong to their owners.</span></p>
 </section>
 <section class="block">
-  <h3><span data-hu>Válassz inkább mást, ha</span><span data-en>Choose something else if</span></h3>
+  <h3><span data-hu>Őszintén: mikor válassz mást?</span><span data-en>Honestly: when to pick something else</span></h3>
   <ul class="other">
-    <li><span data-hu><b>Bitwarden</b>, ha iPhone-od is van, passkeyt használsz, vagy fontos, hogy független szakértők már átvizsgálták.</span><span data-en><b>Bitwarden</b> if you also have an iPhone, use passkeys, or want something independent experts have already checked.</span></li>
+    <li><span data-hu><b>Bitwarden</b>, ha iPhone-od van, passkeyt használsz, vagy fontos, hogy független szakértők már átvizsgálták.</span><span data-en><b>Bitwarden</b> if you have an iPhone, use passkeys, or want something independent experts have already checked.</span></li>
     <li><span data-hu><b>1Password</b>, ha kész, mindenhol elérhető megoldást szeretnél, és nem gond az előfizetés.</span><span data-en><b>1Password</b> if you want something finished that works everywhere and don’t mind a subscription.</span></li>
     <li><span data-hu><b>KeePassXC</b>, ha semmilyen felhőt nem akarsz, és szívesen intézed magad a másolást a gépek között.</span><span data-en><b>KeePassXC</b> if you want no cloud at all and are happy to move the file between machines yourself.</span></li>
   </ul>
 </section>
-<section class="next"><div><h3><span data-hu>Nézd meg a többit is.</span><span data-en>See the others too.</span></h3><nav><a data-in href="../home/">Home</a><a data-in href="../notes/">Notes</a><a data-in href="../">Perecix</a></nav></div></section>
+<section class="next"><div><h3><span data-hu>És ez csak az egyik.</span><span data-en>And that’s just one of them.</span></h3><nav><a data-in href="../home/">Home</a><a data-in href="../notes/">Notes</a><a data-in href="../">Perecix</a></nav></div></section>
 </main>
 <script type="module" src="../web/perecix-logo.js"></script>
 <script src="../site.js"></script>

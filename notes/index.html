@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-title-en="Perecix Notes: Notes that stay in sight.">Perecix Notes: Cetlik, amik szem előtt maradnak.</title>
-<meta name="description" content="Cetlik, amik szem előtt maradnak. Nem egy app, amit meg kell nyitni. Ott van a képernyődön, minden ablak felett.">
+<title data-title-en="Perecix Notes: You won’t forget. It’s right in front of you.">Perecix Notes: Nem felejted el. Ott van előtted.</title>
+<meta name="description" content="Nem felejted el. Ott van előtted. Cetlik a képernyődön, minden ablak felett. Nem kell megnyitni, nem kell keresni, és nem lehet nem észrevenni.">
 <meta property="og:title" content="Perecix Notes">
-<meta property="og:description" content="Cetlik, amik szem előtt maradnak.">
+<meta property="og:description" content="Nem felejted el. Ott van előtted.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-notes-512.png">
 <link rel="icon" href="../icon/perecix-notes.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
@@ -24,19 +24,20 @@
   <div>
     <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
     <h1>Notes</h1>
-    <p><span data-hu>Cetlik, amik szem előtt maradnak.</span><span data-en>Notes that stay in sight.</span></p>
-    <p class="d"><span data-hu>Nem egy app, amit meg kell nyitni. Ott van a képernyődön, minden ablak felett.</span><span data-en>Not an app you have to open. It is on your screen, above every window.</span></p>
+    <p><span data-hu>Nem felejted el. Ott van előtted.</span><span data-en>You won’t forget. It’s right in front of you.</span></p>
+    <p class="d"><span data-hu>Cetlik a képernyődön, minden ablak felett. Nem kell megnyitni, nem kell keresni, és nem lehet nem észrevenni.</span><span data-en>Notes on your screen, above every window. Nothing to open, nothing to look for, and impossible to miss.</span></p>
     <ol class="story">
       <li><button type="button" data-s="default"><span data-hu>Ott van, ahol hagytad.</span><span data-en>Right where you left it.</span></button></li>
-      <li><button type="button" data-s="updating"><span data-hu>Írtál rá. Megy a másik gépedre.</span><span data-en>You wrote on it. On its way to your other machine.</span></button></li>
-      <li><button type="button" data-s="ok"><span data-hu>Mindenhol ugyanaz.</span><span data-en>The same everywhere.</span></button></li>
+      <li><button type="button" data-s="updating"><span data-hu>Ráírtál. Már megy is a másik gépedre.</span><span data-en>You added a line. It’s already on its way to your other machine.</span></button></li>
+      <li><button type="button" data-s="ok"><span data-hu>Mindkettőn ugyanaz vár.</span><span data-en>The same note waits on both.</span></button></li>
     </ol>
     <p class="fine"><span data-hu>Windows, macOS.</span><span data-en>Windows, macOS.</span></p>
   </div>
 </section>
+
 <section class="block">
-  <h3><span data-hu>Fogd meg. Írj rá.</span><span data-en>Grab one. Write on it.</span></h3>
-  <p><span data-hu>Pont így működik az asztalodon is. A csíkjánál fogva húzhatod, a szövegébe beleírhatsz. Itt semmi nem mentődik.</span><span data-en>It works just like this on your desktop. Drag it by the strip, type into the text. Nothing is saved here.</span></p>
+  <h3><span data-hu>Fogd meg. Írj rá. Ennyi.</span><span data-en>Grab it. Write on it. That’s it.</span></h3>
+  <p><span data-hu>Húzd arrébb a csíkjánál fogva, kattints bele, és írj. Az asztalodon is ilyen egyszerű. (Itt semmi nem mentődik.)</span><span data-en>Drag it by the strip, click into it and write. It’s just as easy on your desktop. (Nothing is saved here.)</span></p>
   <div class="demo board" id="board"><div class="note n1"><div class="bar"></div><div contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-text-hu="Kenyér, tej, elem" data-text-en="Bread, milk, batteries">Kenyér, tej, elem</div></div><div class="note n2"><div class="bar"></div><div contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-text-hu="Péntekig visszahívni a szerelőt" data-text-en="Call the plumber back by Friday">Péntekig visszahívni a szerelőt</div></div><div class="note n3"><div class="bar"></div><div contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-text-hu="Ide írj valamit" data-text-en="Write something here">Ide írj valamit</div></div></div>
 <script>addEventListener('DOMContentLoaded',()=>{const b=$('board');let top=3;b.querySelectorAll('.note').forEach(n=>{const bar=n.firstChild,text=n.lastChild;let d;text.addEventListener('input',()=>text.dataset.own=1);
 text.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
@@ -46,18 +47,20 @@ bar.onpointermove=e=>{if(!d)return;n.style.left=Math.max(0,Math.min(b.clientWidt
 const tell=()=>b.querySelectorAll('[contenteditable]').forEach(t=>{if(!t.dataset.own)t.textContent=t.getAttribute('data-text-'+root.lang)});addEventListener('language',tell);tell()})</script>
 </section>
 <section class="block">
-  <h3><span data-hu>Amiben erős</span><span data-en>What it is good at</span></h3>
+  <h3><span data-hu>Amiért nem engeded el</span><span data-en>Why you’ll keep it</span></h3>
   <dl>
-    <div><dt><span data-hu>Mindig felül</span><span data-en>Always on top</span></dt><dd><span data-hu>Bármit nyitsz meg, a cetli ott marad előtted. Amelyiknél nem kell, ott kikapcsolod.</span><span data-en>Whatever you open, the note stays in front of you. Turn it off for the ones that don’t need it.</span></dd></div>
-    <div><dt><span data-hu>Nincs útban</span><span data-en>Never in the way</span></dt><dd><span data-hu>Átkattintható módban az egér átmegy rajta, és a cetli átlátszóvá válik.</span><span data-en>In click-through mode the mouse passes through and the note turns transparent.</span></dd></div>
-    <div><dt><span data-hu>Egy gombbal eltűnik</span><span data-en>Gone with one shortcut</span></dt><dd><span data-hu>Képernyőmegosztás előtt mindet elrejted, aztán pontosan ugyanúgy visszajönnek.</span><span data-en>Hide them all before sharing your screen, and bring them back exactly as they were.</span></dd></div>
-    <div><dt><span data-hu>Minden gépen a maga helyén</span><span data-en>In its own place on every machine</span></dt><dd><span data-hu>A szöveg közös, a hely gépenként külön. Négy monitoron máshol ül, mint a laptopon.</span><span data-en>The text is shared, the place is kept per machine. It sits elsewhere on four monitors than on a laptop.</span></dd></div>
-    <div><dt><span data-hu>Úgy néz ki, ahogy szeretnéd</span><span data-en>Looks the way you like</span></dt><dd><span data-hu>Szín, méret, betűméret, átlátszóság, sőt el is forgathatod. Ha szétszaladtak, egy gombbal rendbe rakod.</span><span data-en>Colour, size, text size, transparency, and you can even tilt it. If they are all over the place, one button tidies them.</span></dd></div>
+    <div><dt><span data-hu>Mindig felül</span><span data-en>Always on top</span></dt><dd><span data-hu>Nyithatsz bármennyi ablakot, a cetli nem bújik el alájuk.</span><span data-en>Open as many windows as you like. The note won’t hide behind them.</span></dd></div>
+    <div><dt><span data-hu>Átlátszik, ha útban van</span><span data-en>See-through when it’s in the way</span></dt><dd><span data-hu>Átkattintható módban az egér átmegy rajta. A cetli marad, te pedig dolgozol alatta tovább.</span><span data-en>In click-through mode the mouse goes right through. The note stays, and you keep working underneath.</span></dd></div>
+    <div><dt><span data-hu>Jön a főnök? Eltűnt.</span><span data-en>Boss coming? Gone.</span></dt><dd><span data-hu>Egy billentyűkombináció, és az összes cetli elrejtőzik. Még egy, és mind ott van, ahol volt. Képernyőmegosztás előtt aranyat ér.</span><span data-en>One shortcut hides every note. Press it again and they are all back where they were. Priceless before you share your screen.</span></dd></div>
+    <div><dt><span data-hu>Az irodában írod, otthon olvasod</span><span data-en>Write it at work, read it at home</span></dt><dd><span data-hu>A cetlik másodpercek alatt átérnek a másik gépedre, a saját Google Drive-odon át. A helyüket minden gépen külön megjegyzik.</span><span data-en>Notes reach your other machine in seconds, through your own Google Drive. They remember their place on each one.</span></dd></div>
+    <div><dt><span data-hu>Pipa, és kész</span><span data-en>Tick, and done</span></dt><dd><span data-hu>Megcsináltad? Kipipálod, kizöldül, eltűnik. Ha elsietted, visszahozod.</span><span data-en>Finished? Tick it, it turns green and disappears. Too soon? Bring it back.</span></dd></div>
+    <div><dt><span data-hu>Rend egyetlen gombbal</span><span data-en>Tidy with one button</span></dt><dd><span data-hu>Szétszaladtak? Rácsba, oszlopba vagy parafatáblára rendezed őket.</span><span data-en>All over the place? Line them up in a grid, a column or on a cork board.</span></dd></div>
+    <div><dt><span data-hu>Pont olyan, amilyennek szereted</span><span data-en>Just the way you like it</span></dt><dd><span data-hu>Szín, méret, betű, átlátszóság. Ferdén is felteheted, mint az igazit.</span><span data-en>Colour, size, text, transparency. You can even stick it on crooked, like a real one.</span></dd></div>
   </dl>
 </section>
 <section class="block">
-  <h3><span data-hu>Mások mellett</span><span data-en>Next to the others</span></h3>
-  <p><span data-hu>A saját oszlopunk a mostani, készülő változatot írja le.</span><span data-en>Our own column describes the version in the making.</span></p>
+  <h3><span data-hu>Nézd meg a többiek mellett.</span><span data-en>See it next to the others.</span></h3>
+  <p><span data-hu>Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. A mi oszlopunk a most készülő változat.</span><span data-en>No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. Our column is the version in the making.</span></p>
   <p class="key"><span data-hu>Ebben erős.</span><span data-en>Strong at this.</span></p>
   <div class="cmp"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span hidden>-</span></th><th scope="col" role="columnheader" class="us">Perecix Notes</th><th scope="col" role="columnheader">Sticky Notes (Windows)</th><th scope="col" role="columnheader">Stickies (Mac)</th><th scope="col" role="columnheader">Google Keep</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><th scope="row" role="rowheader"><span data-hu>Minden ablak felett</span><span data-en>Above every window</span></th><td role="cell" data-name="Perecix Notes" class="us best"><span data-hu>Igen, cetlinként állítható</span><span data-en>Yes, set for each note</span></td><td role="cell" data-name="Sticky Notes (Windows)" class=""><span data-hu>Nem</span><span data-en>No</span></td><td role="cell" data-name="Stickies (Mac)" class="best"><span data-hu>Igen, cetlinként állítható</span><span data-en>Yes, set for each note</span></td><td role="cell" data-name="Google Keep" class=""><span data-hu>Nem, böngészőben vagy telefonon fut</span><span data-en>No, it runs in the browser or on the phone</span></td></tr>
@@ -70,14 +73,14 @@ const tell=()=>b.querySelectorAll('[contenteditable]').forEach(t=>{if(!t.dataset
   <p class="src"><span data-hu>Források, 2026. december 22-i állapot:</span><span data-en>Sources, as of 22 December 2026:</span> <a href="https://support.microsoft.com/en-us/windows/apps/stickynotes/get-started-with-sticky-notes"><span data-hu>Microsoft: Sticky Notes</span><span data-en>Microsoft: Sticky Notes</span></a>, <a href="https://support.microsoft.com/en-us/windows/apps/stickynotes/see-your-sticky-notes-on-other-devices-and-the-web"><span data-hu>Microsoft: más eszközökön</span><span data-en>Microsoft: on other devices</span></a>, <a href="https://support.apple.com/guide/stickies/welcome/mac"><span data-hu>Apple: Stickies</span><span data-en>Apple: Stickies</span></a>, <a href="https://support.google.com/keep/answer/2888240"><span data-hu>Google Keep</span><span data-en>Google Keep</span></a>, <a href="https://support.google.com/keep/answer/3187168"><span data-hu>Google Keep: emlékeztetők</span><span data-en>Google Keep: reminders</span></a>, <a href="https://support.google.com/keep/answer/6101196"><span data-hu>Google Keep: megosztás</span><span data-en>Google Keep: sharing</span></a>. <span data-hu>A terméknevek a tulajdonosaikéi.</span><span data-en>Product names belong to their owners.</span></p>
 </section>
 <section class="block">
-  <h3><span data-hu>Válassz inkább mást, ha</span><span data-en>Choose something else if</span></h3>
+  <h3><span data-hu>Őszintén: mikor válassz mást?</span><span data-en>Honestly: when to pick something else</span></h3>
   <ul class="other">
     <li><span data-hu><b>Sticky Notes</b>, ha csak Windowst használsz, és nem baj, ha egy másik ablak eltakarja.</span><span data-en><b>Sticky Notes</b> if you only use Windows and don’t mind another window covering it.</span></li>
     <li><span data-hu><b>Stickies</b>, ha egyetlen Maced van. Ott van rajta, és lebegni is tud.</span><span data-en><b>Stickies</b> if you have a single Mac. It is already there, and it can float.</span></li>
-    <li><span data-hu><b>Google Keep</b>, ha telefonon is kell, emlékeztetőt kérsz, vagy másokkal közösen írnátok.</span><span data-en><b>Google Keep</b> if you need it on your phone, want reminders, or write notes together with others.</span></li>
+    <li><span data-hu><b>Google Keep</b>, ha a telefonodon is kell, emlékeztetőt kérsz, vagy másokkal közösen írnátok.</span><span data-en><b>Google Keep</b> if you need it on your phone, want reminders, or write notes together with others.</span></li>
   </ul>
 </section>
-<section class="next"><div><h3><span data-hu>Nézd meg a többit is.</span><span data-en>See the others too.</span></h3><nav><a data-in href="../home/">Home</a><a data-in href="../safe/">Safe</a><a data-in href="../">Perecix</a></nav></div></section>
+<section class="next"><div><h3><span data-hu>És ez csak az egyik.</span><span data-en>And that’s just one of them.</span></h3><nav><a data-in href="../home/">Home</a><a data-in href="../safe/">Safe</a><a data-in href="../">Perecix</a></nav></div></section>
 </main>
 <script type="module" src="../web/perecix-logo.js"></script>
 <script src="../site.js"></script>
