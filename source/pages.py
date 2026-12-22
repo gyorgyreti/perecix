@@ -217,3 +217,14 @@ for key, a in APPS.items():
     os.makedirs(os.path.join(ROOT, key), exist_ok=True)
     with open(os.path.join(ROOT, key, "index.html"), "w") as f:
         f.write(page(key, a))
+
+# a changed style or script gets a new address, so no browser goes on with the old one
+import hashlib
+for page_file in ["index.html"] + [f"{k}/index.html" for k in APPS]:
+    path = os.path.join(ROOT, page_file)
+    text = open(path).read()
+    for name in ("site.css", "site.js", "web/perecix-logo.js"):
+        version = hashlib.sha256(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
+        text = re.sub(r'((?:href|src)="(?:\.\./)?' + re.escape(name) + r')(?:\?v=\w+)?"', rf'\1?v={version}"', text)
+    with open(path, "w") as f:
+        f.write(text)
