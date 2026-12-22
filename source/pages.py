@@ -1,4 +1,4 @@
-"""Makes the pages of the three apps (home/, safe/, notes/) from the texts below: python3 source/pages.py"""
+"""Makes the pages of the apps (home/, safe/, notes/) from the texts below: python3 source/pages.py"""
 import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
@@ -10,7 +10,7 @@ APPS = {
   claim=("Egy app. Az egész ház.", "One app. The whole house."),
   about=("Klíma, lámpa, kamera, konnektor, hőmérő. Gree, Philips Hue, Shelly, Tapo, Xiaomi, végre egy helyen. A saját gépeden fut, így a villany net nélkül is felkapcsol.",
          "Air conditioners, lights, cameras, plugs, thermometers. Gree, Philips Hue, Shelly, Tapo, Xiaomi, together at last. It runs on your own machine, so the lights come on even when the internet is down."),
-  story=[("default", "Minden rendben. Pihenj.", "All is well. Relax."), ("warning", "Nyitva maradt a nappali ablaka.", "The living room window is still open."), ("ok", "Becsuktad. Pihenj tovább.", "You closed it. Back to relaxing.")],
+  story=[("default", "Filmezni készülsz?", "Movie night?"), ("updating", "Lekapcsolja a lámpát, leengedi a redőnyt.", "Lights off, blinds down."), ("ok", "Kezdődhet a film.", "On with the film.")],
   fine=("Ingyenes. Raspberry Pi, Windows, Mac, Linux. Telefonról is, böngészőből.", "Free. Raspberry Pi, Windows, Mac, Linux. From your phone too, in the browser."),
   demo=("Kiesik a központ? Jön a következő.", "The hub goes down? The next one steps up.",
         "Bosszantó, ha az egész otthonod egyetlen dobozon múlik. Itt három géptől kezdve egy másik pár másodperc alatt átveszi a központ szerepét. Csak a kiesett géphez kötött eszközök várják meg, amíg visszatér. Próbáld ki: kapcsold ki azt, amelyiken a pont van.",
@@ -39,17 +39,17 @@ APPS = {
  "safe": dict(
   claim=("Soha többé „elfelejtett jelszó”.", "Never click “Forgot password” again."),
   about=("Egyetlen mesterjelszót jegyzel meg. A többi ott vár a képernyő szélén, titkosítva, egyetlen mozdulatra tőled.", "You remember one master password. The rest wait at the edge of your screen, encrypted, one move away."),
-  story=[("default", "Zárva. Csak neked nyílik.", "Locked. It opens only for you."), ("error", "Az egyik jelszavad kiszivárgott.", "One of your passwords has leaked."), ("ok", "Lecserélted. Alhatsz nyugodtan.", "You changed it. Sleep well.")],
+  story=[("default", "Kell egy jó jelszó?", "Need a good password?"), ("updating", "Kitalál egy erőset, és el is menti.", "It makes up a strong one and saves it."), ("ok", "Neked már nem kell megjegyezned.", "You never have to remember it.")],
   fine=("Ingyenes. Windows, macOS, Android.", "Free. Windows, macOS, Android."),
   demo=("Egér oda. Kattintás. Kész.", "Hover. Click. Done.",
         "Nem nyitsz meg semmit, nem keresgélsz. Próbáld ki: vidd az egeret a jobb szélen lévő fülre, vagy koppints rá. (A fiókok kitaláltak, a gombok itt nem másolnak.)",
         "Nothing to open, nothing to look for. Try it: move the mouse to the tab on the right edge, or tap it. (The accounts are made up and the buttons here copy nothing.)"),
   why_title=("Amiért rábízhatod", "Why you can trust it"),
-  why=[(("Biztonság, ingyen", "Safety, for free"), ("A jó jelszó ne legyen pénzkérdés. A kétlépcsős kódok és a kiszivárgás-ellenőrzés is benne van.", "Good passwords shouldn’t be a matter of money. Two-step codes and the leak check are included.")),
+  why=[(("Biztonság, ingyen", "Safety, for free"), ("A jó jelszó ne legyen pénzkérdés. A kétlépcsős kódok és a jelszógenerátor is benne van.", "Good passwords shouldn’t be a matter of money. Two-step codes and the password generator are included.")),
        (("Be is lép helyetted", "Signs in for you"), ("A Chrome-bővítmény kitölti a nevet, a jelszót és a kétlépcsős kódot. Ha kéred, a belépés gombot is megnyomja.", "The Chrome extension fills in the name, the password and the two-step code. If you ask it to, it presses the sign-in button too.")),
-       (("Az adathalásznak nem ad semmit", "Gives phishers nothing"), ("Csak azon a címen tölt ki, amelyet megadtál. A megtévesztésig hasonló hamis oldalon üresen marad a mező.", "It fills in only at the address you gave. On a fake page that looks just like the real one, the box stays empty.")),
+       (("Tudja, hol kell kitölteni", "Knows where to fill in"), ("Pontosan azon az oldalon írja be a jelszavad, amelyikhez tartozik. Máshol nem.", "It enters your password on exactly the site it belongs to. Nowhere else.")),
        (("Mi sem látjuk", "Not even we can see it"), ("Nálunk nincs fiókod, és nincs szerverünk, ahol a jelszavaid lennének. A széfed titkosítva utazik a gépeid között, a saját Google Drive-odon át.", "You have no account with us, and we have no server holding your passwords. Your vault travels between your machines encrypted, through your own Google Drive.")),
-       (("Megmutatja a gyenge pontokat", "Shows your weak spots"), ("Pillanatok alatt látod, melyik jelszavad gyenge, ismétlődő, lejárt vagy kiszivárgott. Az új, erős jelszót meg is írja helyetted.", "See at a glance which passwords are weak, repeated, expired or leaked. It writes the strong new one for you as well.")),
+       (("Rendben tartja a jelszavaidat", "Keeps your passwords in shape"), ("Egy helyen látod, melyiket érdemes frissíteni, és rögtön ad helyette egy erőset.", "See in one place which ones are worth refreshing, and get a strong new one right away.")),
        (("Ujjlenyomat, és nyitva", "Fingerprint, and it is open"), ("Windows Hello, Touch ID vagy az androidos ujjlenyomatod. A mesterjelszót csak időnként kéri el.", "Windows Hello, Touch ID or your fingerprint on Android. It asks for the master password only now and then.")),
        (("Nem kell elölről kezdened", "No starting from scratch"), ("KeePass, Bitwarden, 1Password, LastPass, Chrome, Edge, Firefox: a régi jelszavaid jönnek veled.", "KeePass, Bitwarden, 1Password, LastPass, Chrome, Edge, Firefox: your old passwords come with you.")),
        (("Komoly zár van rajta", "A serious lock"), ("Argon2id és XChaCha20-Poly1305. Ha ez nem mond semmit, elég ennyi: a kulcsod nélkül a széf olvashatatlan.", "Argon2id and XChaCha20-Poly1305. If that means nothing to you, this is enough: without your key, the vault is unreadable."))],
