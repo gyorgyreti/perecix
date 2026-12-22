@@ -71,9 +71,40 @@ declare module "react" {
   Az állapot sosem kicserélődik, hanem átalakul a következővé.
 - **A pont a színével és az alakjával együtt jelzi az állapotot:** teli kör = rendben, üres karika = nincs kapcsolat,
   ív = töltés, borostyánsárga háromszög = figyelmeztetés, piros rombusz = hiba.
-- **A felirat x-e maga a jel.** A jel sosem áll a szó mellett, csak önmagában vagy a szó utolsó betűjeként.
-- **A felirat saját rajz,** ugyanazokból a kerek végű vonalakból, mint a jel (`source/lettering.py`). Betűtípus nincs benne.
+- **A felirat x-e maga a jel.** Az x jel sosem áll a Perecix szó mellett, csak önmagában vagy a szó utolsó betűjeként.
+- **A felirat saját rajz,** ugyanazokból a kerek végű vonalakból, mint a jel (`source/lettering.py`). Betűtípus nincs benne. (Az appok neve az appban az app saját betűtípusával áll, lásd lent.)
 - Nincs színátmenet, nincs neonszín.
+
+## Logó és appnév
+
+Minden app (Safe, Home, Notes és a későbbiek) ugyanúgy írja ki a nevét: az app jele és a „Perecix Safe” felirat együtt egy
+logó. Először a Perecix Safe 0.7.1-ben készült el (`perecix-safe`, `app/src/lib/Logo.svelte`).
+
+- **A jel mögött nincs tábla.** A jel színe a mellette álló névé, csak a pont zöld (`#1FA971`, sötétben `#3CCB8B`).
+- **Függőlegesen középen áll:** a jel közepe a nagybetűk magasságának közepén van, így fent és lent egyformán nyúlik túl
+  rajtuk. Szemre is ellenőrizni kell.
+- **A jel magassága:** a nagybetűk 1,5-szerese (rendszerbetűtípusnál 1,094em).
+- **A jel vonala:** olyan vastag, mint a félkövér betűk szára (a lakat 200 egységes rajzán 16 egység).
+- **Hézag** a jel (a pontjával együtt) és a név között: 0,4em, nagyjából fél nagybetűnyi.
+- **Betűsúly:** a „Perecix” félkövér (700), az app neve normál (400).
+- Minden méret `em`-ben legyen, így a logó bármekkora méretben ugyanolyan.
+- A rendszer ikonjai (tálca, asztal, telefon, böngésző, áruház) megtartják a táblát: ezek önmagukban, ismeretlen háttéren állnak.
+
+## Az appok felületének színei
+
+A gombok és a kijelölések nem a logó zöldjével vagy feketével készülnek, hanem lágyabb zsályazölddel. A Safe a 0.7.1 óta használja.
+
+| Mire | Világos | Sötét |
+|---|---|---|
+| fő gomb, a szöveg rajta | `#4E7364`, `#FFFFFF` | `#3F5E52`, `#E8F2ED` |
+| fő gomb az egérmutató alatt | `#436557` | `#4A6D5F` |
+| kijelölt elem, halvány gomb, a szöveg rajta | `#DFEAE4`, `#3A5A4D` | `#2B3D36`, `#A9CDBE` |
+| kijelölt sor | `#EFF5F2` | `#232E2A` |
+| fókusz, keret, jelölővonal | `#4E7364` | `#7FA997` |
+| oldalsáv, a vonala | `#F6F6F4`, `#E6E6E3` | `#17191C`, `#2C3036` |
+| szöveg | `#26282B` | `#F2F2EF` |
+
+Minden appnak van világos és sötét témája.
 
 ## Nyitott kérdések
 
