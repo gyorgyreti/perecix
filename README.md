@@ -7,9 +7,59 @@ Website: https://gyorgyreti.github.io/perecix/ (`index.html`)
 | Folder | Content |
 |---|---|
 | `logo/` | the mark and the logo with lettering, for light and dark (`-dark`) backgrounds, transparent |
-| `icon/` | app icon: rounded, and square for stores that round it themselves |
+| `icon/` | app icons (Perecix, Home, Safe, Notes): rounded, and square for stores that round it themselves |
 | `animation/` | the logo animation as SVG (plays once) and MP4 (no sound) |
+| `web/` | the logo as an element for any front end, see below |
 | `source/` | the code that draws all of it: `python3 build.py`, with the video: `python3 build.py video` |
+
+## In an app
+
+`web/perecix-logo.js` is one file without dependencies. It adds the `<perecix-logo>` element, which works the same in
+plain HTML, Svelte, React or anything else. Copy it into the app (with `perecix-logo.d.ts` for TypeScript).
+
+```html
+<script type="module" src="perecix-logo.js"></script>
+<perecix-logo intro></perecix-logo>
+<perecix-logo variant="mark" status="offline"></perecix-logo>
+```
+
+```svelte
+<script>
+  import "./perecix-logo.js";
+  let { status, onready } = $props();
+</script>
+<perecix-logo intro onintroend={onready}></perecix-logo>
+<perecix-logo variant="mark" {status}></perecix-logo>
+```
+
+```tsx
+import "./perecix-logo.js";
+<perecix-logo variant="mark" status={status} style={{ width: 32 }} />
+```
+
+| Attribute | Value |
+|---|---|
+| `variant` | `logo` (default), `mark`, or an app: `home`, `safe`, `notes` |
+| `status` | `ok` (default), `offline`, `loading`, `updating`, `warning`, `error`, `paused`: the dot changes |
+| `theme` | `auto` (default, follows the system), `light`, `dark` |
+| `intro` | plays the animation once (`logo` and `mark`); `introend` is sent at its end, `replay()` plays it again |
+
+- **Size:** set the `width`, the height follows. **Colours:** `--perecix-ink` and `--perecix-dot` in CSS.
+- The background is transparent. With "reduce motion" the finished logo is shown, and `introend` still comes.
+- It runs under a strict content security policy (`script-src 'self'; style-src 'self'`).
+- The name for screen readers is "Perecix". Give an `aria-label` where the status matters too.
+- React 18 has no `onintroend`: use a `ref` and `addEventListener("introend", ...)`. Its types need this once:
+
+```ts
+import type { DetailedHTMLProps, HTMLAttributes } from "react";
+import type { PerecixLogo, PerecixStatus } from "./perecix-logo.js";
+type Props = DetailedHTMLProps<HTMLAttributes<PerecixLogo>, PerecixLogo> & {
+  variant?: "logo" | "mark" | "home" | "safe" | "notes"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
+};
+declare module "react" {
+  namespace JSX { interface IntrinsicElements { "perecix-logo": Props } }
+}
+```
 
 ## Rules
 

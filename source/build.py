@@ -3,16 +3,21 @@
 python3 build.py          SVG files and PNG icons (needs Google Chrome for the PNGs)
 python3 build.py video    also the MP4 (needs the "av" package)
 """
-import os, subprocess, sys, tempfile
+import json, os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
-import ending
+import dot, ending, motion as m
 from dot import n, FPS, W, H
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 INK, GREEN = "#141414", "#1FA971"            # light background
 PAPER, MINT, NIGHT = "#F2F2EF", "#3CCB8B", "#17191C"   # dark background
+APPS = {   # one line drawing and the place of its dot, in a 200 x 200 square
+    "home": ("M52 98L100 56L148 98M64 90V146H136V90", 100, 118),
+    "safe": ("M70 90H130a14 14 0 0 1 14 14V136a14 14 0 0 1-14 14H70a14 14 0 0 1-14-14V104a14 14 0 0 1 14-14ZM76 90V74a24 24 0 0 1 48 0V90", 100, 120),
+    "notes": ("M70 52H130a14 14 0 0 1 14 14V124L122 146H70a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14ZM144 124H128a6 6 0 0 0-6 6V146", 98, 96),
+}
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 
 
@@ -33,6 +38,26 @@ def lockup(line, point):
 def icon(radius):
     return (f'<svg {NS} viewBox="0 0 200 200"><rect width="200" height="200" rx="{radius}" fill="{INK}"/>'
             f'<g transform="translate(20 20) scale(.8)">{mark("#FFFFFF", GREEN)}</g></svg>')
+
+
+def app(name, radius):
+    d, x, y = APPS[name]
+    return (f'<svg {NS} viewBox="0 0 200 200"><rect width="200" height="200" rx="{radius}" fill="{INK}"/>'
+            f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="{x}" cy="{y}" r="17" fill="{GREEN}"/></svg>')
+
+
+def element():
+    """The custom element: the drawing code of element.js with the measures of this logo filled in."""
+    near = lambda v: round(v, 3)
+    points = [i for i in range(0, len(m.P) - 1, 6)] + [len(m.P) - 1]
+    L, e = ending.L, ending
+    data = dict(rope=[[round(v, 2) for v in (*m.P[i], m.cum[i])] for i in points], salt=[near(s) for s in m.SALT],
+                letters=[[d, x and round(x, 2)] for d, x in L.LETTERS], stroke=L.STROKE, apps=APPS, size=e.SIZE, mark=e.MARK * e.SIZE,
+                left=near(e.LEFT), base=e.BASE, x=near(e.X), y=near(e.Y), end=near(dot.D), tC=near(dot.tC),
+                **{k: near(getattr(m, k)) for k in ("V", "TOT", "SHORT", "LAST", "DOT", "A", "B", "L1", "L2", "T0", "TS", "TE", "OV")})
+    with open(os.path.join(HERE, "element.js")) as f:
+        return f.read().replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
 
 
 def shot(svg, png, w, h):
@@ -83,7 +108,11 @@ if __name__ == "__main__":
         moving = moving.replace(a, b)
     save("animation/perecix-animation-dark.svg", moving)
     jobs = [(icon(46), f"icon/perecix-icon-{s}.png", s) for s in (512, 1024)] + [(icon(0), "icon/perecix-icon-square-1024.png", 1024)]
+    for a in APPS:
+        save(f"icon/perecix-{a}.svg", app(a, 46)); save(f"icon/perecix-{a}-square.svg", app(a, 0))
+        jobs += [(app(a, 46), f"icon/perecix-{a}-512.png", 512), (app(a, 0), f"icon/perecix-{a}-square-1024.png", 1024)]
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda j: shot(j[0], os.path.join(ROOT, j[1]), j[2], j[2]), jobs))
+    save("web/perecix-logo.js", element())
     if "video" in sys.argv:
         video(os.path.join(ROOT, "animation/perecix-animation.mp4"))
