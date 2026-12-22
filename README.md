@@ -2,7 +2,7 @@
 
 Brand files of the Perecix app family (working name). Magyarul: [README.hu.md](README.hu.md)
 
-Website: https://gyorgyreti.github.io/perecix/ (`index.html`), design page: https://gyorgyreti.github.io/perecix/design/ (`design/`), apps: `home/`, `safe/`, `notes/` (made by `python3 source/pages.py`; every claim about another product needs a source there)
+Website: https://perecix.hu/ (`index.html`), design page: https://perecix.hu/design/ (`design/`), apps: `home/`, `safe/`, `notes/` (made by `python3 source/pages.py`; every claim about another product needs a source there)
 
 | Folder | Content |
 |---|---|

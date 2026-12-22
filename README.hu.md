@@ -2,7 +2,7 @@
 
 A Perecix appcsalád (munkanév) arculati fájljai. In English: [README.md](README.md)
 
-Weboldal: https://gyorgyreti.github.io/perecix/ (`index.html`), dizájn oldal: https://gyorgyreti.github.io/perecix/design/ (`design/`), appok: `home/`, `safe/`, `notes/` (a `python3 source/pages.py` készíti; más termékről csak ott megadott forrással állítunk bármit)
+Weboldal: https://perecix.hu/ (`index.html`), dizájn oldal: https://perecix.hu/design/ (`design/`), appok: `home/`, `safe/`, `notes/` (a `python3 source/pages.py` készíti; más termékről csak ott megadott forrással állítunk bármit)
 
 | Mappa | Tartalom |
 |---|---|

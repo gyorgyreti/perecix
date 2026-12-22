@@ -133,7 +133,7 @@ def page(key, a):
 <meta name="description" content="{a["claim"][0]} {a["about"][0]}">
 <meta property="og:title" content="Perecix {name}">
 <meta property="og:description" content="{a["claim"][0]}">
-<meta property="og:image" content="https://gyorgyreti.github.io/perecix/icon/perecix-{key}-512.png">
+<meta property="og:image" content="https://perecix.hu/icon/perecix-{key}-512.png">
 <link rel="icon" href="../icon/perecix-{key}.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
 </head>
