@@ -1,7 +1,7 @@
 /* <perecix-logo>: the Perecix logo as a custom element. No dependencies, works in any front end.
    Made by source/build.py from source/element.js: change that, not web/perecix-logo.js. */
 const G = /*DATA*/null;
-const STATUS = ["ok", "offline", "loading", "updating", "warning", "error", "paused"];
+const STATUS = ["default", "ok", "offline", "loading", "updating", "warning", "error", "paused"];
 const CSS = `
 :host{display:inline-block;width:12em;vertical-align:middle;--i:var(--perecix-ink,#141414);--d:var(--perecix-dot,#1FA971)}
 :host([variant]:not([variant=logo])){width:3em}
@@ -10,11 +10,12 @@ const CSS = `
 :host([theme=dark]){--i:var(--perecix-ink,#F2F2EF);--d:var(--perecix-dot,#3CCB8B)}
 svg{display:block;width:100%;height:auto;overflow:visible}
 .l{fill:none;stroke:var(--i);stroke-linecap:round;stroke-linejoin:round}
-.i{fill:var(--i)}.d{fill:var(--d)}.r{fill:none;stroke:var(--d)}.g{fill:#8D8F8C}.o{fill:none;stroke:#8D8F8C}
-.w{fill:#E9A32B;stroke:#E9A32B;stroke-linejoin:round}.e{fill:#E04545}
-.s{animation:s 1.1s linear infinite}.b{animation:b 1.2s infinite}.b2{animation-delay:.2s}.b3{animation-delay:.4s}
+.i{fill:var(--i)}.d{fill:var(--d)}.r{fill:none;stroke:var(--d)}.g{fill:#8D8F8C}
+.w{fill:#E9A32B}.e{fill:#E04545}
+.t path{transition:fill .35s}.t{transition:opacity .35s}.f{opacity:.25}
+.s{animation:s 1.1s linear infinite}.b{animation:b 1.2s infinite}.b1{animation-delay:.2s}.b2{animation-delay:.4s}
 @keyframes s{to{transform:rotate(360deg)}}@keyframes b{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){.s,.b{animation:none}}`;
+@media(prefers-reduced-motion:reduce){.s,.b{animation:none}.t,.t path{transition:none}}`;
 
 const {sin, cos, exp, max, min, PI} = Math;
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -52,23 +53,120 @@ function travel(t, t0, up, dist, down) {   // smooth start and stop, even speed 
 }
 
 const STILL = "M52 52L148 148M52 148L80 120";
-const SHAPES = {   // drawn around 0,0
-  ok: () => [make("circle", {r: 17, class: "d"})],
-  offline: () => [make("circle", {r: 13, class: "o", "stroke-width": 6})],
-  loading: () => [make("circle", {r: 13, class: "l", "stroke-width": 7, opacity: .15}),
-    make("g", {class: "s"}, make("path", {d: "M0 -13A13 13 0 0 1 13 0", class: "r", "stroke-width": 7, "stroke-linecap": "round"}))],
-  updating: () => [-17, 0, 17].map((x, i) => make("circle", {cx: x, r: 6.5, class: "d b b" + (i + 1)})),
-  warning: () => [make("path", {d: "M0 -14l15 26h-30Z", class: "w", "stroke-width": 7})],
-  error: () => [make("rect", {x: -14, y: -14, width: 28, height: 28, rx: 6, class: "e", transform: "rotate(45)"})],
-  paused: () => [-14, 4].map(x => make("rect", {x, y: -15, width: 10, height: 30, rx: 4, class: "g"})),
+
+/* The dot. Every status is three rounded shapes that may lie on each other, so any status can turn into any other.
+   A shape: the corners of its core, how far the rounding goes around it, and the radius of its hole. */
+const round = (x, r, hole = 0) => ({x, core: [[0, 0]], r, hole});
+const bar = x => ({x, core: [[-1, -11], [1, -11], [1, 11], [-1, 11]], r: 4, hole: 0});
+const all = shape => [shape, shape, shape];
+const LOOK = {   // shapes, colour, faint, arc
+  default: [all(round(0, 13)), "d"],
+  ok: [all(round(0, 17)), "d"],
+  offline: [all(round(0, 16, 10)), "g"],
+  loading: [all(round(0, 16.5, 9.5)), "d", true, 1],
+  updating: [[round(-17, 6.5), round(0, 6.5), round(17, 6.5)], "d"],
+  warning: [all({x: 0, core: [[0, -14], [15, 12], [-15, 12]], r: 3.5, hole: 0}), "w"],
+  error: [all({x: 0, core: [[0, -11.3], [11.3, 0], [0, 11.3], [-11.3, 0]], r: 6, hole: 0}), "e"],
+  paused: [[bar(-9), bar(9), bar(9)], "g"],
 };
+const RAYS = 72, TURN = .7;   // points of an outline, seconds of a change
+
+function distance(core, x, y) {   // from a point to a convex core, negative inside
+  if (core.length === 1) return Math.hypot(x, y);
+  let near = Infinity, inside = true;
+  core.forEach(([ax, ay], i) => {
+    const [bx, by] = core[(i + 1) % core.length], ex = bx - ax, ey = by - ay, k = max(0, min(1, ((x - ax) * ex + (y - ay) * ey) / (ex * ex + ey * ey)));
+    near = min(near, Math.hypot(x - ax - k * ex, y - ay - k * ey));
+    if (ex * (y - ay) - ey * (x - ax) < 0) inside = false;
+  });
+  return inside ? -near : near;
+}
+const outline = ({x, core, r, hole}) => {   // [radius of the hole, centre, x, y, x, y, ...]
+  const o = [hole, x];
+  for (let i = 0; i < RAYS; i++) {
+    const a = 2 * PI * i / RAYS, c = cos(a), s = sin(a); let lo = 0, hi = 40;
+    for (let n = 0; n < 24; n++) { const m = (lo + hi) / 2; distance(core, m * c, m * s) < r ? lo = m : hi = m; }
+    o.push(x + lo * c, lo * s);
+  }
+  return o;
+};
+const cache = {}, outlines = status => cache[status] ??= LOOK[status][0].map(outline);
+const spring = t => t < 1 ? 1 - exp(-7 * t) * (cos(7 * t) + sin(7 * t)) : 1;   // starts softly, goes a little too far, then back
+
+class Dot {
+  #raf = 0; #blobs = [0, 1, 2].map(() => make("path")); #shapes = make("g", {class: "t"}, ...this.#blobs); #now;
+  #arc = make("path", {d: "M0 -13A13 13 0 0 1 13 0", class: "r", "stroke-width": 7, "stroke-linecap": "round", pathLength: 1});
+  #turn = make("g", {}, this.#arc);
+  #inner = make("g", {}, this.#shapes, this.#turn); #gap = []; #line; #app; #rest = [0, 0];
+  /* app: at rest its dot sits in the gap of its line; for a status it goes inside, and the line closes behind it */
+  constructor(status, attrs, app) {
+    this.g = make("g", {...attrs, part: "dot"}, this.#inner);
+    if (app) {
+      this.#rest = [app.dot[0] - app.status[0], app.dot[1] - app.status[1]];
+      this.#gap = app.gap.map(d => make("path", {d, class: "l", "stroke-width": 13, pathLength: 1}));
+      this.#app = app; this.#line = make("path", {class: "l", "stroke-width": 13});
+      this.lines = make("g", {}, this.#line, ...this.#gap);
+    }
+    this.to(status, false);
+  }
+  #goal(status) {
+    const rest = status === "default";
+    return {o: outlines(status), arc: LOOK[status][3] ?? 0, seen: [1, 1, 1], at: rest ? this.#rest : [0, 0], shut: rest ? 0 : 1};
+  }
+
+  to(status, move = true) {
+    const [, colour, faint, arc = 0] = LOOK[status], goal = this.#goal(status);
+    const from = this.#now && {...this.#now, seen: this.#blobs.map(b => +getComputedStyle(b).opacity)};
+    cancelAnimationFrame(this.#raf); this.#raf = 0;
+    this.#shapes.setAttribute("class", faint ? "t f" : "t");
+    this.#blobs.forEach(b => b.setAttribute("class", colour));
+    if (arc) this.#turn.setAttribute("class", "s");
+    const end = () => {
+      this.#raf = 0; this.#draw(goal);
+      if (!arc) this.#turn.removeAttribute("class");
+      if (status === "updating") this.#blobs.forEach((b, i) => { b.removeAttribute("opacity"); b.setAttribute("class", `${colour} b b${i}`); });
+    };
+    if (!move || !from) { end(); return; }
+    let start;
+    const step = now => {
+      start ??= now; const t = (now - start) / 1000 / TURN;
+      if (t >= 1) { end(); return; }
+      this.#draw(mix(from, goal, t)); this.#raf = requestAnimationFrame(step);
+    };
+    this.#draw(from); this.#raf = requestAnimationFrame(step);
+  }
+  /** One picture of a change, for tests: t from 0 to 1. */
+  static between(a, b, t, name) {
+    const app = G.apps[name], dot = new Dot(b, {transform: `translate(${app.status})`}, app);
+    dot.#draw(mix(dot.#goal(a), dot.#goal(b), t)); return dot;
+  }
+  #draw(v) {
+    this.#now = v; this.#inner.setAttribute("transform", `translate(${f(v.at[0])} ${f(v.at[1])})`);
+    for (const g of this.#gap) { g.setAttribute("stroke-dasharray", `${f(v.shut)} 2`); g.setAttribute("opacity", v.shut < .02 || v.shut === 1 ? 0 : 1); }
+    this.#line?.setAttribute("d", v.shut === 1 ? this.#app.whole : this.#app.line);
+    this.#blobs.forEach((b, i) => {
+      const [hole, x, ...p] = v.o[i]; let d = "M";
+      for (let k = 0; k < p.length; k += 2) d += (k ? "L" : "") + f(p[k]) + " " + f(p[k + 1]);
+      if (hole > .05) d += `ZM${f(x + hole)} 0A${f(hole)} ${f(hole)} 0 1 0 ${f(x - hole)} 0A${f(hole)} ${f(hole)} 0 1 0 ${f(x + hole)} 0`;
+      b.setAttribute("d", d + "Z"); b.setAttribute("opacity", f(v.seen[i]));
+    });
+    this.#arc.setAttribute("stroke-dasharray", `${f(v.arc)} 2`); this.#arc.setAttribute("opacity", v.arc < .02 ? 0 : 1);
+  }
+}
+function mix(a, b, t) {
+  const k = spring(t), e = smooth(t, 0, .8), open = (v, w) => lerp(v, w, w > v ? smooth(t, .1, .6) : smooth(t, 0, .25));   // a ring closes before it splits
+  return {o: a.o.map((p, i) => p.map((v, j) => j ? lerp(v, b.o[i][j], k) : open(v, b.o[i][0]))),
+    arc: open(a.arc, b.arc), at: a.at.map((v, i) => lerp(v, b.at[i], k)),
+    shut: lerp(a.shut, b.shut, b.shut > a.shut ? smooth(t, .18, .4) : smooth(t, 0, .22)), seen: a.seen.map((v, i) => lerp(v, b.seen[i], e))};
+}
 
 let sheet, count = 0;
 const Base = globalThis.HTMLElement ?? class {};   // so that a server can import the file too
 
 export class PerecixLogo extends Base {
+  static between = Dot.between;
   static observedAttributes = ["variant", "status", "intro"];
-  #root; #raf = 0; #played = false; #parts; #name;
+  #root; #raf = 0; #played = false; #parts; #name; #dot;
 
   connectedCallback() {
     if (!this.#root) {
@@ -98,12 +196,15 @@ export class PerecixLogo extends Base {
       this.#label();
       if (this.#raf) { if (G.apps[this.variant]) { cancelAnimationFrame(this.#raf); this.#raf = 0; this.#over(); } else this.#moving(); }
     }
-    if (!this.#raf) this.#still();
+    if (this.#raf) return;   // the intro shows it at its end
+    if (name === "status" && this.#dot) this.#dot.to(this.#look(), !matchMedia("(prefers-reduced-motion:reduce)").matches);
+    else this.#still();
   }
+  #look() { const s = this.status; return s === "default" && !G.apps[this.variant] ? "ok" : s; }   // the dot of the logo is the big one
 
   get variant() { const v = this.getAttribute("variant"); return v === "mark" || Object.hasOwn(G.apps, v) ? v : "logo"; }
   set variant(v) { this.#set("variant", v); }
-  get status() { const s = this.getAttribute("status"); return STATUS.includes(s) ? s : "ok"; }
+  get status() { const s = this.getAttribute("status"); return STATUS.includes(s) ? s : "default"; }
   set status(v) { this.#set("status", v); }
   get theme() { return this.getAttribute("theme") ?? "auto"; }
   set theme(v) { this.#set("theme", v); }
@@ -149,14 +250,15 @@ export class PerecixLogo extends Base {
     this.#parts = null;
     const app = G.apps[this.variant];
     if (app) {
-      this.#show(make("g", {}, make("path", {d: app[0], class: "l", "stroke-width": 13}),
-        make("g", {transform: `translate(${app[1]} ${app[2]})`, part: "dot"}, ...SHAPES[this.status]())));
+      this.#dot = new Dot(this.#look(), {transform: `translate(${app.status})`}, app);
+      this.#show(make("g", {}, this.#dot.lines, this.#dot.g));
       return;
     }
     this.#show(make("g", {transform: this.#place(99)}, make("path", {d: STILL, class: "l", "stroke-width": 22}),
-      make("g", {transform: `translate(138 62) scale(${19 / 17})`, part: "dot"}, ...SHAPES[this.status]())));
+      (this.#dot = new Dot(this.#look(), {transform: `translate(138 62) scale(${19 / 17})`})).g));
   }
   #moving() {
+    this.#dot = null;
     const id = "perecix" + ++count, box = {maskUnits: "userSpaceOnUse", x: -60, y: -60, width: 320, height: 320};
     const line = () => make("path", {class: "l", "stroke-width": 22}), gap = () => make("path", {fill: "none", stroke: "#000", "stroke-width": 33, "stroke-linejoin": "round"});
     const p = [line(), gap(), gap(), line(), line(), gap(), line()], hole = [...G.salt, G.DOT].map(() => make("circle", {fill: "#000"}));

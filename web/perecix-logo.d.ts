@@ -1,4 +1,4 @@
-export type PerecixStatus = "ok" | "offline" | "loading" | "updating" | "warning" | "error" | "paused";
+export type PerecixStatus = "default" | "ok" | "offline" | "loading" | "updating" | "warning" | "error" | "paused";
 
 export class PerecixLogo extends HTMLElement {
   variant: "logo" | "mark" | "home" | "safe" | "notes";

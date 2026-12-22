@@ -13,10 +13,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 INK, GREEN = "#141414", "#1FA971"            # light background
 PAPER, MINT, NIGHT = "#F2F2EF", "#3CCB8B", "#17191C"   # dark background
-APPS = {   # one line drawing and the place of its dot, in a 200 x 200 square
-    "home": ("M52 98L100 56L148 98M64 90V146H136V90", 100, 118),
-    "safe": ("M70 90H130a14 14 0 0 1 14 14V136a14 14 0 0 1-14 14H70a14 14 0 0 1-14-14V104a14 14 0 0 1 14-14ZM76 90V74a24 24 0 0 1 48 0V90", 100, 120),
-    "notes": ("M70 52H130a14 14 0 0 1 14 14V124L122 146H70a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14ZM144 124H128a6 6 0 0 0-6 6V146", 98, 96),
+APPS = {   # in a 200 x 200 square: the line with its gap, what closes the gap, the closed line, the dot in the gap, the place of a status
+    "home": dict(line="M52 98L100 56L117 71M64 90V146H136V117", gap=["M117 71L148 98", "M136 117V90"], whole="M52 98L100 56L148 98M64 90V146H136V90", dot=(139, 90), status=(100, 118)),
+    "safe": dict(line="M76 90V74a24 24 0 0 1 48 0V90H70a14 14 0 0 0-14 14V136a14 14 0 0 0 14 14H130a14 14 0 0 0 14-14V117",
+                 gap=["M124 90H130a14 14 0 0 1 9.9 4.1", "M144 117V104a14 14 0 0 0-4.1-9.9"],
+                 whole="M70 90H130a14 14 0 0 1 14 14V136a14 14 0 0 1-14 14H70a14 14 0 0 1-14-14V104a14 14 0 0 1 14-14ZM76 90V74a24 24 0 0 1 48 0V90", dot=(149, 91), status=(100, 120)),
+    "notes": dict(line="M112 52H70a14 14 0 0 0-14 14V132a14 14 0 0 0 14 14H122L144 124V86M144 124H128a6 6 0 0 0-6 6V146",
+                  gap=["M112 52H130a14 14 0 0 1 9.9 4.1", "M144 86V66a14 14 0 0 0-4.1-9.9"],
+                  whole="M70 52H130a14 14 0 0 1 14 14V124L122 146H70a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14ZM144 124H128a6 6 0 0 0-6 6V146", dot=(138, 58), status=(98, 96)),
 }
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 
@@ -41,10 +45,10 @@ def icon(radius):
 
 
 def app(name, radius):
-    d, x, y = APPS[name]
+    d, (x, y) = APPS[name]["line"], APPS[name]["dot"]
     return (f'<svg {NS} viewBox="0 0 200 200"><rect width="200" height="200" rx="{radius}" fill="{INK}"/>'
             f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="{x}" cy="{y}" r="17" fill="{GREEN}"/></svg>')
+            f'<circle cx="{x}" cy="{y}" r="13" fill="{GREEN}"/></svg>')
 
 
 def element():

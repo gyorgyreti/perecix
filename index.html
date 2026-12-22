@@ -81,7 +81,7 @@ html[lang=hu] [data-en]{display:none}
 
 <section>
   <h2><span data-en>Three apps, one dot</span><span data-hu>Három app, egy pont</span></h2>
-  <p><span data-en>The dot tells you how things are. Its colour and its shape change together, so it can be read without telling colours apart. Choose a status:</span><span data-hu>A pont megmutatja, mi a helyzet. A színe és az alakja együtt változik, ezért az is érti, aki nem különbözteti meg a színeket. Válassz állapotot:</span></p>
+  <p><span data-en>At rest the dot sits in the gap of the line. When there is something to say it goes in, the line closes, and the dot becomes the status. Colour and shape change together, so it can be read without telling colours apart. Choose a status:</span><span data-hu>Alapból a pont a vonal résében ül. Ha van mit jelezni, bemegy, a vonal bezárul, és a pont állapottá alakul. A színe és az alakja együtt változik, ezért az is érti, aki nem különbözteti meg a színeket. Válassz állapotot:</span></p>
   <div class="states" id="states"></div>
   <div class="trio" id="trio"></div>
   <h3><span data-en>Every status</span><span data-hu>Minden állapot</span></h3>
@@ -90,7 +90,7 @@ html[lang=hu] [data-en]{display:none}
 
 <section>
   <h2><span data-en>There is room for the next one</span><span data-hu>Mindig jöhet mellé új</span></h2>
-  <p><span data-en>Every icon follows the same rule: one simple drawing in one colour, and one dot that means something in it. These are examples.</span><span data-hu>Minden ikon ugyanazt a szabályt követi: egy egyszerű rajz egy színnel, és egy pont, amelynek szerepe van benne. Ezek példák.</span></p>
+  <p><span data-en>Every icon follows the same rule: one simple line in one colour, broken at the upper right, and the dot in the gap. These are examples.</span><span data-hu>Minden ikon ugyanazt a szabályt követi: egy egyszerű vonalrajz egy színnel, amely jobbra fent megszakad, és a résben ül a pont. Ezek példák.</span></p>
   <div class="apps" id="apps" aria-hidden="true"></div>
 </section>
 
@@ -100,7 +100,7 @@ html[lang=hu] [data-en]{display:none}
   <pre><code>&lt;script type="module" src="perecix-logo.js"&gt;&lt;/script&gt;
 
 &lt;perecix-logo intro&gt;&lt;/perecix-logo&gt;
-&lt;perecix-logo variant="home" status="<b id="code">ok</b>"&gt;&lt;/perecix-logo&gt;</code></pre>
+&lt;perecix-logo variant="home" status="<b id="code">default</b>"&gt;&lt;/perecix-logo&gt;</code></pre>
   <p class="links"><a href="web/perecix-logo.js" download><span data-en>Download</span><span data-hu>Letöltés</span></a><a href="https://github.com/gyorgyreti/perecix#in-an-app" data-en>How to use it</a><a href="https://github.com/gyorgyreti/perecix/blob/main/README.hu.md#egy-appban" data-hu>Használat</a></p>
 </section>
 
@@ -130,22 +130,21 @@ html[lang=hu] [data-en]{display:none}
 <script>
 const $=i=>document.getElementById(i),root=document.documentElement;
 const two=(en,hu)=>`<span data-en>${en}</span><span data-hu>${hu}</span>`;
-const STATES=[['ok','Fine','Rendben'],['offline','Offline','Nincs kapcsolat'],['loading','Loading','Töltés'],['updating','Updating','Frissítés'],['warning','Warning','Figyelem'],['error','Error','Hiba'],['paused','Paused','Szünet']];
+const STATES=[['default','At rest','Alap'],['ok','Fine','Rendben'],['offline','Offline','Nincs kapcsolat'],['loading','Loading','Töltés'],['updating','Updating','Frissítés'],['warning','Warning','Figyelem'],['error','Error','Hiba'],['paused','Paused','Szünet']];
 const TRIO=['home','safe','notes'],name=v=>v[0].toUpperCase()+v.slice(1),logo=(v,s,more='')=>`<perecix-logo variant="${v}" status="${s}"${more}></perecix-logo>`;
-$('trio').innerHTML=TRIO.map(v=>`<figure><div class="app">${logo(v,'ok')}</div><figcaption>Perecix <b>${name(v)}</b></figcaption></figure>`).join('');
+$('trio').innerHTML=TRIO.map(v=>`<figure><div class="app">${logo(v,'default')}</div><figcaption>Perecix <b>${name(v)}</b></figcaption></figure>`).join('');
 STATES.forEach(([s,en,hu],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=two(en,hu);
  b.onclick=()=>{$('trio').querySelectorAll('perecix-logo').forEach(x=>x.setAttribute('status',s));$('code').textContent=s;[...$('states').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
  $('states').append(b);if(!i)b.click()});
 $('all').innerHTML='<span></span>'+TRIO.map(v=>`<span class="who">${name(v)}</span>`).join('')+STATES.map(([s,en,hu])=>`<span class="st">${two(en,hu)}</span>`+TRIO.map(v=>logo(v,s,' aria-hidden="true"')).join('')).join('');
-const APPS=[
-["M70 62 H130 a14 14 0 0 1 14 14 V134 a14 14 0 0 1 -14 14 H70 a14 14 0 0 1 -14 -14 V76 a14 14 0 0 1 14 -14 Z M76 50 V66 M124 50 V66",118,120],
-["M48 146 L86 90 L110 124 L122 108 L152 146 Z",132,68],
-["M96 134 V54 C100 72 134 72 130 98",80,136],
-["M100 54 a46 42 0 1 1 -23 79 L54 146 L62 121 A46 42 0 0 1 100 54 Z",100,96],
-["M74 146 H128 a22 22 0 0 0 2 -44 a33 33 0 0 0 -62 -6 a25 25 0 0 0 6 50 Z",146,66],
-["M132 132 L152 152 M144 96 a48 48 0 1 1 -96 0 a48 48 0 0 1 96 0 Z",96,96],
-];
-$('apps').innerHTML=APPS.map(([d,x,y])=>`<div class="app"><svg viewBox="0 0 200 200"><path class="g" d="${d}"/><circle cx="${x}" cy="${y}" r="12" fill="var(--dot)"/></svg></div>`).join('');
+const APPS=[   // the line is broken at the upper right, the dot sits in the gap
+["M112 62H70a14 14 0 0 0-14 14V134a14 14 0 0 0 14 14H130a14 14 0 0 0 14-14V96M78 50V72M104 50V72",138,68],
+["M112 58H66a14 14 0 0 0-14 14V128a14 14 0 0 0 14 14H134a14 14 0 0 0 14-14V93M56 132L82 104L102 124L116 112L142 134",141,65],
+["M145.9 93A46 42 0 0 1 77 133L54 146L62 121A46 42 0 0 1 109.6 54.9",135,69],
+["M142 106a21 21 0 0 1-12 40H74a25 25 0 0 1-6-50a33 33 0 0 1 43-24",136,80],
+["M143.1 86.8A48 48 0 1 1 105.2 48.9M132 132L152 152",130,62],
+["M149.1 90.5A50 50 0 1 1 109.5 50.9M100 76V102L118 112",135,65]];
+$('apps').innerHTML=APPS.map(([d,x,y])=>`<div class="app"><svg viewBox="0 0 200 200"><path class="g" d="${d}"/><circle cx="${x}" cy="${y}" r="13" fill="var(--dot)"/></svg></div>`).join('');
 const dark=matchMedia('(prefers-color-scheme:dark)');
 function colours(){const c=dark.matches?[['#F2F2EF','Paper','Papír'],['#3CCB8B','Mint','Menta'],['#17191C','Night','Éjszaka']]:[['#141414','Ink','Fekete'],['#1FA971','Green','Zöld'],['#FFFFFF','White','Fehér']];
  $('cols').innerHTML=c.map(([h,en,hu])=>`<button type="button" data-c="${h}"><div class="sw" style="background:${h}"></div><b>${two(en,hu)}</b><code>${h}</code></button>`).join('')}

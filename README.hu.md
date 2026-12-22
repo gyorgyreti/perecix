@@ -40,7 +40,7 @@ import "./perecix-logo.js";
 | Attribútum | Érték |
 |---|---|
 | `variant` | `logo` (alapérték), `mark` (csak a jel), vagy egy app: `home`, `safe`, `notes` |
-| `status` | `ok` (alapérték), `offline`, `loading`, `updating`, `warning`, `error`, `paused`: a pont változik |
+| `status` | `default` (alapérték, a pont a résben), `ok`, `offline`, `loading`, `updating`, `warning`, `error`, `paused`: a pont átalakul |
 | `theme` | `auto` (alapérték, a rendszert követi), `light`, `dark` |
 | `intro` | egyszer lejátssza az animációt (`logo` és `mark`); a végén `introend` esemény jön, a `replay()` újra lejátssza |
 
@@ -64,7 +64,11 @@ declare module "react" {
 ## Szabályok
 
 - **Két-három szín:** fekete `#141414`, zöld `#1FA971`, háttér. Sötétben: `#F2F2EF`, `#3CCB8B`, `#17191C`.
-- **A pont a márkajel.** Egy appikon egy egyszerű vonalrajz és egy pont.
+- **A résben ülő pont az ismertetőjelünk.** Minden logóban jobbra fent megszakad a vonal, és a résben ül a pont: az x-ben és
+  minden appikonban. Az új ikonok is ezt követik. A rés nem változtathatja meg a jelentést (a lakat zárva marad).
+- **A pont bemegy, a vonal bezárul.** Ha az appnak van mondanivalója, a pont becsúszik, állapottá alakul, és a vonal ugyanolyan
+  gyorsan bezárul mögötte, mint ahogy nyílik. Ha nincs, a vonal kinyílik, és a pont visszaül a résbe.
+  Az állapot sosem kicserélődik, hanem átalakul a következővé.
 - **A pont a színével és az alakjával együtt jelzi az állapotot:** teli kör = rendben, üres karika = nincs kapcsolat,
   ív = töltés, borostyánsárga háromszög = figyelmeztetés, piros rombusz = hiba.
 - **A felirat x-e maga a jel.** A jel sosem áll a szó mellett, csak önmagában vagy a szó utolsó betűjeként.

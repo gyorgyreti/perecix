@@ -40,7 +40,7 @@ import "./perecix-logo.js";
 | Attribute | Value |
 |---|---|
 | `variant` | `logo` (default), `mark`, or an app: `home`, `safe`, `notes` |
-| `status` | `ok` (default), `offline`, `loading`, `updating`, `warning`, `error`, `paused`: the dot changes |
+| `status` | `default` (the dot in its gap), `ok`, `offline`, `loading`, `updating`, `warning`, `error`, `paused`: the dot turns into it |
 | `theme` | `auto` (default, follows the system), `light`, `dark` |
 | `intro` | plays the animation once (`logo` and `mark`); `introend` is sent at its end, `replay()` plays it again |
 
@@ -64,7 +64,11 @@ declare module "react" {
 ## Rules
 
 - **Two or three colours:** ink `#141414`, green `#1FA971`, background. On dark: `#F2F2EF`, `#3CCB8B`, `#17191C`.
-- **The dot is the sign.** An app icon is one simple line drawing and one dot.
+- **The dot in the gap is our signature.** In every logo the line is broken at the upper right, and the dot sits in the gap:
+  in the x and in every app icon. A new icon follows this too. The gap must not change the meaning (a lock stays locked).
+- **The dot goes in, the line closes.** When an app has something to say, the dot slides inside and becomes the status,
+  and the line closes behind it as fast as it opens. With nothing to say the line opens and the dot goes back to its gap.
+  A status never just swaps: it turns into the next one.
 - **The dot shows status by colour and shape together:** filled circle = fine, empty ring = offline, arc = loading,
   amber triangle = warning, red diamond = error.
 - **The x of the lettering is the mark itself.** The mark never stands beside the word, only alone or as its last letter.
