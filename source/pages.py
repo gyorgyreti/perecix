@@ -122,10 +122,11 @@ MORE = {"home": f'''<section class="block">
 
 
 def show(key, a):
-    """What the app does, seen: its demo, or its video once <app>/video.mp4 is there; nothing until then."""
+    """What the app does, seen: its demo, or its video once <app>/video-hu.mp4 and video-en.mp4 are there; nothing until then."""
     seen = DEMO.get(key)
-    if os.path.exists(os.path.join(ROOT, key, "video.mp4")):
-        seen = '<video class="demo" src="video.mp4" autoplay muted loop playsinline controls></video>'
+    if all(os.path.exists(os.path.join(ROOT, key, f"video-{l}.mp4")) for l in ("hu", "en")):
+        seen = "\n  ".join(f'<video class="demo" data-{l} src="video-{l}.mp4" poster="video-{l}.jpg" preload="none" playsinline controls></video>' for l in ("hu", "en"))
+        seen += "\n  <script>addEventListener('language',()=>document.querySelectorAll('video.demo').forEach(v=>v.pause()))</script>"
     return f'''<section class="block">
   <h3>{two(a["demo"][0], a["demo"][1])}</h3>
   <p>{two(a["demo"][2], a["demo"][3])}</p>

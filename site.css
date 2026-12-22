@@ -82,7 +82,7 @@ dd{color:var(--soft);max-width:33em}
 .product .app h1+p{font-size:clamp(24px,2.5vw,36px);line-height:1.18;letter-spacing:-.02em;margin-top:20px;text-wrap:balance}
 .block{max-width:1360px;margin:0 auto;padding:90px var(--pad)}
 .block>p{color:var(--soft);max-width:36em;margin-top:18px}
-video.demo{display:block;width:100%;height:auto}
+video.demo{width:100%;height:auto;aspect-ratio:16/9}
 .demo{background:var(--tile);border-radius:36px;margin-top:40px;position:relative;overflow:hidden}
 .cmp{margin-top:44px}
 table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:17px;line-height:1.4}
