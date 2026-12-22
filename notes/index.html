@@ -10,7 +10,7 @@
 <meta property="og:description" content="Nem felejted el. Ott van előtted.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-notes-512.png">
 <link rel="icon" href="../icon/perecix-notes.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=86726324">
+<link rel="stylesheet" href="../site.css?v=4104e3c8">
 </head>
 <body class="product">
 <header>
@@ -35,17 +35,7 @@
   </div>
 </section>
 
-<section class="block">
-  <h3><span data-hu>Fogd meg. Írj rá. Ennyi.</span><span data-en>Grab it. Write on it. That’s it.</span></h3>
-  <p><span data-hu>Húzd arrébb a csíkjánál fogva, kattints bele, és írj. Az asztalodon is ilyen egyszerű. (Itt semmi nem mentődik.)</span><span data-en>Drag it by the strip, click into it and write. It’s just as easy on your desktop. (Nothing is saved here.)</span></p>
-  <div class="demo board" id="board"><div class="note n1"><div class="bar"></div><div contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-text-hu="Kenyér, tej, elem" data-text-en="Bread, milk, batteries">Kenyér, tej, elem</div></div><div class="note n2"><div class="bar"></div><div contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-text-hu="Péntekig visszahívni a szerelőt" data-text-en="Call the plumber back by Friday">Péntekig visszahívni a szerelőt</div></div><div class="note n3"><div class="bar"></div><div contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-text-hu="Ide írj valamit" data-text-en="Write something here">Ide írj valamit</div></div></div>
-<script>addEventListener('DOMContentLoaded',()=>{const b=$('board');let top=3;b.querySelectorAll('.note').forEach(n=>{const bar=n.firstChild,text=n.lastChild;let d;text.addEventListener('input',()=>text.dataset.own=1);
-text.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
-n.addEventListener('pointerdown',()=>n.style.zIndex=++top);
-bar.onpointerdown=e=>{e.preventDefault();bar.setPointerCapture(e.pointerId);d=[e.clientX-n.offsetLeft,e.clientY-n.offsetTop]};
-bar.onpointermove=e=>{if(!d)return;n.style.left=Math.max(0,Math.min(b.clientWidth-n.offsetWidth,e.clientX-d[0]))+'px';n.style.top=Math.max(0,Math.min(b.clientHeight-n.offsetHeight,e.clientY-d[1]))+'px'};bar.onpointerup=bar.onpointercancel=()=>d=null});
-const tell=()=>b.querySelectorAll('[contenteditable]').forEach(t=>{if(!t.dataset.own)t.textContent=t.getAttribute('data-text-'+root.lang)});addEventListener('language',tell);tell()})</script>
-</section>
+
 <section class="block">
   <h3><span data-hu>Amiért nem engeded el</span><span data-en>Why you’ll keep it</span></h3>
   <dl>

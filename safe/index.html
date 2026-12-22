@@ -10,7 +10,7 @@
 <meta property="og:description" content="Soha többé „elfelejtett jelszó”.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-safe-512.png">
 <link rel="icon" href="../icon/perecix-safe.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=86726324">
+<link rel="stylesheet" href="../site.css?v=4104e3c8">
 </head>
 <body class="product">
 <header>
@@ -35,15 +35,7 @@
   </div>
 </section>
 
-<section class="block">
-  <h3><span data-hu>Egér oda. Kattintás. Kész.</span><span data-en>Hover. Click. Done.</span></h3>
-  <p><span data-hu>Nem nyitsz meg semmit, nem keresgélsz. Próbáld ki: vidd az egeret a jobb szélen lévő fülre, vagy koppints rá. (A fiókok kitaláltak, a gombok itt nem másolnak.)</span><span data-en>Nothing to open, nothing to look for. Try it: move the mouse to the tab on the right edge, or tap it. (The accounts are made up and the buttons here copy nothing.)</span></p>
-  <div class="demo screen" id="screen"><div class="win"><span data-hu>Épp dolgozol valamin.</span><span data-en>You are in the middle of something.</span></div><button type="button" class="tab" id="tab" aria-expanded="false" aria-controls="panel" aria-label="Safe"></button><div class="panel" id="panel"><div><span><span data-hu>Levelezés</span><span data-en>Mail</span><small>anna@example.com</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div><div><span><span data-hu>Bank</span><span data-en>Bank</span><small>anna.minta</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div><div><span><span data-hu>Filmek</span><span data-en>Movies</span><small>anna@example.com</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div><div><span><span data-hu>Könyvtár</span><span data-en>Library</span><small>10482</small></span><button type="button" data-copy><span data-hu>Másolás</span><span data-en>Copy</span></button></div></div></div>
-<script>addEventListener('DOMContentLoaded',()=>{const s=$('screen'),t=$('tab'),p=$('panel');let timer,pinned=false;const open=o=>{clearTimeout(timer);s.classList.toggle('open',o);t.setAttribute('aria-expanded',o)};
-[t,p].forEach(e=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&open(true));e.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse'&&!pinned)timer=setTimeout(()=>open(false),250)})});
-t.onclick=()=>{pinned=!pinned;open(pinned)};s.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;open(false);t.focus()}});
-p.querySelectorAll('[data-copy]').forEach(b=>{const h=b.innerHTML;b.onclick=()=>{b.classList.add('done');b.innerHTML='<span data-hu>Kész</span><span data-en>Done</span>';setTimeout(()=>{b.classList.remove('done');b.innerHTML=h},1500)}})})</script>
-</section>
+
 <section class="block">
   <h3><span data-hu>Amiért rábízhatod</span><span data-en>Why you can trust it</span></h3>
   <dl>

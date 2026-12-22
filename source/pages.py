@@ -42,8 +42,8 @@ APPS = {
   story=[("default", "Kell egy jó jelszó?", "Need a good password?"), ("updating", "Kitalál egy erőset, és el is menti.", "It makes up a strong one and saves it."), ("ok", "Neked már nem kell megjegyezned.", "You never have to remember it.")],
   fine=("Ingyenes. Windows, macOS, Android.", "Free. Windows, macOS, Android."),
   demo=("Egér oda. Kattintás. Kész.", "Hover. Click. Done.",
-        "Nem nyitsz meg semmit, nem keresgélsz. Próbáld ki: vidd az egeret a jobb szélen lévő fülre, vagy koppints rá. (A fiókok kitaláltak, a gombok itt nem másolnak.)",
-        "Nothing to open, nothing to look for. Try it: move the mouse to the tab on the right edge, or tap it. (The accounts are made up and the buttons here copy nothing.)"),
+        "Nem nyitsz meg semmit, nem keresgélsz. A jelszó már a vágólapon van.",
+        "Nothing to open, nothing to look for. The password is already on the clipboard."),
   why_title=("Amiért rábízhatod", "Why you can trust it"),
   why=[(("Biztonság, ingyen", "Safety, for free"), ("A jó jelszó ne legyen pénzkérdés. A kétlépcsős kódok és a jelszógenerátor is benne van.", "Good passwords shouldn’t be a matter of money. Two-step codes and the password generator are included.")),
        (("Be is lép helyetted", "Signs in for you"), ("A Chrome-bővítmény kitölti a nevet, a jelszót és a kétlépcsős kódot. Ha kéred, a belépés gombot is megnyomja.", "The Chrome extension fills in the name, the password and the two-step code. If you ask it to, it presses the sign-in button too.")),
@@ -72,8 +72,8 @@ APPS = {
   story=[("default", "Ott van, ahol hagytad.", "Right where you left it."), ("updating", "Ráírtál. Már megy is a másik gépedre.", "You added a line. It’s already on its way to your other machine."), ("ok", "Mindkettőn ugyanaz vár.", "The same note waits on both.")],
   fine=("Ingyenes. Windows, macOS.", "Free. Windows, macOS."),
   demo=("Fogd meg. Írj rá. Ennyi.", "Grab it. Write on it. That’s it.",
-        "Húzd arrébb a csíkjánál fogva, kattints bele, és írj. Az asztalodon is ilyen egyszerű. (Itt semmi nem mentődik.)",
-        "Drag it by the strip, click into it and write. It’s just as easy on your desktop. (Nothing is saved here.)"),
+        "Odahúzod, ahol jó helyen van, kattintasz, és már írod is.",
+        "Drag it where it belongs, click, and write."),
   why_title=("Amiért nem engeded el", "Why you’ll keep it"),
   why=[(("Ingyenes, reklám nélkül", "Free, with no ads"), ("Egy cetliért ne kelljen előfizetni. Felteszed, és a tiéd.", "Nobody should need a subscription for a sticky note. Install it and it’s yours.")),
        (("Mindig felül", "Always on top"), ("Nyithatsz bármennyi ablakot, a cetli nem bújik el alájuk.", "Open as many windows as you like. The note won’t hide behind them.")),
@@ -105,18 +105,6 @@ const show=()=>{const t=L[root.lang];N.forEach((n,i)=>{n.classList.toggle('off',
 N.forEach((n,i)=>n.onclick=()=>{on[i]=on[i]?0:1;const up=on.filter(Boolean).length;
  if(lead<0||!on[lead]){lead=-1;clearTimeout(timer);if(up>=2){msg='move';timer=setTimeout(()=>{lead=on.findIndex(Boolean);msg='took';show()},1100)}else msg='low'}else msg=up<2?'low':'calm';show()});
 addEventListener('language',show);show()})</script>''',
- "safe": '''<div class="demo screen" id="screen"><div class="win">''' + two("Épp dolgozol valamin.", "You are in the middle of something.") + '''</div><button type="button" class="tab" id="tab" aria-expanded="false" aria-controls="panel" aria-label="Safe"></button><div class="panel" id="panel">''' + "".join(f'<div><span>{two(h, e)}<small>{u}</small></span><button type="button" data-copy>{two("Másolás", "Copy")}</button></div>' for h, e, u in (("Levelezés", "Mail", "anna@example.com"), ("Bank", "Bank", "anna.minta"), ("Filmek", "Movies", "anna@example.com"), ("Könyvtár", "Library", "10482"))) + '''</div></div>
-<script>addEventListener('DOMContentLoaded',()=>{const s=$('screen'),t=$('tab'),p=$('panel');let timer,pinned=false;const open=o=>{clearTimeout(timer);s.classList.toggle('open',o);t.setAttribute('aria-expanded',o)};
-[t,p].forEach(e=>{e.addEventListener('pointerenter',v=>v.pointerType==='mouse'&&open(true));e.addEventListener('pointerleave',v=>{if(v.pointerType==='mouse'&&!pinned)timer=setTimeout(()=>open(false),250)})});
-t.onclick=()=>{pinned=!pinned;open(pinned)};s.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=false;open(false);t.focus()}});
-p.querySelectorAll('[data-copy]').forEach(b=>{const h=b.innerHTML;b.onclick=()=>{b.classList.add('done');b.innerHTML='<span data-hu>Kész</span><span data-en>Done</span>';setTimeout(()=>{b.classList.remove('done');b.innerHTML=h},1500)}})})</script>''',
- "notes": '''<div class="demo board" id="board">''' + "".join(f'<div class="note n{i + 1}"><div class="bar"></div><div contenteditable="true" role="textbox" aria-multiline="true" spellcheck="false" data-text-hu="{h}" data-text-en="{e}">{h}</div></div>' for i, (h, e) in enumerate((("Kenyér, tej, elem", "Bread, milk, batteries"), ("Péntekig visszahívni a szerelőt", "Call the plumber back by Friday"), ("Ide írj valamit", "Write something here")))) + '''</div>
-<script>addEventListener('DOMContentLoaded',()=>{const b=$('board');let top=3;b.querySelectorAll('.note').forEach(n=>{const bar=n.firstChild,text=n.lastChild;let d;text.addEventListener('input',()=>text.dataset.own=1);
-text.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'))});
-n.addEventListener('pointerdown',()=>n.style.zIndex=++top);
-bar.onpointerdown=e=>{e.preventDefault();bar.setPointerCapture(e.pointerId);d=[e.clientX-n.offsetLeft,e.clientY-n.offsetTop]};
-bar.onpointermove=e=>{if(!d)return;n.style.left=Math.max(0,Math.min(b.clientWidth-n.offsetWidth,e.clientX-d[0]))+'px';n.style.top=Math.max(0,Math.min(b.clientHeight-n.offsetHeight,e.clientY-d[1]))+'px'};bar.onpointerup=bar.onpointercancel=()=>d=null});
-const tell=()=>b.querySelectorAll('[contenteditable]').forEach(t=>{if(!t.dataset.own)t.textContent=t.getAttribute('data-text-'+root.lang)});addEventListener('language',tell);tell()})</script>''',
 }
 
 TALK = [(("Kapcsold le az összes lámpát.", "Turn off all the lights."), ("Kikapcsoltam: Nappali lámpa, Állólámpa és Konyhai lámpa.", "Turned off: Living room lamp, Floor lamp and Kitchen lamp.")),
@@ -131,6 +119,18 @@ MORE = {"home": f'''<section class="block">
   <div role="status">{"".join(f'<p{" hidden" if i else ""}>{two(*a)}</p>' for i, (_, a) in enumerate(TALK))}</div></div>
   <script>document.querySelectorAll('.talk button').forEach((b,i,all)=>b.onclick=()=>{{all.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));document.querySelectorAll('.talk p').forEach((p,k)=>p.hidden=k!==i)}})</script>
 </section>'''}
+
+
+def show(key, a):
+    """What the app does, seen: its demo, or its video once <app>/video.mp4 is there; nothing until then."""
+    seen = DEMO.get(key)
+    if os.path.exists(os.path.join(ROOT, key, "video.mp4")):
+        seen = '<video class="demo" src="video.mp4" autoplay muted loop playsinline controls></video>'
+    return f'''<section class="block">
+  <h3>{two(a["demo"][0], a["demo"][1])}</h3>
+  <p>{two(a["demo"][2], a["demo"][3])}</p>
+  {seen}
+</section>''' if seen else ""
 
 
 def page(key, a):
@@ -184,11 +184,7 @@ def page(key, a):
   </div>
 </section>
 {MORE.get(key, "")}
-<section class="block">
-  <h3>{two(a["demo"][0], a["demo"][1])}</h3>
-  <p>{two(a["demo"][2], a["demo"][3])}</p>
-  {DEMO[key]}
-</section>
+{show(key, a)}
 <section class="block">
   <h3>{two(*a["why_title"])}</h3>
   <dl>
