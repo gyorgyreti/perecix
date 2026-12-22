@@ -8,10 +8,10 @@ from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 import dot
 from dot import fr, n, FPS, W, H
+from lettering import word
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-WORD = open(os.path.join(HERE, "wordmark.txt")).read().strip()
 INK, GREEN = "#141414", "#1FA971"            # light background
 PAPER, MINT, NIGHT = "#F2F2EF", "#3CCB8B", "#17191C"   # dark background
 NS = 'xmlns="http://www.w3.org/2000/svg"'
@@ -29,7 +29,7 @@ def mark(line, point):
 
 def lockup(line, point):
     return (f'<svg {NS} viewBox="46 80 520 140"><g transform="translate(20 60) scale(.9)">{mark(line, point)}</g>'
-            f'<path transform="translate(225 178)" d="{WORD}" fill="{line}"/></svg>')
+            f'<g transform="translate(225 178)">{word(line)}</g></svg>')
 
 
 def icon(radius):
@@ -37,19 +37,20 @@ def icon(radius):
             f'<g transform="translate(20 20) scale(.8)">{mark("#FFFFFF", GREEN)}</g></svg>')
 
 
-def curve_text(svg):
-    """The lettering as curves, so no font is needed anywhere."""
+def own_letters(svg):
+    """Puts our own lettering in the place of the text the motion code writes."""
     i, j = svg.index("<text"), svg.index("</text>") + 7
-    t = svg[i:j]; body = f'<path d="{WORD}" fill="{INK}"'
+    t = svg[i:j]
     op = re.search(r'<animate attributeName="opacity".*?/>', t)
     if op:
         x = re.search(r'<animate attributeName="x"(.*?)values="(.*?)"/>', t)
         moves = ";".join(v + " 178" for v in x[2].split(";"))
         new = (f'<g transform="translate(225 178)"><animateTransform attributeName="transform" type="translate"{x[1]}'
-               f'values="{moves}"/>{body}>{op.group()}</path></g>')
+               f'values="{moves}"/><g>{op.group()}{word(INK)}</g></g>')
     else:
         x, o = re.search(r' x="([\d.]+)"', t)[1], re.search(r'opacity="([\d.]+)"', t)[1]
-        new = f'<g transform="translate({x} 178)">{body} opacity="{o}"/></g>'
+        opacity = f' opacity="{o}"'
+        new = f'<g transform="translate({x} 178)">{word(INK, opacity)}</g>'
     return svg[:i] + new + svg[j:]
 
 
@@ -70,7 +71,7 @@ def video(path):
         def sheet(p):
             ids = list(range(n))[p::parts]; rows = -(-len(ids) // cols)
             cells = "".join(f'<svg x="{i % cols * vw}" y="{i // cols * vh}" width="{vw}" height="{vh}" viewBox="0 0 {W} {H}">'
-                            f'{curve_text(fr("C", q / FPS))}</svg>' for i, q in enumerate(ids))
+                            f'{own_letters(fr("C", q / FPS))}</svg>' for i, q in enumerate(ids))
             shot(f'<svg {NS} width="{cols * vw}" height="{rows * vh}"><rect width="100%" height="100%" fill="#fff"/>{cells}</svg>',
                  f"{d}/{p}.png", cols * vw, rows * vh)
             return p, ids
@@ -95,7 +96,7 @@ if __name__ == "__main__":
     save("logo/perecix-mark-dark.svg", f'<svg {NS} viewBox="0 0 200 200">{mark(PAPER, MINT)}</svg>')
     save("logo/perecix-logo.svg", lockup(INK, GREEN)); save("logo/perecix-logo-dark.svg", lockup(PAPER, MINT))
     save("icon/perecix-icon.svg", icon(46)); save("icon/perecix-icon-square.svg", icon(0))
-    moving = curve_text(dot.svg("C"))
+    moving = own_letters(dot.svg("C"))
     save("animation/perecix-animation.svg", moving)
     for a, b in ((INK, PAPER), ("#FFFFFF", NIGHT), ('"#fff"', f'"{NIGHT}"'), ("#ffffff", NIGHT), (GREEN, MINT), (GREEN.lower(), MINT)):
         moving = moving.replace(a, b)

@@ -41,7 +41,7 @@ def svg(v):
     return s[:i]+d+s[j:]
 NM={"A":"A  Kipattan","B":"B  Vezeti a vonalat","C":"C  Hullámot vet"}
 FW,FH=868,1260; COL=4; PARTS=4
-def full(t): return "".join(f'<svg y="{i*420}" width="868" height="420" viewBox="0 0 {W} {H}">{fr(v,t)}<text x="22" y="34" font-size="17" fill="#888" font-family="Avenir Next">{NM[v]}</text></svg>' for i,v in enumerate("ABC"))
+def full(t): return "".join(f'<svg y="{i*420}" width="868" height="420" viewBox="0 0 {W} {H}">{fr(v,t)}<text x="22" y="34" font-size="17" fill="#888">{NM[v]}</text></svg>' for i,v in enumerate("ABC"))
 if __name__=="__main__":
     for v in "ABC": open(f"perecix-pont-{v}.svg","w").write(svg(v))
     for p in range(PARTS):

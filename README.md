@@ -17,9 +17,9 @@ Website: https://gyorgyreti.github.io/perecix/ (`index.html`)
 - **The dot is the sign.** An app icon is one simple line drawing and one dot.
 - **The dot shows status by colour and shape together:** filled circle = fine, empty ring = offline, arc = loading,
   amber triangle = warning, red diamond = error.
+- **The lettering is our own,** drawn from the same round-ended lines as the mark (`source/lettering.py`). No font is used.
 - No gradients, no neon colours.
 
 ## Open points
 
-- The lettering is curves taken from Avenir Next Demi Bold. Check its licence or draw own letters before going public.
 - No search for similar logos has been made yet.

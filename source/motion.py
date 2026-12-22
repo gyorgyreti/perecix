@@ -1,6 +1,6 @@
 import math, bisect
 K,GR,BG="#141414","#1FA971","#FFFFFF"; FPS=30; W,H=620,300; N=60; C=3
-FT='font-family="Avenir Next, Nunito, Arial" font-weight="600" letter-spacing="-2"'
+FT=''   # only a placeholder: build.py puts our own letters here
 sm=lambda t,a,b:(lambda x:x*x*x*(x*(6*x-15)+10))(max(0,min(1,(t-a)/(b-a))))
 lerp=lambda a,b,k:a+(b-a)*k
 q=math.radians; SQ=1; V=385

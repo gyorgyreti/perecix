@@ -17,9 +17,9 @@ Weboldal: https://gyorgyreti.github.io/perecix/ (`index.html`)
 - **A pont a márkajel.** Egy appikon egy egyszerű vonalrajz és egy pont.
 - **A pont a színével és az alakjával együtt jelzi az állapotot:** teli kör = rendben, üres karika = nincs kapcsolat,
   ív = töltés, borostyánsárga háromszög = figyelmeztetés, piros rombusz = hiba.
+- **A felirat saját rajz,** ugyanazokból a kerek végű vonalakból, mint a jel (`source/lettering.py`). Betűtípus nincs benne.
 - Nincs színátmenet, nincs neonszín.
 
 ## Nyitott kérdések
 
-- A felirat az Avenir Next Demi Bold betűiből készült görbe. Nyilvánosság előtt meg kell nézni a licencét, vagy saját betűket rajzolni.
 - Hasonló logókra még nem volt keresés.
