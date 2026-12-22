@@ -2,6 +2,8 @@
 
 A Perecix appcsalád (munkanév) arculati fájljai. In English: [README.md](README.md)
 
+Weboldal: https://gyorgyreti.github.io/perecix/ (`index.html`)
+
 | Mappa | Tartalom |
 |---|---|
 | `logo/` | a jel és a feliratos logó, világos és sötét (`-dark`) háttérre, átlátszó |

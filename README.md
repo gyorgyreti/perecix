@@ -2,6 +2,8 @@
 
 Brand files of the Perecix app family (working name). Magyarul: [README.hu.md](README.hu.md)
 
+Website: https://gyorgyreti.github.io/perecix/ (`index.html`)
+
 | Folder | Content |
 |---|---|
 | `logo/` | the mark and the logo with lettering, for light and dark (`-dark`) backgrounds, transparent |

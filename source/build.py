@@ -95,7 +95,11 @@ if __name__ == "__main__":
     save("logo/perecix-mark-dark.svg", f'<svg {NS} viewBox="0 0 200 200">{mark(PAPER, MINT)}</svg>')
     save("logo/perecix-logo.svg", lockup(INK, GREEN)); save("logo/perecix-logo-dark.svg", lockup(PAPER, MINT))
     save("icon/perecix-icon.svg", icon(46)); save("icon/perecix-icon-square.svg", icon(0))
-    save("animation/perecix-animation.svg", curve_text(dot.svg("C")))
+    moving = curve_text(dot.svg("C"))
+    save("animation/perecix-animation.svg", moving)
+    for a, b in ((INK, PAPER), ("#FFFFFF", NIGHT), ('"#fff"', f'"{NIGHT}"'), ("#ffffff", NIGHT), (GREEN, MINT), (GREEN.lower(), MINT)):
+        moving = moving.replace(a, b)
+    save("animation/perecix-animation-dark.svg", moving)
     jobs = [(icon(46), f"icon/perecix-icon-{s}.png", s) for s in (512, 1024)] + [(icon(0), "icon/perecix-icon-square-1024.png", 1024)]
     with ThreadPoolExecutor(3) as ex:
         list(ex.map(lambda j: shot(j[0], os.path.join(ROOT, j[1]), j[2], j[2]), jobs))
