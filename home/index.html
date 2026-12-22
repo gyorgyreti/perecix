@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- made by source/pages.py -->
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-en="Perecix Home: Your whole home in one place. On your machine.">Perecix Home: Az egész otthonod egy helyen. A te gépeden.</title>
+<meta name="description" content="Az egész otthonod egy helyen. A te gépeden. Klíma, lámpa, konnektor, kamera, időjárás-állomás, több gyártótól, egy felületen.">
+<meta property="og:title" content="Perecix Home">
+<meta property="og:description" content="Az egész otthonod egy helyen. A te gépeden.">
+<meta property="og:image" content="https://gyorgyreti.github.io/perecix/icon/perecix-home-512.png">
+<link rel="icon" href="../icon/perecix-home.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="product">
+<header>
+  <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
+  <a class="x" data-in href="../home/" aria-current=page>Home</a><a class="x" data-in href="../safe/">Safe</a><a class="x" data-in href="../notes/">Notes</a>
+  <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+</header>
+<main>
+<section class="app">
+  <div class="tile"><perecix-logo variant="home"></perecix-logo></div>
+  <div>
+    <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
+    <h1>Home</h1>
+    <p><span data-hu>Az egész otthonod egy helyen. A te gépeden.</span><span data-en>Your whole home in one place. On your machine.</span></p>
+    <p class="d"><span data-hu>Klíma, lámpa, konnektor, kamera, időjárás-állomás, több gyártótól, egy felületen.</span><span data-en>Air conditioners, lights, plugs, cameras and weather stations from different makers, on one screen.</span></p>
+    <ol class="story">
+      <li><button type="button" data-s="default"><span data-hu>Minden csendes.</span><span data-en>All quiet.</span></button></li>
+      <li><button type="button" data-s="warning"><span data-hu>Nyitva maradt egy ablak.</span><span data-en>A window was left open.</span></button></li>
+      <li><button type="button" data-s="ok"><span data-hu>Becsuktad. Rendben.</span><span data-en>You closed it. All fine.</span></button></li>
+    </ol>
+    <p class="fine"><span data-hu>Raspberry Pi, Mac, Linux. Böngészőből, telefonról is.</span><span data-en>Raspberry Pi, Mac, Linux. From any browser, your phone too.</span></p>
+  </div>
+</section>
+<section class="block">
+  <h3><span data-hu>Ha az egyik gép leáll, egy másik folytatja.</span><span data-en>If one machine stops, another carries on.</span></h3>
+  <p><span data-hu>A központ nem egy doboz, hanem egy szerep. Három géptől kezdve magától átkerül egy másikra, ha a mostani kiesik. Kapcsold ki azt, amelyiken a pont van.</span><span data-en>The central is not a box but a role. With three or more machines it moves to another by itself when the current one fails. Switch off the one with the dot.</span></p>
+  <div class="demo"><div class="nodes" id="nodes"><button type="button" class="node lead" aria-pressed="true"><b><span data-hu>Nappali</span><span data-en>Living room</span></b><small></small><i></i></button><button type="button" class="node" aria-pressed="true"><b><span data-hu>Padlás</span><span data-en>Attic</span></b><small></small><i></i></button><button type="button" class="node" aria-pressed="true"><b><span data-hu>Műhely</span><span data-en>Workshop</span></b><small></small><i></i></button></div><p class="say" id="say" role="status"></p></div>
+<script>addEventListener('DOMContentLoaded',()=>{const N=[...$('nodes').children],L={hu:{lead:'Ez most a központ',on:'Készen áll',off:'Kikapcsolva',calm:'Minden rendben, az otthonod működik.',move:'Kiesett a központ. A többiek választanak…',took:n=>'A '+n+' vette át. Minden megy tovább.',low:'Egyetlen gép maradt. Átvenni már nincs kinek, kapcsolj vissza egyet.'},en:{lead:'This is the central now',on:'Standing by',off:'Switched off',calm:'All fine, your home is working.',move:'The central is gone. The others are choosing…',took:n=>'The '+n.toLowerCase()+' took over. Everything carries on.',low:'Only one machine is left. No one can take over, so switch one back on.'}};
+let on=[1,1,1],lead=0,msg='calm',timer;const name=i=>N[i].querySelector('b [data-'+root.lang+']').textContent;
+const show=()=>{const t=L[root.lang];N.forEach((n,i)=>{n.classList.toggle('off',!on[i]);n.classList.toggle('lead',i===lead);n.setAttribute('aria-pressed',!!on[i]);n.querySelector('small').textContent=!on[i]?t.off:i===lead?t.lead:t.on});$('say').textContent=msg==='took'?t.took(name(lead)):t[msg]};
+N.forEach((n,i)=>n.onclick=()=>{on[i]=on[i]?0:1;const up=on.filter(Boolean).length;
+ if(lead<0||!on[lead]){lead=-1;clearTimeout(timer);if(up>=2){msg='move';timer=setTimeout(()=>{lead=on.findIndex(Boolean);msg='took';show()},1100)}else msg='low'}else msg=up<2?'low':'calm';show()});
+addEventListener('language',show);show()})</script>
+</section>
+<section class="block">
+  <h3><span data-hu>Amiben erős</span><span data-en>What it is good at</span></h3>
+  <dl>
+    <div><dt><span data-hu>Helyben vezérel</span><span data-en>Controls locally</span></dt><dd><span data-hu>Minden eszközt a saját helyi nyelvén szólít meg, ahol lehet. Felhőt csak ott használ, ahol nincs más út.</span><span data-en>It talks to every device in its own local language wherever possible. It uses a cloud only where there is no other way.</span></dd></div>
+    <div><dt><span data-hu>Nem egyetlen gépen múlik</span><span data-en>Does not hang on one machine</span></dt><dd><span data-hu>A felhasználók, a jelenetek és a szabályok több gépen is megvannak.</span><span data-en>Users, scenes and rules are kept on several machines.</span></dd></div>
+    <div><dt><span data-hu>Eszköz nélkül is kipróbálható</span><span data-en>Try it without devices</span></dt><dd><span data-hu>Szimulált lámpát, klímát vagy kamerát is hozzáadhatsz, és megnézheted, tetszik-e.</span><span data-en>Add a simulated lamp, air conditioner or camera and see whether you like it.</span></dd></div>
+    <div><dt><span data-hu>Az egész családé</span><span data-en>For the whole family</span></dt><dd><span data-hu>Megadhatod, ki melyik eszközt láthatja és kapcsolhatja.</span><span data-en>Decide who can see and switch which device.</span></dd></div>
+    <div><dt><span data-hu>Falra is való</span><span data-en>At home on the wall</span></dt><dd><span data-hu>Tableten vagy tévén saját képernyőket rendezhetsz el, éjszakai sötétítéssel.</span><span data-en>Arrange your own screens on a tablet or a TV, dimmed at night.</span></dd></div>
+  </dl>
+</section>
+<section class="block">
+  <h3><span data-hu>Mások mellett</span><span data-en>Next to the others</span></h3>
+  <p><span data-hu>A saját oszlopunk a mostani, készülő változatot írja le.</span><span data-en>Our own column describes the version in the making.</span></p>
+  <p class="key"><span data-hu>Ebben erős.</span><span data-en>Strong at this.</span></p>
+  <div class="cmp"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span hidden>-</span></th><th scope="col" role="columnheader" class="us">Perecix Home</th><th scope="col" role="columnheader">Home Assistant</th><th scope="col" role="columnheader">Apple Home</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Min fut</span><span data-en>Runs on</span></th><td role="cell" data-name="Perecix Home" class="us "><span data-hu>Raspberry Pi, Mac, Linux</span><span data-en>Raspberry Pi, Mac, Linux</span></td><td role="cell" data-name="Home Assistant" class=""><span data-hu>Raspberry Pi vagy mini PC saját rendszerrel, vagy konténerben, virtuális gépben</span><span data-en>A Raspberry Pi or mini PC with its own system, or in a container or virtual machine</span></td><td role="cell" data-name="Apple Home" class=""><span data-hu>Apple-eszközök; távoli eléréshez és automatizáláshoz otthoni központ (HomePod, HomeView, Apple TV)</span><span data-en>Apple devices; a home hub (HomePod, HomeView, Apple TV) for remote access and automations</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Ha a központ kiesik</span><span data-en>If the central fails</span></th><td role="cell" data-name="Perecix Home" class="us best"><span data-hu>Három géptől egy másik magától átveszi</span><span data-en>With three machines another takes over by itself</span></td><td role="cell" data-name="Home Assistant" class=""><span data-hu>Beépített átvételt nem találtunk, a közösség évek óta kéri</span><span data-en>We found no built-in takeover; the community has asked for it for years</span></td><td role="cell" data-name="Apple Home" class=""><span data-hu>Az aktív központot magától választja ki, ha több van</span><span data-en>Picks the active hub by itself if there are several</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Eszközkínálat</span><span data-en>Devices</span></th><td role="cell" data-name="Perecix Home" class="us "><span data-hu>20 meghajtó, a többségük még kísérleti</span><span data-en>20 drivers, most of them still experimental</span></td><td role="cell" data-name="Home Assistant" class="best"><span data-hu>Több mint 1600 integráció</span><span data-en>More than 1,600 integrations</span></td><td role="cell" data-name="Apple Home" class=""><span data-hu>HomeKit- és Matter-eszközök</span><span data-en>HomeKit and Matter accessories</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Matter</span><span data-en>Matter</span></th><td role="cell" data-name="Perecix Home" class="us "><span data-hu>Még nincs</span><span data-en>Not yet</span></td><td role="cell" data-name="Home Assistant" class="best"><span data-hu>Van</span><span data-en>Yes</span></td><td role="cell" data-name="Apple Home" class="best"><span data-hu>Van</span><span data-en>Yes</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Telefonon</span><span data-en>On your phone</span></th><td role="cell" data-name="Perecix Home" class="us "><span data-hu>Böngészőből</span><span data-en>In the browser</span></td><td role="cell" data-name="Home Assistant" class="best"><span data-hu>Saját app Androidra és iOS-re</span><span data-en>Its own app for Android and iOS</span></td><td role="cell" data-name="Apple Home" class="best"><span data-hu>Beépítve az iPhone-ba</span><span data-en>Built into the iPhone</span></td></tr>
+</tbody></table></div>
+  <p class="src"><span data-hu>Források, 2026. december 22-i állapot:</span><span data-en>Sources, as of 22 December 2026:</span> <a href="https://www.home-assistant.io/"><span data-hu>Home Assistant</span><span data-en>Home Assistant</span></a>, <a href="https://www.home-assistant.io/installation/"><span data-hu>Home Assistant: telepítés</span><span data-en>Home Assistant: installation</span></a>, <a href="https://github.com/orgs/home-assistant/discussions/3291"><span data-hu>Home Assistant: kérés az átvételre</span><span data-en>Home Assistant: request for takeover</span></a>, <a href="https://companion.home-assistant.io/"><span data-hu>Home Assistant Companion</span><span data-en>Home Assistant Companion</span></a>, <a href="https://support.apple.com/en-us/102557"><span data-hu>Apple: otthoni központ</span><span data-en>Apple: home hub</span></a>. <span data-hu>A terméknevek a tulajdonosaikéi.</span><span data-en>Product names belong to their owners.</span></p>
+</section>
+<section class="block">
+  <h3><span data-hu>Válassz inkább mást, ha</span><span data-en>Choose something else if</span></h3>
+  <ul class="other">
+    <li><span data-hu><b>Home Assistant</b>, ha sok és sokféle eszközöd van, vagy Zigbee- és Matter-eszközöket használsz. A kínálata messze a legnagyobb, és ma is kész termék.</span><span data-en><b>Home Assistant</b> if you have many different devices, or use Zigbee and Matter. Its range is by far the largest, and it is a finished product today.</span></li>
+    <li><span data-hu><b>Apple Home</b>, ha a családban mindenkinek iPhone-ja van, és minden eszközöd ismeri a HomeKitet vagy a Mattert.</span><span data-en><b>Apple Home</b> if everyone in the family has an iPhone and all your devices know HomeKit or Matter.</span></li>
+  </ul>
+</section>
+<section class="next"><div><h3><span data-hu>Nézd meg a többit is.</span><span data-en>See the others too.</span></h3><nav><a data-in href="../safe/">Safe</a><a data-in href="../notes/">Notes</a><a data-in href="../">Perecix</a></nav></div></section>
+</main>
+<script type="module" src="../web/perecix-logo.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perecix design</title>
+<meta name="description" content="Perecix: one line and one dot. The logo, the icons and the colours of an app family.">
+<meta property="og:title" content="Perecix">
+<meta property="og:description" content="One line and one dot.">
+<meta property="og:image" content="https://gyorgyreti.github.io/perecix/icon/perecix-icon-1024.png">
+<link rel="icon" href="../icon/perecix-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icon/perecix-icon-square-1024.png">
+<style>
+:root{--bg:#fff;--tile:#F4F4F2;--ink:#141414;--soft:#62625E;--dot:#1FA971;--line:#E2E2DE;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#17191C;--tile:#22252A;--ink:#F2F2EF;--soft:#A6A8A6;--dot:#3CCB8B;--line:#33373D}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 18px/1.55 ui-rounded,"SF Pro Rounded",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:flex-end;gap:4px;padding-top:20px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:12px;min-height:44px;padding:0 14px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--dot);outline-offset:2px}
+header .home{margin-right:auto;align-self:center;color:var(--ink)}
+header button{color:var(--soft)}
+header button[aria-pressed=true]{color:var(--ink);font-weight:600}
+.hero{text-align:center;padding-bottom:88px}
+.hero perecix-logo{display:block;width:100%;max-width:700px;margin:56px auto 64px;aspect-ratio:540/190}
+.hero noscript img{width:100%;max-width:700px;height:auto;margin:56px auto 64px}
+perecix-logo:not(:defined){aspect-ratio:1}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.2;letter-spacing:-.015em;font-weight:600;text-wrap:balance;margin-bottom:12px}
+.hero p{color:var(--soft);max-width:34em;margin:14px auto 18px}
+section p{color:var(--soft);max-width:38em}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.replay{border:1px solid var(--line)}
+.app svg,.app perecix-logo{display:block;width:100%;height:100%}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.trio .app{padding:6%}
+figcaption{text-align:center;margin-top:12px;color:var(--soft)}figcaption b{color:var(--ink);font-weight:600}
+h3{font-size:20px;font-weight:600;margin:52px 0 16px}
+.all{display:grid;grid-template-rows:auto repeat(3,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px 10px;align-items:center;justify-items:center}
+.all perecix-logo{width:100%;max-width:92px}.st,.who{font-size:15px;color:var(--soft);text-align:center;line-height:1.25}.who{justify-self:start;color:var(--ink);font-weight:600}
+pre{background:var(--tile);border-radius:18px;padding:20px 22px;margin-top:24px;overflow-x:auto;font:15px/1.6 ui-monospace,Menlo,Consolas,monospace}pre code{font:inherit}pre b{color:var(--dot)}
+p.links{display:flex;flex-wrap:wrap;gap:22px;margin-top:18px;color:inherit}
+.g{fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.states button{border:1px solid var(--line)}
+.states button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.apps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:32px}
+.app{background:var(--tile);border-radius:23%;aspect-ratio:1}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.cols button{height:auto;text-align:left;padding:0;border-radius:18px}
+.sw{height:120px;border-radius:18px;border:1px solid var(--line)}
+.cols b{display:block;font-weight:600;margin-top:10px}
+.cols code{font:15px ui-monospace,Menlo,Consolas,monospace;color:var(--soft)}
+.files{list-style:none;padding:0;margin-top:22px}
+.files li{border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between;padding:14px 0}
+.files li:first-child{border:0}
+a{color:inherit;text-decoration-color:var(--dot);text-decoration-thickness:2px;text-underline-offset:4px}
+.files .links{display:flex;gap:18px}
+footer{border-top:1px solid var(--line);padding:28px 0 56px;color:var(--soft)}
+[data-hu]{display:none}
+html[lang=hu] [data-hu]{display:revert}
+html[lang=hu] [data-en]{display:none}
+@media(max-width:760px){.apps{grid-template-columns:repeat(3,minmax(0,1fr))}.trio{gap:12px}.trio figcaption{font-size:15px}.sw{height:84px}.hero{padding-bottom:56px}section{padding:48px 0}.all{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:1.3fr repeat(3,minmax(0,1fr));grid-auto-columns:auto}.st{text-align:left;justify-self:start}.who{justify-self:center}}
+@media(prefers-reduced-motion:reduce){.replay{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="home" href="../"><span data-en>Perecix home</span><span data-hu>Perecix főoldal</span></a>
+  <button type="button" id="en" aria-pressed="true" lang="en">English</button>
+  <button type="button" id="hu" aria-pressed="false" lang="hu">Magyar</button>
+</header>
+<main>
+<div class="hero">
+  <perecix-logo intro id="film"></perecix-logo>
+  <noscript><picture><source media="(prefers-color-scheme:dark)" srcset="../logo/perecix-logo-dark.svg"><img src="../logo/perecix-logo.svg" alt="Perecix" width="540" height="190"></picture></noscript>
+  <h1><span data-en>One line and one dot</span><span data-hu>Egy vonal és egy pont</span></h1>
+  <p><span data-en>Perecix comes from “perec”, the Hungarian word for pretzel. A single line runs along the pretzel, and what stays behind is the x of the name.</span><span data-hu>A Perecix a perecből jön. Egyetlen vonal fut végig rajta, és ami ott marad belőle, az a név x-e.</span></p>
+  <button type="button" class="replay" id="replay"><span data-en>Play again</span><span data-hu>Lejátszás újra</span></button>
+</div>
+
+<section>
+  <h2><span data-en>Three apps, one dot</span><span data-hu>Három app, egy pont</span></h2>
+  <p><span data-en>At rest the dot sits in the gap of the line. When there is something to say it goes in, the line closes, and the dot becomes the status. Colour and shape change together, so it can be read without telling colours apart. Choose a status:</span><span data-hu>Alapból a pont a vonal résében ül. Ha van mit jelezni, bemegy, a vonal bezárul, és a pont állapottá alakul. A színe és az alakja együtt változik, ezért az is érti, aki nem különbözteti meg a színeket. Válassz állapotot:</span></p>
+  <div class="states" id="states"></div>
+  <div class="trio" id="trio"></div>
+  <h3><span data-en>Every status</span><span data-hu>Minden állapot</span></h3>
+  <div class="all" id="all"></div>
+</section>
+
+<section>
+  <h2><span data-en>There is room for the next one</span><span data-hu>Mindig jöhet mellé új</span></h2>
+  <p><span data-en>Every icon follows the same rule: one simple line in one colour, broken at the upper right, and the dot in the gap. These are examples.</span><span data-hu>Minden ikon ugyanazt a szabályt követi: egy egyszerű vonalrajz egy színnel, amely jobbra fent megszakad, és a résben ül a pont. Ezek példák.</span></p>
+  <div class="apps" id="apps" aria-hidden="true"></div>
+</section>
+
+<section>
+  <h2><span data-en>In any front end</span><span data-hu>Bármelyik frontendben</span></h2>
+  <p><span data-en>Every logo on this page is the same small element. One file, no dependencies. It is a standard custom element, so plain HTML, Svelte, React and others can all use it.</span><span data-hu>Az oldalon minden logó ugyanaz a kis elem. Egyetlen fájl, függőség nélkül. Szabványos egyedi elem, ezért sima HTML-be, Svelte-be, Reactbe és másba is beépíthető.</span></p>
+  <pre><code>&lt;script type="module" src="perecix-logo.js"&gt;&lt;/script&gt;
+
+&lt;perecix-logo intro&gt;&lt;/perecix-logo&gt;
+&lt;perecix-logo variant="home" status="<b id="code">default</b>"&gt;&lt;/perecix-logo&gt;</code></pre>
+  <p class="links"><a href="../web/perecix-logo.js" download><span data-en>Download</span><span data-hu>Letöltés</span></a><a href="https://github.com/gyorgyreti/perecix#in-an-app" data-en>How to use it</a><a href="https://github.com/gyorgyreti/perecix/blob/main/README.hu.md#egy-appban" data-hu>Használat</a></p>
+</section>
+
+<section>
+  <h2><span data-en>Three colours are enough</span><span data-hu>Három szín elég</span></h2>
+  <p><span data-en>No gradients. Select a colour to copy its code.</span><span data-hu>Színátmenet nincs. Egy színre kattintva kimásolod a kódját.</span></p>
+  <div class="cols" id="cols"></div>
+  <p id="said" role="status" style="min-height:1.6em;margin-top:14px"></p>
+</section>
+
+<section>
+  <h2><span data-en>Files</span><span data-hu>Fájlok</span></h2>
+  <ul class="files">
+    <li><span><span data-en>Logo with lettering</span><span data-hu>Logó felirattal</span></span><span class="links"><a href="../logo/perecix-logo.svg"><span data-en>light</span><span data-hu>világos</span></a><a href="../logo/perecix-logo-dark.svg"><span data-en>dark</span><span data-hu>sötét</span></a></span></li>
+    <li><span><span data-en>Mark only</span><span data-hu>Csak a jel</span></span><span class="links"><a href="../logo/perecix-mark.svg"><span data-en>light</span><span data-hu>világos</span></a><a href="../logo/perecix-mark-dark.svg"><span data-en>dark</span><span data-hu>sötét</span></a></span></li>
+    <li><span><span data-en>Perecix icon</span><span data-hu>Perecix ikon</span></span><span class="links"><a href="../icon/perecix-icon.svg">SVG</a><a href="../icon/perecix-icon-1024.png">PNG</a></span></li>
+    <li><span><span data-en>App icons, SVG</span><span data-hu>Appikonok, SVG</span></span><span class="links"><a href="../icon/perecix-home.svg">Home</a><a href="../icon/perecix-safe.svg">Safe</a><a href="../icon/perecix-notes.svg">Notes</a></span></li>
+    <li><span><span data-en>App icons, PNG</span><span data-hu>Appikonok, PNG</span></span><span class="links"><a href="../icon/perecix-home-512.png">Home</a><a href="../icon/perecix-safe-512.png">Safe</a><a href="../icon/perecix-notes-512.png">Notes</a></span></li>
+    <li><span><span data-en>Animation</span><span data-hu>Animáció</span></span><span class="links"><a href="../animation/perecix-animation.svg">SVG</a><a href="../animation/perecix-animation.mp4">MP4</a></span></li>
+    <li><span><span data-en>For any front end</span><span data-hu>Bármely frontendhez</span></span><span class="links"><a href="../web/perecix-logo.js">JS</a><a href="../web/perecix-logo.d.ts">TypeScript</a></span></li>
+  </ul>
+</section>
+</main>
+<footer><a href="https://github.com/gyorgyreti/perecix"><span data-en>Perecix on GitHub</span><span data-hu>Perecix a GitHubon</span></a></footer>
+</div>
+<script type="module" src="../web/perecix-logo.js"></script>
+<script>
+const $=i=>document.getElementById(i),root=document.documentElement;
+const two=(en,hu)=>`<span data-en>${en}</span><span data-hu>${hu}</span>`;
+const STATES=[['default','At rest','Alap'],['ok','Fine','Rendben'],['offline','Offline','Nincs kapcsolat'],['loading','Loading','Töltés'],['updating','Updating','Frissítés'],['warning','Warning','Figyelem'],['error','Error','Hiba'],['paused','Paused','Szünet']];
+const TRIO=['home','safe','notes'],name=v=>v[0].toUpperCase()+v.slice(1),logo=(v,s,more='')=>`<perecix-logo variant="${v}" status="${s}"${more}></perecix-logo>`;
+$('trio').innerHTML=TRIO.map(v=>`<figure><div class="app">${logo(v,'default')}</div><figcaption>Perecix <b>${name(v)}</b></figcaption></figure>`).join('');
+STATES.forEach(([s,en,hu],i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=two(en,hu);
+ b.onclick=()=>{$('trio').querySelectorAll('perecix-logo').forEach(x=>x.setAttribute('status',s));$('code').textContent=s;[...$('states').children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+ $('states').append(b);if(!i)b.click()});
+$('all').innerHTML='<span></span>'+TRIO.map(v=>`<span class="who">${name(v)}</span>`).join('')+STATES.map(([s,en,hu])=>`<span class="st">${two(en,hu)}</span>`+TRIO.map(v=>logo(v,s,' aria-hidden="true"')).join('')).join('');
+const APPS=[   // the line is broken at the upper right, the dot sits in the gap
+["M112 62H70a14 14 0 0 0-14 14V134a14 14 0 0 0 14 14H130a14 14 0 0 0 14-14V96M78 50V72M104 50V72",138,68],
+["M112 58H66a14 14 0 0 0-14 14V128a14 14 0 0 0 14 14H134a14 14 0 0 0 14-14V93M56 132L82 104L102 124L116 112L142 134",141,65],
+["M145.9 93A46 42 0 0 1 77 133L54 146L62 121A46 42 0 0 1 109.6 54.9",135,69],
+["M142 106a21 21 0 0 1-12 40H74a25 25 0 0 1-6-50a33 33 0 0 1 43-24",136,80],
+["M143.1 86.8A48 48 0 1 1 105.2 48.9M132 132L152 152",130,62],
+["M149.1 90.5A50 50 0 1 1 109.5 50.9M100 76V102L118 112",135,65]];
+$('apps').innerHTML=APPS.map(([d,x,y])=>`<div class="app"><svg viewBox="0 0 200 200"><path class="g" d="${d}"/><circle cx="${x}" cy="${y}" r="13" fill="var(--dot)"/></svg></div>`).join('');
+const dark=matchMedia('(prefers-color-scheme:dark)');
+function colours(){const c=dark.matches?[['#F2F2EF','Paper','Papír'],['#3CCB8B','Mint','Menta'],['#17191C','Night','Éjszaka']]:[['#141414','Ink','Fekete'],['#1FA971','Green','Zöld'],['#FFFFFF','White','Fehér']];
+ $('cols').innerHTML=c.map(([h,en,hu])=>`<button type="button" data-c="${h}"><div class="sw" style="background:${h}"></div><b>${two(en,hu)}</b><code>${h}</code></button>`).join('')}
+colours();dark.addEventListener('change',colours);
+$('cols').onclick=async e=>{const b=e.target.closest('button');if(!b)return;let ok=true;try{await navigator.clipboard.writeText(b.dataset.c)}catch{ok=false}
+ $('said').innerHTML=ok?two(b.dataset.c+' copied',b.dataset.c+' kimásolva'):two('Copying did not work. The code is '+b.dataset.c,'A másolás nem sikerült. A kód: '+b.dataset.c)};
+$('replay').onclick=()=>$('film').replay();
+function lang(l){root.lang=l;$('en').setAttribute('aria-pressed',l==='en');$('hu').setAttribute('aria-pressed',l==='hu')}
+const pick=l=>{lang(l);history.replaceState(null,'','?lang='+l)};
+$('en').onclick=()=>pick('en');$('hu').onclick=()=>pick('hu');
+const q=new URLSearchParams(location.search).get('lang');lang(q==='hu'||q==='en'?q:(navigator.language||'').startsWith('hu')?'hu':'en');
+</script>
+</body>
+</html>
