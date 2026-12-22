@@ -71,9 +71,41 @@ declare module "react" {
   A status never just swaps: it turns into the next one.
 - **The dot shows status by colour and shape together:** filled circle = fine, empty ring = offline, arc = loading,
   amber triangle = warning, red diamond = error.
-- **The x of the lettering is the mark itself.** The mark never stands beside the word, only alone or as its last letter.
-- **The lettering is our own,** drawn from the same round-ended lines as the mark (`source/lettering.py`). No font is used.
+- **The x of the lettering is the mark itself.** The x mark never stands beside the word Perecix, only alone or as its last letter.
+- **The lettering is our own,** drawn from the same round-ended lines as the mark (`source/lettering.py`). No font is used. (An app's name inside the app is set in the app's own font, see below.)
 - No gradients, no neon colours.
+
+## Logo and app name
+
+Every app (Safe, Home, Notes and the later ones) shows its name the same way: the app's mark and "Perecix Safe" together
+are one logo. First made in Perecix Safe 0.7.1 (`app/src/lib/Logo.svelte` in `perecix-safe`).
+
+- **No tile behind the mark.** The mark has the colour of the name beside it, only the dot is green
+  (`#1FA971`, on dark `#3CCB8B`).
+- **Vertically centred:** the middle of the mark is at the middle of the capital letters, so it reaches over them equally
+  at the top and at the bottom. Check it by eye too.
+- **Height of the mark:** 1.5 times the capital letters (1.094em in a system font).
+- **Line of the mark:** as thick as the stems of the bold letters (16 units on the 200 unit drawing of the lock).
+- **Gap** between the mark (with its dot) and the name: 0.4em, about half a capital letter.
+- **Weights:** "Perecix" bold (700), the app's name regular (400).
+- Give every size in `em`, so the logo stays the same at any size.
+- The system's icons (taskbar, desktop, phone, browser, store) keep the tile: they stand alone, on unknown backgrounds.
+
+## Colours of the app interfaces
+
+Buttons and selections are not in the logo's green or in black, but in a softer sage green. Safe uses it since 0.7.1.
+
+| Use | Light | Dark |
+|---|---|---|
+| main button, text on it | `#4E7364`, `#FFFFFF` | `#3F5E52`, `#E8F2ED` |
+| main button under the pointer | `#436557` | `#4A6D5F` |
+| selected item, soft button, text on it | `#DFEAE4`, `#3A5A4D` | `#2B3D36`, `#A9CDBE` |
+| selected row | `#EFF5F2` | `#232E2A` |
+| focus, frame, marker line | `#4E7364` | `#7FA997` |
+| side bar, its line | `#F6F6F4`, `#E6E6E3` | `#17191C`, `#2C3036` |
+| text | `#26282B` | `#F2F2EF` |
+
+Every app has both a light and a dark theme.
 
 ## Open points
 
