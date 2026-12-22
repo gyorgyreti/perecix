@@ -1,4 +1,5 @@
-"""The word "perecix", drawn for this logo from the same round-ended lines as the mark. No font is involved.
+"""The letters "pereci", drawn for this logo from the same round-ended lines as the mark. No font is involved.
+The last letter, the x, is the mark itself: see ending.py.
 
 Baseline at y = 0, y grows downwards. Everything is a centre line, STROKE wide.
 """
@@ -38,21 +39,18 @@ def _i(x):
     return f"M{x:.2f} {TOP} V{FOOT}"
 
 
-def _x(x):
-    return f"M{x:.2f} {TOP} L{x + 32:.2f} {FOOT} M{x + 32:.2f} {TOP} L{x:.2f} {FOOT}"
-
-
 # letter, its centre-line width, optical gap to the next one
-_WORD = [(_p, 2 * R, 7.5), (_e, 2 * R, 9.5), (_r, R, 4), (_e, 2 * R, 6.5), (_c, R + R * math.cos(math.radians(47)), 8), (_i, 0, 8), (_x, 32, 0)]
+_WORD = [(_p, 2 * R, 7.5), (_e, 2 * R, 9.5), (_r, R, 4), (_e, 2 * R, 6.5), (_c, R + R * math.cos(math.radians(47)), 8), (_i, 0, 11)]
+
+LETTERS, END = [], HALF       # (path, x of the i-dot or None); END: where the left line end of the x is
+for _draw, _width, _gap in _WORD:
+    LETTERS.append((_draw(END), END if _draw is _i else None))
+    END += _width + STROKE + _gap
 
 
-def word(colour, extra=""):
-    """The lettering as SVG, starting at x = 0 on the baseline."""
-    x, d, dot = HALF, [], 0
-    for draw, width, gap in _WORD:
-        d.append(draw(x))
-        if draw is _i:
-            dot = x
-        x += width + STROKE + gap
-    return (f'<g{extra}><path d="{" ".join(d)}" fill="none" stroke="{colour}" stroke-width="{STROKE}" '
-            f'stroke-linecap="round" stroke-linejoin="round"/><circle cx="{dot:.2f}" cy="-60.5" r="6.6" fill="{colour}"/></g>')
+def letter(i, colour, inside=""):
+    """One letter of "pereci" as SVG, on the baseline."""
+    d, dot = LETTERS[i]
+    point = f'<circle cx="{dot:.2f}" cy="-60.5" r="6.6" fill="{colour}"/>' if dot else ""
+    return (f'<g>{inside}<path d="{d}" fill="none" stroke="{colour}" stroke-width="{STROKE}" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>{point}</g>')

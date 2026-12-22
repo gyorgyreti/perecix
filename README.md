@@ -17,6 +17,7 @@ Website: https://gyorgyreti.github.io/perecix/ (`index.html`)
 - **The dot is the sign.** An app icon is one simple line drawing and one dot.
 - **The dot shows status by colour and shape together:** filled circle = fine, empty ring = offline, arc = loading,
   amber triangle = warning, red diamond = error.
+- **The x of the lettering is the mark itself.** The mark never stands beside the word, only alone or as its last letter.
 - **The lettering is our own,** drawn from the same round-ended lines as the mark (`source/lettering.py`). No font is used.
 - No gradients, no neon colours.
 

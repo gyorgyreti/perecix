@@ -3,12 +3,11 @@
 python3 build.py          SVG files and PNG icons (needs Google Chrome for the PNGs)
 python3 build.py video    also the MP4 (needs the "av" package)
 """
-import os, re, subprocess, sys, tempfile
+import os, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
-import dot
-from dot import fr, n, FPS, W, H
-from lettering import word
+import ending
+from dot import n, FPS, W, H
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
@@ -28,30 +27,12 @@ def mark(line, point):
 
 
 def lockup(line, point):
-    return (f'<svg {NS} viewBox="46 80 520 140"><g transform="translate(20 60) scale(.9)">{mark(line, point)}</g>'
-            f'<g transform="translate(225 178)">{word(line)}</g></svg>')
+    return f'<svg {NS} viewBox="40 40 540 190">{ending.still(line, mark(line, point))}</svg>'
 
 
 def icon(radius):
     return (f'<svg {NS} viewBox="0 0 200 200"><rect width="200" height="200" rx="{radius}" fill="{INK}"/>'
             f'<g transform="translate(20 20) scale(.8)">{mark("#FFFFFF", GREEN)}</g></svg>')
-
-
-def own_letters(svg):
-    """Puts our own lettering in the place of the text the motion code writes."""
-    i, j = svg.index("<text"), svg.index("</text>") + 7
-    t = svg[i:j]
-    op = re.search(r'<animate attributeName="opacity".*?/>', t)
-    if op:
-        x = re.search(r'<animate attributeName="x"(.*?)values="(.*?)"/>', t)
-        moves = ";".join(v + " 178" for v in x[2].split(";"))
-        new = (f'<g transform="translate(225 178)"><animateTransform attributeName="transform" type="translate"{x[1]}'
-               f'values="{moves}"/><g>{op.group()}{word(INK)}</g></g>')
-    else:
-        x, o = re.search(r' x="([\d.]+)"', t)[1], re.search(r'opacity="([\d.]+)"', t)[1]
-        opacity = f' opacity="{o}"'
-        new = f'<g transform="translate({x} 178)">{word(INK, opacity)}</g>'
-    return svg[:i] + new + svg[j:]
 
 
 def shot(svg, png, w, h):
@@ -71,7 +52,7 @@ def video(path):
         def sheet(p):
             ids = list(range(n))[p::parts]; rows = -(-len(ids) // cols)
             cells = "".join(f'<svg x="{i % cols * vw}" y="{i // cols * vh}" width="{vw}" height="{vh}" viewBox="0 0 {W} {H}">'
-                            f'{own_letters(fr("C", q / FPS))}</svg>' for i, q in enumerate(ids))
+                            f'{ending.frame(q / FPS)}</svg>' for i, q in enumerate(ids))
             shot(f'<svg {NS} width="{cols * vw}" height="{rows * vh}"><rect width="100%" height="100%" fill="#fff"/>{cells}</svg>',
                  f"{d}/{p}.png", cols * vw, rows * vh)
             return p, ids
@@ -96,7 +77,7 @@ if __name__ == "__main__":
     save("logo/perecix-mark-dark.svg", f'<svg {NS} viewBox="0 0 200 200">{mark(PAPER, MINT)}</svg>')
     save("logo/perecix-logo.svg", lockup(INK, GREEN)); save("logo/perecix-logo-dark.svg", lockup(PAPER, MINT))
     save("icon/perecix-icon.svg", icon(46)); save("icon/perecix-icon-square.svg", icon(0))
-    moving = own_letters(dot.svg("C"))
+    moving = ending.moving()
     save("animation/perecix-animation.svg", moving)
     for a, b in ((INK, PAPER), ("#FFFFFF", NIGHT), ('"#fff"', f'"{NIGHT}"'), ("#ffffff", NIGHT), (GREEN, MINT), (GREEN.lower(), MINT)):
         moving = moving.replace(a, b)

@@ -1,6 +1,6 @@
 import math, bisect
 K,GR,BG="#141414","#1FA971","#FFFFFF"; FPS=30; W,H=620,300; N=60; C=3
-FT=''   # only a placeholder: build.py puts our own letters here
+FT=''   # only a placeholder: ending.py draws the letters
 sm=lambda t,a,b:(lambda x:x*x*x*(x*(6*x-15)+10))(max(0,min(1,(t-a)/(b-a))))
 lerp=lambda a,b,k:a+(b-a)*k
 q=math.radians; SQ=1; V=385
@@ -37,7 +37,7 @@ def travel(t,t0,up,dist,down):   # position with cosine ramps at both ends, spee
     z=t-up-full
     if z<down: return V*(up/2+full)+V*down/2-I(down-z,down)
     return dist
-HE=T0+(.2+TOT/V-(.2+OV)/2+OV); TS=HE-OV; TE=TS+OV+(LAST-SHORT)/V-(OV+.6)/2+.6; T1=TE+.8
+HE=T0+(.2+TOT/V-(.2+OV)/2+OV); TS=HE-OV; TE=TS+OV+(LAST-SHORT)/V-(OV+.6)/2+.6; T1=TE+.85
 def pos(t): return travel(t,T0,.2,TOT,OV),SHORT+travel(t,TS,OV,LAST-SHORT,.6)
 SALT=[lerp(L1,A,.55),lerp(A,B,.02),lerp(A,B,.19),lerp(A,B,.81),lerp(A,B,.98),lerp(B,L2,.45)]
 class Z: pass
