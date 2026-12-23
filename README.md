@@ -91,6 +91,19 @@ are one logo. First made in Perecix Safe 0.7.1 (`app/src/lib/Logo.svelte` in `pe
 - Give every size in `em`, so the logo stays the same at any size.
 - The system's icons (taskbar, desktop, phone, browser, store) keep the tile: they stand alone, on unknown backgrounds.
 
+## Icons of the system
+
+Every app draws its taskbar, desktop, phone and browser icon the same way, so they look like one family side by side.
+
+- **Tile:** ink `#141414`, 200 units, corner radius 46. On Windows it fills the picture; on macOS and in the 128 pixel browser
+  icon it has a margin of about 5%.
+- **The closed shape is in the middle, without its dot.** The dot hangs out to the right. A mark centred together with its dot looks
+  pushed to the left.
+- **The mark is 1.25 times the 200 unit drawing,** at every size, with no separate drawing for small icons. Before scaling, the line is
+  13 units wide and the dot has a radius of 13.
+- **Phone (Android):** 1.15 times on the visible part, so that it fits in a round mask too.
+- `source/build.py` draws the files in `icon/`, `source/desktop_icons.py` the `.ico`, `.icns` and PNG files of a desktop app.
+
 ## Colours of the app interfaces
 
 Buttons and selections are not in the logo's green or in black, but in a softer sage green. Safe uses it since 0.7.1.
