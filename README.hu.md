@@ -121,7 +121,7 @@ Minden appnak van világos és sötét témája.
 
 ## Az oldal lapjai
 
-A `python3 source/pages.py` készíti a `home/`, `safe/`, `notes/` oldalt és a `home/` alatti lapokat; az `index.html` kézzel készül.
+A `python3 source/pages.py` készíti a `home/`, `safe/`, `notes/` oldalt és a `home/` alatti lapokat; az `index.html` és a `design/index.html` kézzel készül, de minden oldal felső menüje a `source/nav.py`-ból jön: egy új appot annak a listájába kell felvenni.
 Az eszközlista a Home repójából jön: `python3 source/devices.py ../perecix-home`, aztán `pages.py`.
 A fejlesztői oldal és a szerkesztő (`home/dev/`) a Home repójából épül, minden Home-kiadás után: `python3 source/dev_site.py ../perecix-home`.
 

@@ -1,13 +1,12 @@
 """The pages under home/: the devices (from devices.json, see devices.py) and the installation. Made by pages.py."""
 import json, os
+import nav
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
-NAV = [("eszkozok", "Eszközök", "Devices"), ("telepites", "Telepítés", "Installing"), ("dev", "Fejlesztőknek", "Developers")]
 
 
 def shell(slug, title, about, body, up="../../", script=""):
-    links = "".join(f'<a class="x" data-in href="{up}home/{s}/"{" aria-current=page" if s == slug else ""}>{two(h, e)}</a>' for s, h, e in NAV)
     return f'''<!DOCTYPE html>
 <!-- made by source/pages.py -->
 <html lang="hu">
@@ -21,14 +20,10 @@ def shell(slug, title, about, body, up="../../", script=""):
 <meta property="og:image" content="https://perecix.hu/icon/perecix-home-512.png">
 <link rel="icon" href="{up}icon/perecix-home.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}site.css">
+<link rel="stylesheet" href="{up}bar.css">
 </head>
 <body class="product sub">
-<header>
-  <a class="m" data-in href="{up}" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
-  <a data-in href="{up}home/">Home</a>
-  {links}
-  <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-</header>
+{nav.bar(up, "home", slug)}
 <main>
 <section class="block top">
   <h1>{two(*title)}</h1>
@@ -37,6 +32,7 @@ def shell(slug, title, about, body, up="../../", script=""):
 {body}
 </main>
 <script type="module" src="{up}web/perecix-logo.js"></script>
+<script src="{up}bar.js"></script>
 <script src="{up}site.js"></script>
 {script}
 </body>

@@ -1,5 +1,6 @@
 """Makes the pages of the apps (home/, safe/, notes/) from the texts below: python3 source/pages.py"""
 import os, re
+import nav
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 
@@ -203,13 +204,10 @@ def page(key, a):
 <meta property="og:image" content="https://perecix.hu/icon/perecix-{key}-512.png">
 <link rel="icon" href="../icon/perecix-{key}.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../bar.css">
 </head>
 <body class="product">
-<header>
-  <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
-  {"".join(f'<a class="x" data-in href="../{k}/"{" aria-current=page" if k == key else ""}>{k.capitalize()}</a>' for k in ORDER)}
-  <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
-</header>
+{nav.bar("../", key)}
 <main>
 <section class="app">
   {tile(key)}
@@ -248,6 +246,7 @@ def page(key, a):
 <section class="next"><div><h3>{two(*a["end"])}</h3>{get(key)}<nav>{others}<a data-in href="../">Perecix</a></nav></div></section>
 </main>
 <script type="module" src="../web/perecix-logo.js"></script>
+<script src="../bar.js"></script>
 <script src="../site.js"></script>
 </body>
 </html>
@@ -262,10 +261,15 @@ for key, a in APPS.items():
 # a changed style or script gets a new address, so no browser goes on with the old one
 import hashlib
 import home_pages
-for page_file in ["index.html"] + [f"{k}/index.html" for k in APPS] + home_pages.make():
+for page_file, here in (("index.html", ""), ("design/index.html", "design")):      # written by hand, but for the bar
+    path = os.path.join(ROOT, page_file)
+    text = nav.put(open(path).read(), nav.bar("../" if here else "", here))
+    with open(path, "w") as f:
+        f.write(text)
+for page_file in ["index.html", "design/index.html"] + [f"{k}/index.html" for k in APPS] + home_pages.make():
     path = os.path.join(ROOT, page_file)
     text = open(path).read()
-    for name in ("site.css", "site.js", "web/perecix-logo.js"):
+    for name in ("site.css", "site.js", "bar.css", "bar.js", "web/perecix-logo.js"):
         version = hashlib.sha256(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
         text = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(name) + r')(?:\?v=\w+)?"', rf'\1?v={version}"', text)
     with open(path, "w") as f:

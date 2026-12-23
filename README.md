@@ -122,7 +122,7 @@ Every app has both a light and a dark theme.
 
 ## The site's pages
 
-`python3 source/pages.py` makes `home/`, `safe/`, `notes/` and the pages under `home/`; `index.html` is written by hand.
+`python3 source/pages.py` makes `home/`, `safe/`, `notes/` and the pages under `home/`; `index.html` and `design/index.html` are written by hand, but the bar at the top of every page comes from `source/nav.py`: a new app goes into its list.
 The device list comes from the Home repository: `python3 source/devices.py ../perecix-home`, then `pages.py`.
 The developer pages and the editor (`home/dev/`) are built from the Home repository, after every Home release: `python3 source/dev_site.py ../perecix-home`.
 

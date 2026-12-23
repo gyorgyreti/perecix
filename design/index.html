@@ -10,18 +10,15 @@
 <meta property="og:image" content="https://perecix.hu/icon/perecix-icon-1024.png">
 <link rel="icon" href="../icon/perecix-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../icon/perecix-icon-square-1024.png">
+<link rel="stylesheet" href="../bar.css?v=4976d8d1">
 <style>
 :root{--bg:#fff;--tile:#F4F4F2;--ink:#141414;--soft:#62625E;--dot:#1FA971;--line:#E2E2DE;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#17191C;--tile:#22252A;--ink:#F2F2EF;--soft:#A6A8A6;--dot:#3CCB8B;--line:#33373D}}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--ink);font:400 18px/1.55 ui-rounded,"SF Pro Rounded",system-ui,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{display:flex;justify-content:flex-end;gap:4px;padding-top:20px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:12px;min-height:44px;padding:0 14px}
 button:focus-visible,a:focus-visible{outline:3px solid var(--dot);outline-offset:2px}
-header .home{margin-right:auto;align-self:center;color:var(--ink)}
-header button{color:var(--soft)}
-header button[aria-pressed=true]{color:var(--ink);font-weight:600}
 .hero{text-align:center;padding-bottom:88px}
 .hero perecix-logo{display:block;width:100%;max-width:700px;margin:56px auto 64px;aspect-ratio:540/190}
 .hero noscript img{width:100%;max-width:700px;height:auto;margin:56px auto 64px}
@@ -66,12 +63,29 @@ html[lang=hu] [data-en]{display:none}
 </style>
 </head>
 <body>
-<div class="wrap">
+<!-- bar -->
+<div class="bar">
 <header>
-  <a class="home" href="../"><span data-en>Perecix home</span><span data-hu>Perecix főoldal</span></a>
-  <button type="button" id="en" aria-pressed="true" lang="en">English</button>
-  <button type="button" id="hu" aria-pressed="false" lang="hu">Magyar</button>
+  <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
+  <a class="here" data-in href="../design/"><span data-hu>Dizájn</span><span data-en>Design</span></a>
+  <button type="button" class="open" id="open" aria-expanded="false" aria-controls="menu"><span><span data-hu>Menü</span><span data-en>Menu</span></span><i aria-hidden="true"></i></button>
+  <nav id="menu" aria-label="Perecix">
+    <div class="pick">
+      <button type="button" id="pick" aria-expanded="false" aria-controls="apps-list"><span data-hu>Appok</span><span data-en>Apps</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul id="apps-list">
+        <li><a data-in href="../safe/"><span class="ic"><perecix-logo variant="safe" aria-hidden="true"></perecix-logo></span><span><b>Safe</b><small><span data-hu>Jelszavak a képernyő szélén</span><span data-en>Passwords at the edge of the screen</span></small></span></a></li>
+        <li><a data-in href="../notes/"><span class="ic"><perecix-logo variant="notes" aria-hidden="true"></perecix-logo></span><span><b>Notes</b><em><span data-hu>Hamarosan</span><span data-en>Soon</span></em><small><span data-hu>Cetlik minden ablak felett</span><span data-en>Notes above every window</span></small></span></a></li>
+        <li><a data-in href="../home/"><span class="ic"><perecix-logo variant="home" aria-hidden="true"></perecix-logo></span><span><b>Home</b><em><span data-hu>Készül</span><span data-en>In the making</span></em><small><span data-hu>Az egész ház egy helyen</span><span data-en>The whole house in one place</span></small></span></a></li>
+      </ul>
+    </div>
+    <a data-in href="../#why"><span data-hu>Miért Perecix?</span><span data-en>Why Perecix?</span></a>
+    <a data-in href="../design/" aria-current="page"><span data-hu>Dizájn</span><span data-en>Design</span></a>
+  </nav>
+  <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 </header>
+</div>
+<!-- /bar -->
+<div class="wrap">
 <main>
 <div class="hero">
   <perecix-logo intro id="film"></perecix-logo>
@@ -103,7 +117,7 @@ html[lang=hu] [data-en]{display:none}
 
 &lt;perecix-logo intro&gt;&lt;/perecix-logo&gt;
 &lt;perecix-logo variant="home" status="<b id="code">default</b>"&gt;&lt;/perecix-logo&gt;</code></pre>
-  <p class="links"><a href="../web/perecix-logo.js" download><span data-en>Download</span><span data-hu>Letöltés</span></a><a href="https://github.com/gyorgyreti/perecix#in-an-app" data-en>How to use it</a><a href="https://github.com/gyorgyreti/perecix/blob/main/README.hu.md#egy-appban" data-hu>Használat</a></p>
+  <p class="links"><a href="../web/perecix-logo.js?v=c15926c6" download><span data-en>Download</span><span data-hu>Letöltés</span></a><a href="https://github.com/gyorgyreti/perecix#in-an-app" data-en>How to use it</a><a href="https://github.com/gyorgyreti/perecix/blob/main/README.hu.md#egy-appban" data-hu>Használat</a></p>
 </section>
 
 <section>
@@ -122,13 +136,14 @@ html[lang=hu] [data-en]{display:none}
     <li><span><span data-en>App icons, SVG</span><span data-hu>Appikonok, SVG</span></span><span class="links"><a href="../icon/perecix-home.svg">Home</a><a href="../icon/perecix-safe.svg">Safe</a><a href="../icon/perecix-notes.svg">Notes</a></span></li>
     <li><span><span data-en>App icons, PNG</span><span data-hu>Appikonok, PNG</span></span><span class="links"><a href="../icon/perecix-home-512.png">Home</a><a href="../icon/perecix-safe-512.png">Safe</a><a href="../icon/perecix-notes-512.png">Notes</a></span></li>
     <li><span><span data-en>Animation</span><span data-hu>Animáció</span></span><span class="links"><a href="../animation/perecix-animation.svg">SVG</a><a href="../animation/perecix-animation.mp4">MP4</a></span></li>
-    <li><span><span data-en>For any front end</span><span data-hu>Bármely frontendhez</span></span><span class="links"><a href="../web/perecix-logo.js">JS</a><a href="../web/perecix-logo.d.ts">TypeScript</a></span></li>
+    <li><span><span data-en>For any front end</span><span data-hu>Bármely frontendhez</span></span><span class="links"><a href="../web/perecix-logo.js?v=c15926c6">JS</a><a href="../web/perecix-logo.d.ts">TypeScript</a></span></li>
   </ul>
 </section>
 </main>
 <footer><a href="https://github.com/gyorgyreti/perecix"><span data-en>Perecix on GitHub</span><span data-hu>Perecix a GitHubon</span></a></footer>
 </div>
-<script type="module" src="../web/perecix-logo.js"></script>
+<script type="module" src="../web/perecix-logo.js?v=c15926c6"></script>
+<script src="../bar.js?v=23d0e63e"></script>
 <script>
 const $=i=>document.getElementById(i),root=document.documentElement;
 const two=(en,hu)=>`<span data-en>${en}</span><span data-hu>${hu}</span>`;
@@ -154,8 +169,8 @@ colours();dark.addEventListener('change',colours);
 $('cols').onclick=async e=>{const b=e.target.closest('button');if(!b)return;let ok=true;try{await navigator.clipboard.writeText(b.dataset.c)}catch{ok=false}
  $('said').innerHTML=ok?two(b.dataset.c+' copied',b.dataset.c+' kimásolva'):two('Copying did not work. The code is '+b.dataset.c,'A másolás nem sikerült. A kód: '+b.dataset.c)};
 $('replay').onclick=()=>$('film').replay();
-function lang(l){root.lang=l;$('en').setAttribute('aria-pressed',l==='en');$('hu').setAttribute('aria-pressed',l==='hu')}
-const pick=l=>{lang(l);history.replaceState(null,'','?lang='+l)};
+function lang(l){root.lang=l;document.querySelectorAll('a[data-in]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);a.href=u});$('en').setAttribute('aria-pressed',l==='en');$('hu').setAttribute('aria-pressed',l==='hu')}
+const pick=l=>{lang(l);history.replaceState(null,'','?lang='+l+location.hash)};
 $('en').onclick=()=>pick('en');$('hu').onclick=()=>pick('hu');
 const q=new URLSearchParams(location.search).get('lang');lang(q==='hu'||q==='en'?q:(navigator.language||'').startsWith('hu')?'hu':'en');
 </script>

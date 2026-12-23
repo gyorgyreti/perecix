@@ -10,14 +10,32 @@
 <meta property="og:description" content="Soha többé „elfelejtett jelszó”.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-safe-512.png">
 <link rel="icon" href="../icon/perecix-safe.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=853922b7">
+<link rel="stylesheet" href="../site.css?v=742ca7b2">
+<link rel="stylesheet" href="../bar.css?v=4976d8d1">
 </head>
 <body class="product">
+<!-- bar -->
+<div class="bar">
 <header>
   <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
-  <a class="x" data-in href="../safe/" aria-current=page>Safe</a><a class="x" data-in href="../notes/">Notes</a><a class="x" data-in href="../home/">Home</a>
+  <a class="here" data-in href="../safe/">Safe</a>
+  <button type="button" class="open" id="open" aria-expanded="false" aria-controls="menu"><span><span data-hu>Menü</span><span data-en>Menu</span></span><i aria-hidden="true"></i></button>
+  <nav id="menu" aria-label="Perecix">
+    <div class="pick">
+      <button type="button" id="pick" aria-expanded="false" aria-controls="apps-list"><span data-hu>Appok</span><span data-en>Apps</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul id="apps-list">
+        <li><a data-in href="../safe/" aria-current="page"><span class="ic"><perecix-logo variant="safe" aria-hidden="true"></perecix-logo></span><span><b>Safe</b><small><span data-hu>Jelszavak a képernyő szélén</span><span data-en>Passwords at the edge of the screen</span></small></span></a></li>
+        <li><a data-in href="../notes/"><span class="ic"><perecix-logo variant="notes" aria-hidden="true"></perecix-logo></span><span><b>Notes</b><em><span data-hu>Hamarosan</span><span data-en>Soon</span></em><small><span data-hu>Cetlik minden ablak felett</span><span data-en>Notes above every window</span></small></span></a></li>
+        <li><a data-in href="../home/"><span class="ic"><perecix-logo variant="home" aria-hidden="true"></perecix-logo></span><span><b>Home</b><em><span data-hu>Készül</span><span data-en>In the making</span></em><small><span data-hu>Az egész ház egy helyen</span><span data-en>The whole house in one place</span></small></span></a></li>
+      </ul>
+    </div>
+    <a data-in href="../#why"><span data-hu>Miért Perecix?</span><span data-en>Why Perecix?</span></a>
+    <a data-in href="../design/"><span data-hu>Dizájn</span><span data-en>Design</span></a>
+  </nav>
   <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 </header>
+</div>
+<!-- /bar -->
 <main>
 <section class="app">
   <button type="button" class="tile clip"><video data-hu src="clip-hu.mp4" poster="clip-hu.jpg" width="800" height="800" preload="none" muted loop playsinline></video><video data-en src="clip-en.mp4" poster="clip-en.jpg" width="800" height="800" preload="none" muted loop playsinline></video><span class="hid"><span data-hu>Mozgókép: megállítás, indítás</span><span data-en>Clip: pause, play</span></span></button>
@@ -93,6 +111,7 @@
     </div><nav><a data-in href="../notes/">Notes</a><a data-in href="../home/">Home</a><a data-in href="../">Perecix</a></nav></div></section>
 </main>
 <script type="module" src="../web/perecix-logo.js?v=c15926c6"></script>
+<script src="../bar.js?v=23d0e63e"></script>
 <script src="../site.js?v=0c95a642"></script>
 </body>
 </html>
