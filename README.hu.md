@@ -90,6 +90,19 @@ logó. Először a Perecix Safe 0.7.1-ben készült el (`perecix-safe`, `app/src
 - Minden méret `em`-ben legyen, így a logó bármekkora méretben ugyanolyan.
 - A rendszer ikonjai (tálca, asztal, telefon, böngésző, áruház) megtartják a táblát: ezek önmagukban, ismeretlen háttéren állnak.
 
+## A rendszer ikonjai
+
+Minden app ugyanúgy rajzolja a tálca, az asztal, a telefon és a böngésző ikonját, hogy egymás mellett egy családnak látszódjanak.
+
+- **Tábla:** fekete `#141414`, 200 egység, 46-os lekerekítés. Windowson kitölti a képet, macOS-en és a 128 képpontos
+  böngészőikonon nagyjából 5% szegélye van.
+- **A zárt alakzat áll középen, a pontja nélkül.** A pont jobbra kilóg. Ha a jel a ponttal együtt kerül középre, balra
+  csúszottnak látszik.
+- **A jel a 200 egységes rajz 1,25-szöröse,** minden méretben, a kis ikonokhoz nincs külön rajz. Nagyítás előtt a vonal 13 egység
+  vastag, a pont sugara 13.
+- **Telefon (Android):** a látható részen 1,15-szörös, hogy a kerek maszkba is beleférjen.
+- Az `icon/` fájljait a `source/build.py`, az asztali appok `.ico`, `.icns` és PNG fájljait a `source/desktop_icons.py` rajzolja.
+
 ## Az appok felületének színei
 
 A gombok és a kijelölések nem a logó zöldjével vagy feketével készülnek, hanem lágyabb zsályazölddel. A Safe a 0.7.1 óta használja.

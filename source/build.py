@@ -22,6 +22,7 @@ APPS = {   # in a 200 x 200 square: the line with its gap, what closes the gap, 
                   gap=["M112 52H130a14 14 0 0 1 9.9 4.1", "M144 86V66a14 14 0 0 0-4.1-9.9"],
                   whole="M70 52H130a14 14 0 0 1 14 14V124L122 146H70a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14ZM144 124H128a6 6 0 0 0-6 6V146", dot=(138, 58), status=(98, 96)),
 }
+CENTRE = {"home": (100, 101), "safe": (100, 100), "notes": (100, 99)}   # the middle of the closed shape, without the dot
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 
 
@@ -44,11 +45,12 @@ def icon(radius):
             f'<g transform="translate(20 20) scale(.8)">{mark("#FFFFFF", GREEN)}</g></svg>')
 
 
-def app(name, radius):
-    d, (x, y) = APPS[name]["line"], APPS[name]["dot"]
+def app(name, radius, scale=1.25):
+    """The icon of an app. The closed shape is in the middle of the tile, the dot does not count: it hangs out."""
+    d, (x, y), (cx, cy) = APPS[name]["line"], APPS[name]["dot"], CENTRE[name]
     return (f'<svg {NS} viewBox="0 0 200 200"><rect width="200" height="200" rx="{radius}" fill="{INK}"/>'
-            f'<path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="{x}" cy="{y}" r="13" fill="{GREEN}"/></svg>')
+            f'<g transform="translate(100 100) scale({scale}) translate({-cx} {-cy})"><path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="{x}" cy="{y}" r="13" fill="{GREEN}"/></g></svg>')
 
 
 def element():
