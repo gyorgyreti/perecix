@@ -19,11 +19,11 @@ if(clip){const run=()=>clip.querySelectorAll('video').forEach(v=>v.offsetWidth&&
 /* the download button offers the installer for this machine; GitHub answers only so many questions an hour from one address, so the files known when the page was made are here too (an installed app updates itself) */
 const KNOWN={'perecix-safe':['0.8.0',{windows:'Perecix.Safe_0.8.0_x64-setup.exe',mac:'Perecix.Safe_0.8.0_aarch64.dmg',android:'perecix-safe-0.8.0.apk'}]};
 const ua=navigator.userAgent,sys=/Android/.test(ua)?'android':/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Windows/.test(ua)?'windows':/Mac/.test(ua)?'mac':'';
-const FILE={windows:/_x64-setup\.exe$/,mac:/_aarch64\.dmg$/,android:/^perecix.*\.apk$/},FOR={windows:'Windows',mac:'macOS, Apple Silicon',android:'Android'};
+const FILE={windows:/_x64-setup\.exe$/,mac:/_(universal|aarch64)\.dmg$/,android:/^perecix.*\.apk$/},FOR={windows:'Windows',mac:'macOS',android:'Android'};
 const HELP={hu:{windows:'Az első indításkor a Windows rákérdez, mert még új neki: További információ, majd Futtatás mindenképp.',mac:'Az első indítást a Mac külön engedélyhez köti: Rendszerbeállítások, Adatvédelem és biztonság, majd Megnyitás mindenképp.',android:'A telefon engedélyt kér a letöltött app telepítéséhez. Elég egyszer megadni.',ios:'iPhone-ra és iPadre még nincs. Nyisd meg ezt az oldalt a gépeden vagy egy androidos telefonon.'},
   en:{windows:'Windows asks before the first start, because it does not know the app yet: More info, then Run anyway.',mac:'Your Mac wants a one-time permission for the first start: System Settings, Privacy & Security, then Open Anyway.',android:'Your phone asks for permission to install a downloaded app. Once is enough.',ios:'Not on iPhone or iPad yet. Open this page on your computer or an Android phone.'}};
 const gets=[...document.querySelectorAll('.get')],found={};
-const offer=()=>gets.forEach(g=>{const r=found[g.dataset.repo],p=g.querySelector('p');if(r){g.querySelector('a').href=r.url;g.querySelector('small').textContent=FOR[sys]+' · '+r.version}
+const offer=()=>gets.forEach(g=>{const r=found[g.dataset.repo],p=g.querySelector('p');if(r){g.querySelector('a').href=r.url;g.querySelector('small').textContent=(sys==='mac'&&/aarch64/.test(r.url)?'macOS, Apple Silicon':FOR[sys])+' · '+r.version}
   g.querySelector('.how')?.remove();const h=HELP[root.lang][sys];if(h&&(r||sys==='ios'))p.insertAdjacentHTML('afterend','<p class="how"></p>'),g.querySelector('.how').textContent=h});
 if(FILE[sys])new Set(gets.map(g=>g.dataset.repo)).forEach(repo=>{
   const [v,files]=KNOWN[repo]||[],key='release '+repo;if(files?.[sys])found[repo]={version:v,url:'https://github.com/gyorgyreti/'+repo+'/releases/download/v'+v+'/'+files[sys]};
