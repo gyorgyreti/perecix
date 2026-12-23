@@ -148,7 +148,7 @@ def get(key):
     </div>'''
 
 
-PAGES = {"home": [("eszkozok", "Mit ismer már?", "What it knows already"), ("telepites", "Mi kell hozzá?", "What it needs")]}
+PAGES = {"home": [("eszkozok", "Mit ismer már?", "What it knows already"), ("telepites", "Mi kell hozzá?", "What it needs"), ("dev", "Fejlesztőknek", "For developers")]}
 
 
 def tile(key):

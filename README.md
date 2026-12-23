@@ -124,6 +124,7 @@ Every app has both a light and a dark theme.
 
 `python3 source/pages.py` makes `home/`, `safe/`, `notes/` and the pages under `home/`; `index.html` is written by hand.
 The device list comes from the Home repository: `python3 source/devices.py ../perecix-home`, then `pages.py`.
+The developer pages and the editor (`home/dev/`) are built from the Home repository, after every Home release: `python3 source/dev_site.py ../perecix-home`.
 
 ## Open points
 

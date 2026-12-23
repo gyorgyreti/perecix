@@ -3,7 +3,7 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
-NAV = [("eszkozok", "Eszközök", "Devices"), ("telepites", "Telepítés", "Installing")]
+NAV = [("eszkozok", "Eszközök", "Devices"), ("telepites", "Telepítés", "Installing"), ("dev", "Fejlesztőknek", "Developers")]
 
 
 def shell(slug, title, about, body, up="../../", script=""):
@@ -105,7 +105,7 @@ def devices():
   <dl>
 {chr(10).join(family(*f, models[f[0]]) for f in FAMILIES)}
   </dl>
-  <p id="none" hidden>{two("Ez még nincs a listán. Folyamatosan bővül, nézz vissza később.", "Not on the list yet. It keeps growing, so do come back.")}</p>
+  <p id="none" hidden>{two("Ez még nincs a listán. Folyamatosan bővül, nézz vissza később.", "Not on the list yet. It keeps growing, so do come back.")} <a data-in href="../dev/">{two("Programozol? Bekötheted te is.", "Do you code? You can add it yourself.")}</a></p>
   <p class="src">{two("A Home még készül. Minden típust szimulátoron próbálunk végig, és a listán jelöljük, mit láttunk már igazi eszközön is működni. A terméknevek a tulajdonosaikéi.", "Home is still in the making. Every model is tried on a simulator, and the list marks what we have seen working on a real device too. Product names belong to their owners.")}</p>
 </section>
 <section class="next"><div><h3>{two("Megvan a tiéd?", "Found yours?")}</h3><p>{two("Nézd meg, mi kell a Home-hoz, és hogyan kerül majd a gépedre.", "See what Home needs, and how it will get onto your machine.")}</p><nav><a data-in href="../telepites/">{two("Telepítés", "Installing")}</a><a data-in href="../">Home</a><a data-in href="../../">Perecix</a></nav></div></section>'''
