@@ -1,0 +1,180 @@
+{
+ "androidtv": [
+  ["Android TV / Google TV", "Android TV / Google TV", "yes"]
+ ],
+ "cast": [
+  ["Google Cast hangszóró", "Google Cast speaker", "part"],
+  ["Chromecast (TV)", "Chromecast (TV)", "no"],
+  ["Nest Hub (kijelző)", "Nest Hub (display)", "no"],
+  ["Hangszórócsoport", "Speaker group", "no"]
+ ],
+ "deye": [
+  ["Deye egyfázisú hibrid inverter", "Deye single-phase hybrid inverter", "no"],
+  ["Deye háromfázisú hibrid inverter", "Deye three-phase hybrid inverter", "no"],
+  ["Deye string inverter", "Deye string inverter", "no"],
+  ["Deye mikroinverter", "Deye microinverter", "no"]
+ ],
+ "ecowitt": [
+  ["Ecowitt átjáró (GW1100/GW1200/GW2000/GW3000)", "Ecowitt gateway (GW1100/GW1200/GW2000/GW3000)", "no"]
+ ],
+ "esphome_proxy": [
+  ["ESPHome Bluetooth-proxy", "ESPHome Bluetooth proxy", "no"]
+ ],
+ "fronius": [
+  ["Fronius Gen24 / Tauro inverter", "Fronius Gen24 / Tauro inverter", "no"],
+  ["Fronius Gen24 Plus akkuval", "Fronius Gen24 Plus with battery", "no"],
+  ["Fronius Symo / Primo / Galvo / Eco (Datamanager)", "Fronius Symo / Primo / Galvo / Eco (Datamanager)", "no"]
+ ],
+ "goodwe": [
+  ["GoodWe ET / EH / BT / BH hibrid inverter", "GoodWe ET / EH / BT / BH hybrid inverter", "no"],
+  ["GoodWe ES / EM / BP hibrid inverter", "GoodWe ES / EM / BP hybrid inverter", "no"],
+  ["GoodWe DT / SDT háromfázisú inverter", "GoodWe DT / SDT three-phase inverter", "no"],
+  ["GoodWe MS / DNS / XS egyfázisú inverter", "GoodWe MS / DNS / XS single-phase inverter", "no"]
+ ],
+ "gree": [
+  ["Gree klíma", "Gree air conditioner", "yes"]
+ ],
+ "huawei": [
+  ["Huawei SUN2000 háromfázisú inverter LUNA2000 akkuval", "Huawei SUN2000 three-phase inverter with LUNA2000 battery", "no"],
+  ["Huawei SUN2000 egyfázisú inverter LUNA2000 akkuval", "Huawei SUN2000 single-phase inverter with LUNA2000 battery", "no"],
+  ["Huawei SUN2000 háromfázisú inverter", "Huawei SUN2000 three-phase inverter", "no"],
+  ["Huawei SUN2000 egyfázisú inverter", "Huawei SUN2000 single-phase inverter", "no"],
+  ["Huawei EMMA energiamenedzser", "Huawei EMMA energy manager", "no"],
+  ["Huawei SCharger autótöltő", "Huawei SCharger EV charger", "no"]
+ ],
+ "hue": [
+  ["Philips Hue Bridge", "Philips Hue Bridge", "part"]
+ ],
+ "itag": [
+  ["iTag kulcskereső", "iTag key finder", "part"]
+ ],
+ "mamaroo": [
+  ["4moms mamaRoo", "4moms mamaRoo", "part"]
+ ],
+ "midea": [
+  ["Midea klíma", "Midea air conditioner", "no"],
+  ["Midea párátlanító", "Midea dehumidifier", "no"]
+ ],
+ "onvif": [
+  ["ONVIF PTZ-kamera (forgatható)", "ONVIF PTZ camera", "no"],
+  ["ONVIF-kamera", "ONVIF camera", "no"],
+  ["ONVIF videós kapucsengő", "ONVIF video doorbell", "no"]
+ ],
+ "p1": [
+  ["DSMR 2.2 / 3 okosmérő", "DSMR 2.2 / 3 smart meter", "no"],
+  ["DSMR 4 okosmérő", "DSMR 4 smart meter", "no"],
+  ["DSMR 5 okosmérő", "DSMR 5 smart meter", "no"],
+  ["Belga okosmérő (Fluvius, DSMR 5B)", "Belgian smart meter (Fluvius, DSMR 5B)", "no"],
+  ["Luxemburgi Smarty mérő (DSMR 5L)", "Luxembourg Smarty meter (DSMR 5L)", "no"],
+  ["Svéd okosmérő (DSMR 5S)", "Swedish smart meter (DSMR 5S)", "no"],
+  ["EasyMeter Q3D", "EasyMeter Q3D", "no"],
+  ["E.ON (Magyarország) okosmérő", "E.ON Hungary smart meter", "no"],
+  ["Luxemburgi Smarty mérő (titkosított)", "Luxembourg Smarty meter (encrypted)", "no"],
+  ["Sagemcom T210-D-R (titkosított)", "Sagemcom T210-D-R (encrypted)", "no"]
+ ],
+ "shelly": [
+  ["Shelly Plus 1", "Shelly Plus 1", "no"],
+  ["Shelly 1 Gen3", "Shelly 1 Gen3", "no"],
+  ["Shelly Plus 1PM", "Shelly Plus 1PM", "no"],
+  ["Shelly 1PM Gen3", "Shelly 1PM Gen3", "no"],
+  ["Shelly Plus 1PM Mini", "Shelly Plus 1PM Mini", "no"],
+  ["Shelly 1PM Mini Gen3", "Shelly 1PM Mini Gen3", "no"],
+  ["Shelly Plus Plug S", "Shelly Plus Plug S", "no"],
+  ["Shelly Plus 2PM", "Shelly Plus 2PM", "no"],
+  ["Shelly 2PM Gen3", "Shelly 2PM Gen3", "no"],
+  ["Shelly Plus Wall Dimmer", "Shelly Plus Wall Dimmer", "no"],
+  ["Shelly Dimmer 0/1-10V PM Gen3", "Shelly Dimmer 0/1-10V PM Gen3", "no"],
+  ["Shelly Plus RGBW PM", "Shelly Plus RGBW PM", "no"],
+  ["Shelly Pro 3EM", "Shelly Pro 3EM", "no"],
+  ["Shelly Plus H&T", "Shelly Plus H&T", "no"],
+  ["Shelly H&T Gen3", "Shelly H&T Gen3", "no"],
+  ["Shelly Plus i4", "Shelly Plus i4", "no"],
+  ["Shelly Pro 2PM", "Shelly Pro 2PM", "no"],
+  ["Shelly Pro 4PM", "Shelly Pro 4PM", "no"],
+  ["Shelly Plug S Gen3", "Shelly Plug S Gen3", "no"],
+  ["Shelly Pro 1PM", "Shelly Pro 1PM", "no"],
+  ["Shelly Plus 2PM (redőny)", "Shelly Plus 2PM (cover)", "no"],
+  ["Shelly 2PM Gen3 (redőny, lamellával)", "Shelly 2PM Gen3 (cover, with slats)", "no"],
+  ["Shelly Pro CB (megszakító)", "Shelly Pro CB (circuit breaker)", "no"],
+  ["Shelly Plus Smoke", "Shelly Plus Smoke", "no"],
+  ["Shelly Wall Display", "Shelly Wall Display", "no"],
+  ["Shelly BLU Gateway Gen3 (BLU eszközökkel)", "Shelly BLU Gateway Gen3 (with BLU devices)", "no"],
+  ["Shelly 2.5 (Gen1)", "Shelly 2.5 (Gen1)", "no"],
+  ["Shelly 2.5 (Gen1, redőny)", "Shelly 2.5 (Gen1, cover)", "no"],
+  ["Shelly RGBW2 (Gen1)", "Shelly RGBW2 (Gen1)", "no"],
+  ["Shelly Gas (Gen1, szeleppel)", "Shelly Gas (Gen1, with valve)", "no"],
+  ["Shelly Door/Window 2 (Gen1)", "Shelly Door/Window 2 (Gen1)", "no"],
+  ["Shelly i3 (Gen1)", "Shelly i3 (Gen1)", "no"],
+  ["Shelly (Gen2+)", "Shelly (Gen2+)", "no"]
+ ],
+ "tapo": [
+  ["Tapo P100/P105 okosaljzat", "Tapo P100/P105 smart plug", "no"],
+  ["Tapo P110/P115 okosaljzat (fogyasztásméréssel)", "Tapo P110/P115 smart plug (energy monitoring)", "no"],
+  ["Tapo P110M/KP125M okosaljzat (túlterhelés-védelemmel)", "Tapo P110M/KP125M smart plug (overload protection)", "no"],
+  ["Tapo P410M kültéri dugalj (fogyasztásmérő)", "Tapo P410M outdoor plug (energy monitoring)", "no"],
+  ["Tapo P400M kültéri dugalj, két aljzat (fogyasztásmérő)", "Tapo P400M outdoor plug, two sockets (energy monitoring)", "no"],
+  ["Tapo H100 hub az érzékelőivel (T110, T100, T300, T310/T315, S200B, KE100)", "Tapo H100 hub with its sensors (T110, T100, T300, T310/T315, S200B, KE100)", "no"],
+  ["Tapo H200 hub az érzékelőivel (T110, T100, T300, T310/T315, S200B, KE100)", "Tapo H200 hub with its sensors (T110, T100, T300, T310/T315, S200B, KE100)", "no"],
+  ["Tapo RV30 Max robotporszívó (moppal)", "Tapo RV30 Max robot vacuum (mop)", "no"],
+  ["Tapo C210 forgatható kamera", "Tapo C210 pan/tilt camera", "no"],
+  ["Tapo C425 akkumulátoros kamera (szirénával)", "Tapo C425 battery camera (siren)", "no"],
+  ["Tapo RV20 Max Plus robotporszívó (önürítő, moppal)", "Tapo RV20 Max Plus robot vacuum (self-emptying, mop)", "no"],
+  ["Tapo P300 elosztó", "Tapo P300 power strip", "no"],
+  ["Tapo P304M elosztó (fogyasztásméréssel)", "Tapo P304M power strip (energy monitoring)", "no"],
+  ["Tapo S500/S505 villanykapcsoló", "Tapo S500/S505 light switch", "no"],
+  ["Tapo S500D/S505D fényerő-szabályzós kapcsoló", "Tapo S500D/S505D dimmer switch", "no"],
+  ["Tapo L510/L520 szabályozható izzó", "Tapo L510/L520 dimmable bulb", "no"],
+  ["Tapo L530/L535 színes izzó", "Tapo L530/L535 colour bulb", "no"],
+  ["Tapo L920/L930 LED-szalag", "Tapo L920/L930 light strip", "no"],
+  ["Kasa HS100/HS103/HS105/KP105 okosaljzat", "Kasa HS100/HS103/HS105/KP105 smart plug", "no"],
+  ["Kasa HS110/KP115 okosaljzat (fogyasztásméréssel)", "Kasa HS110/KP115 smart plug (energy monitoring)", "no"],
+  ["Kasa HS300 elosztó (fogyasztásméréssel)", "Kasa HS300 power strip (energy monitoring)", "no"],
+  ["Kasa HS200/HS210 villanykapcsoló", "Kasa HS200/HS210 light switch", "no"],
+  ["Kasa HS220 fényerő-szabályzós kapcsoló", "Kasa HS220 dimmer switch", "no"],
+  ["Kasa KL125/KL130 színes izzó", "Kasa KL125/KL130 colour bulb", "no"],
+  ["TP-Link Tapo / Kasa eszköz (egyéb)", "TP-Link Tapo / Kasa device (other)", "no"]
+ ],
+ "triones": [
+  ["Triones RGB LED-szalag", "Triones RGB LED strip", "no"],
+  ["LEDBlue RGB LED-szalag", "LEDBlue RGB LED strip", "no"],
+  ["LEDBLE RGB LED-szalag", "LEDBLE RGB LED strip", "no"],
+  ["BLE-LED RGB LED-szalag", "BLE-LED RGB LED strip", "no"],
+  ["LEDnet RGB LED-vezérlő", "LEDnet RGB LED controller", "no"],
+  ["Dream LED-vezérlő", "Dream LED controller", "no"],
+  ["QHM RGB LED-vezérlő", "QHM RGB LED controller", "no"],
+  ["AP RGB LED-vezérlő", "AP RGB LED controller", "no"],
+  ["LD-0003 RGB LED-vezérlő", "LD-0003 RGB LED controller", "no"],
+  ["Trick RGB LED-vezérlő", "Trick RGB LED controller", "no"]
+ ],
+ "tuya": [
+  ["Tuya Wi-Fi okosaljzat (A típus)", "Tuya Wi-Fi smart plug (type A)", "no"],
+  ["AENO RC2S robotporszívó", "AENO RC2S robot vacuum", "no"],
+  ["Tuya Wi-Fi izzó / LED-vezérlő", "Tuya Wi-Fi light / LED controller", "no"],
+  ["Tuya napelemes lámpa", "Tuya solar light", "no"],
+  ["Tuya Wi-Fi izzó (régebbi)", "Tuya Wi-Fi light (older)", "no"],
+  ["Tuya hő- és páratartalom-mérő", "Tuya temperature and humidity sensor", "no"],
+  ["Tuya nyitásérzékelő (ajtó, ablak)", "Tuya door / window sensor", "no"],
+  ["Tuya mozgásérzékelő", "Tuya motion sensor", "no"],
+  ["Tuya füstérzékelő", "Tuya smoke detector", "part"],
+  ["Tuya vízszivárgás-érzékelő", "Tuya water leak sensor", "yes"],
+  ["Tuya függöny- / redőnymotor", "Tuya curtain / blind motor", "no"],
+  ["Tuya termosztát", "Tuya thermostat", "no"],
+  ["Tuya radiátorszelep", "Tuya radiator valve", "no"],
+  ["Tuya ventilátor", "Tuya fan", "no"],
+  ["Tuya párásító", "Tuya humidifier", "no"],
+  ["Tuya klíma", "Tuya air conditioner", "no"],
+  ["Tuya fűtőtest", "Tuya heater", "no"],
+  ["Tuya párátlanító", "Tuya dehumidifier", "no"],
+  ["Tuya légtisztító", "Tuya air purifier", "no"],
+  ["Tuya-jelenetek (az appból)", "Tuya app scenes", "no"],
+  ["Tuya Wi-Fi fali kapcsoló (többgombos)", "Tuya Wi-Fi wall switch (multi-gang)", "no"],
+  ["Tuya Wi-Fi elosztó (általános)", "Tuya Wi-Fi power strip (generic)", "no"],
+  ["Tuya Wi-Fi okosaljzat (általános)", "Tuya Wi-Fi smart plug (generic)", "yes"]
+ ],
+ "xiaomi": [
+  ["Xiaomi Smart Camera C200", "Xiaomi Smart Camera C200", "no"],
+  ["Xiaomi Mi 360° Camera (1080p)", "Xiaomi Mi 360° Camera (1080p)", "part"],
+  ["Xiaomi Outdoor Camera CW100 Dual (kültéri, két lencse)", "Xiaomi Outdoor Camera CW100 Dual", "yes"],
+  ["Xiaomi kamera (más modell)", "Xiaomi camera (other model)", "no"]
+ ]
+}

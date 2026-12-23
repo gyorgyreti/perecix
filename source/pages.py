@@ -148,6 +148,9 @@ def get(key):
     </div>'''
 
 
+PAGES = {"home": [("eszkozok", "Mit ismer már?", "What it knows already"), ("telepites", "Mi kell hozzá?", "What it needs")]}
+
+
 def tile(key):
     """The move itself, silent and over and over, when it was filmed (<app>/clip-hu.mp4, clip-en.mp4); else the logo."""
     if not os.path.exists(os.path.join(ROOT, key, "clip-hu.mp4")):
@@ -216,7 +219,7 @@ def page(key, a):
     <p>{two(*a["claim"])}</p>
     <p class="d">{two(*a["about"])}</p>
     {"" if filmed else f'<ol class="story">{chr(10)}{story}{chr(10)}    </ol>'}
-    {get(key) if key in GET else f'<p class="fine">{two(*a["fine"])}</p>'}
+    {get(key) if key in GET else f'<p class="fine">{two(*a["fine"])}</p>'}{"".join(f'<a class="more" data-in href="{u}/">{two(h, e)}</a> ' for u, h, e in PAGES.get(key, []))}
   </div>
 </section>
 {MORE.get(key, "")}
@@ -258,11 +261,12 @@ for key, a in APPS.items():
 
 # a changed style or script gets a new address, so no browser goes on with the old one
 import hashlib
-for page_file in ["index.html"] + [f"{k}/index.html" for k in APPS]:
+import home_pages
+for page_file in ["index.html"] + [f"{k}/index.html" for k in APPS] + home_pages.make():
     path = os.path.join(ROOT, page_file)
     text = open(path).read()
     for name in ("site.css", "site.js", "web/perecix-logo.js"):
         version = hashlib.sha256(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
-        text = re.sub(r'((?:href|src)="(?:\.\./)?' + re.escape(name) + r')(?:\?v=\w+)?"', rf'\1?v={version}"', text)
+        text = re.sub(r'((?:href|src)="(?:\.\./)*' + re.escape(name) + r')(?:\?v=\w+)?"', rf'\1?v={version}"', text)
     with open(path, "w") as f:
         f.write(text)

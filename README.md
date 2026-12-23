@@ -120,6 +120,11 @@ Buttons and selections are not in the logo's green or in black, but in a softer 
 
 Every app has both a light and a dark theme.
 
+## The site's pages
+
+`python3 source/pages.py` makes `home/`, `safe/`, `notes/` and the pages under `home/`; `index.html` is written by hand.
+The device list comes from the Home repository: `python3 source/devices.py ../perecix-home`, then `pages.py`.
+
 ## Open points
 
 - No search for similar logos has been made yet.

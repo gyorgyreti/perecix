@@ -119,6 +119,11 @@ A gombok és a kijelölések nem a logó zöldjével vagy feketével készülnek
 
 Minden appnak van világos és sötét témája.
 
+## Az oldal lapjai
+
+A `python3 source/pages.py` készíti a `home/`, `safe/`, `notes/` oldalt és a `home/` alatti lapokat; az `index.html` kézzel készül.
+Az eszközlista a Home repójából jön: `python3 source/devices.py ../perecix-home`, aztán `pages.py`.
+
 ## Nyitott kérdések
 
 - Hasonló logókra még nem volt keresés.
