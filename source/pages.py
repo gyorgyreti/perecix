@@ -5,8 +5,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 
 ORDER = ["safe", "notes", "home"]
-MADE = {"notes": ("Hamarosan", "Soon"), "home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
-GET = {"safe": "perecix-safe"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
+MADE = {"home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
+GET = {"safe": "perecix-safe", "notes": "perecix-notes"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
 US = "Perecix "
 APPS = {
  "home": dict(
@@ -75,7 +75,7 @@ APPS = {
   claim=("Nem felejted el. Ott van előtted.", "You won’t forget. It’s right in front of you."),
   about=("Cetlik a képernyődön, minden ablak felett. Nem kell megnyitni, nem kell keresni, és nem lehet nem észrevenni.", "Notes on your screen, above every window. Nothing to open, nothing to look for, and impossible to miss."),
   story=[("default", "Ott van, ahol hagytad.", "Right where you left it."), ("updating", "Ráírtál. Már megy is a másik gépedre.", "You added a line. It’s already on its way to your other machine."), ("ok", "Mindkettőn ugyanaz vár.", "The same note waits on both.")],
-  fine=("Windows, macOS.", "Windows, macOS."),
+  fine=("Windows, macOS, Android.", "Windows, macOS, Android."),
   demo=("Fogd meg. Írj rá. Ennyi.", "Grab it. Write on it. That’s it.",
         "Odahúzod, ahol jó helyen van, kattintasz, és már írod is.",
         "Drag it where it belongs, click, and write."),
@@ -86,6 +86,7 @@ APPS = {
        (("Átlátszik, ha útban van", "See-through when it’s in the way"), ("Átkattintható módban az egér átmegy rajta. A cetli marad, te pedig dolgozol alatta tovább.", "In click-through mode the mouse goes right through. The note stays, and you keep working underneath.")),
        (("Jön a főnök? Eltűnt.", "Boss coming? Gone."), ("Egy billentyűkombináció, és az összes cetli elrejtőzik. Még egy, és mind ott van, ahol volt. Képernyőmegosztás előtt aranyat ér.", "One shortcut hides every note. Press it again and they are all back where they were. Priceless before you share your screen.")),
        (("Az irodában írod, otthon olvasod", "Write it at work, read it at home"), ("A cetlik másodpercek alatt átérnek a másik gépedre, a saját Google Drive-odon át. A helyüket minden gépen külön megjegyzik.", "Notes reach your other machine in seconds, through your own Google Drive. They remember their place on each one.")),
+       (("A telefonodon is ott vannak", "On your phone too"), ("Ugyanazok a cetlik az androidos kezdőképernyődön. Ott is kipipálhatod őket.", "The same notes on your Android home screen. You can tick them off there as well.")),
        (("Pipa, és kész", "Tick, and done"), ("Megcsináltad? Kipipálod, kizöldül, eltűnik. Ha elsietted, visszahozod.", "Finished? Tick it, it turns green and disappears. Too soon? Bring it back.")),
        (("Rend egyetlen gombbal", "Tidy with one button"), ("Szétszaladtak? Rácsba, oszlopba vagy parafatáblára rendezed őket.", "All over the place? Line them up in a grid, a column or on a cork board.")),
        (("Pont olyan, amilyennek szereted", "Just the way you like it"), ("Szín, méret, betű, átlátszóság. Ferdén is felteheted, mint az igazit.", "Colour, size, text, transparency. You can even stick it on crooked, like a real one."))],
@@ -93,12 +94,12 @@ APPS = {
   rows=[(("Minden ablak felett", "Above every window"), ("Igen, cetlinként állítható", "Yes, set for each note"), [("Nem", "No"), ("Igen, cetlinként állítható", "Yes, set for each note"), ("Nem, böngészőben vagy telefonon fut", "No, it runs in the browser or on the phone")], {0, 2}),
         (("Windowson és Macen", "On Windows and Mac"), ("Mindkettőn, ugyanúgy", "On both, the same way"), [("Windowson; máshol a OneNote-ban vagy a weben", "On Windows; elsewhere in OneNote or on the web"), ("Csak Macen", "Mac only"), ("Böngészőben mindkettőn", "On both, in the browser")], {0, 3}),
         (("Szinkron a gépek között", "Sync between machines"), ("A saját Google Drive-odon át", "Through your own Google Drive"), [("Microsoft-fiókkal", "With a Microsoft account"), ("A leírása nem említi", "Its guide does not mention it"), ("Google-fiókkal", "With a Google account")], {0, 1, 3}),
-        (("Telefonon", "On your phone"), ("Még nincs", "Not yet"), [("A OneNote appban", "In the OneNote app"), ("Nincs", "No"), ("Saját app", "Its own app")], {1, 3}),
+        (("Telefonon", "On your phone"), ("Androidon", "On Android"), [("A OneNote appban", "In the OneNote app"), ("Nincs", "No"), ("Saját app", "Its own app")], {0, 1, 3}),
         (("Emlékeztető", "Reminders"), ("Tervezzük", "Planned"), [("A leírása nem említi", "Its guide does not mention it"), ("A leírása nem említi", "Its guide does not mention it"), ("Van", "Yes")], {3}),
         (("Közös cetli másokkal", "Sharing with others"), ("Nincs", "No"), [("Telefonról elküldhető", "Can be sent from a phone"), ("A leírása nem említi", "Its guide does not mention it"), ("Közösen szerkeszthető", "Can be edited together")], {3})],
   other=[(("Sticky Notes", "csak Windowst használsz, és nem baj, ha egy másik ablak eltakarja."), ("Sticky Notes", "you only use Windows and don’t mind another window covering it.")),
          (("Stickies", "egyetlen Maced van. Ott van rajta, és lebegni is tud."), ("Stickies", "you have a single Mac. It is already there, and it can float.")),
-         (("Google Keep", "a telefonodon is kell, emlékeztetőt kérsz, vagy másokkal közösen írnátok."), ("Google Keep", "you need it on your phone, want reminders, or write notes together with others."))],
+         (("Google Keep", "iPhone-od van, emlékeztetőt kérsz, vagy másokkal közösen írnátok."), ("Google Keep", "you have an iPhone, want reminders, or write notes together with others."))],
   src=[("Microsoft: Sticky Notes", "https://support.microsoft.com/en-us/windows/apps/stickynotes/get-started-with-sticky-notes"), ("Microsoft: más eszközökön", "https://support.microsoft.com/en-us/windows/apps/stickynotes/see-your-sticky-notes-on-other-devices-and-the-web"), ("Apple: Stickies", "https://support.apple.com/guide/stickies/welcome/mac"), ("Google Keep", "https://support.google.com/keep/answer/2888240"), ("Google Keep: emlékeztetők", "https://support.google.com/keep/answer/3187168"), ("Google Keep: megosztás", "https://support.google.com/keep/answer/6101196")]),
 }
 SRC_EN = {"ár": "price", "hangvezérlés": "voice control", "magyar mondatok": "Hungarian sentences", "a Siri nyelvei": "Siri languages", "telepítés": "installation", "kérés az átvételre": "request for takeover", "otthoni központ": "home hub", "csomagok": "plans", "vizsgálatok": "audits", "vizsgálat": "audit", "dokumentáció": "documentation", "más eszközökön": "on other devices", "emlékeztetők": "reminders", "megosztás": "sharing", "2FA-kódok": "2FA codes"}
@@ -147,13 +148,11 @@ def button(repo, label, note, more=""):
 
 
 def get(key):
-    """The download of the app; before it is out, Perecix, from where it can be installed later (on a phone: Safe)."""
+    """The download of the app; for Home, Perecix, which shows how to install it (on a phone: Safe)."""
     own = lambda k, more="": button(GET[k], (k.capitalize() + " letöltése", "Download " + k.capitalize()), APPS[k]["fine"], more)
     if key in GET:
         return own(key)
-    name = key.capitalize()
-    later = {"notes": ("Amint a Notes elkészül, innen egy kattintással felteheted. Windows, macOS.", "As soon as Notes is out, it is one click from here. Windows, macOS."),
-             "home": ("Innen éred el a többi Perecix appot, és itt a Home telepítési útmutatója is. Windows, macOS.", "Your way to the other Perecix apps, and to the guide for installing Home. Windows, macOS.")}[key]
+    later = {"home": ("Innen éred el a többi Perecix appot, és itt a Home telepítési útmutatója is. Windows, macOS.", "Your way to the other Perecix apps, and to the guide for installing Home. Windows, macOS.")}[key]
     return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + own("safe", ' data-on="phone" hidden')
 
 

@@ -3,7 +3,7 @@ and home_pages.py; pages written by hand hold it between <!-- bar --> and <!-- /
 import re
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 APPS = [("safe", "Safe", ("Jelszavak a képernyő szélén", "Passwords at the edge of the screen"), None),
-        ("notes", "Notes", ("Cetlik minden ablak felett", "Notes above every window"), ("Hamarosan", "Soon")),
+        ("notes", "Notes", ("Cetlik minden ablak felett", "Notes above every window"), None),
         ("home", "Home", ("Az egész ház egy helyen", "The whole house in one place"), ("Készül", "In the making"))]
 HOME = [("", "Áttekintés", "Overview"), ("eszkozok", "Eszközök", "Devices"), ("telepites", "Telepítés", "Installing"), ("dev", "Fejlesztőknek", "Developers")]
 MARK = '<perecix-logo variant="mark" aria-hidden="true"></perecix-logo>'
