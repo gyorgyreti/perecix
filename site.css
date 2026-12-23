@@ -111,3 +111,17 @@ td.best::before{content:"";display:inline-block;width:12px;height:12px;border-ra
 .cmp td::before{content:"";width:12px;height:12px;margin:6px 0 0;border-radius:50%}.cmp td::after{content:attr(data-name);font-weight:600;color:var(--ink);grid-column:2;grid-row:1}.cmp td>span{grid-column:3;grid-row:1}.cmp td.us,.cmp tbody tr:last-child .us{border-radius:14px;padding:12px 16px}
 }
 @media(prefers-reduced-motion:reduce){.node,.node i{transition:none}}
+
+/* the download */
+.get{margin-top:34px}.btn{display:inline-flex;flex-direction:column;justify-content:center;min-height:68px;padding:12px 34px;border-radius:99px;background:var(--ink);color:var(--bg);text-decoration:none;line-height:1.25;text-align:center;transition:transform .2s}
+.btn b{font-size:22px;font-weight:600;letter-spacing:-.01em}.btn small{font-size:15px;opacity:.75}.btn small:empty{display:none}.btn:hover{transform:translateY(-2px)}.btn:focus-visible{border-radius:99px}
+.get p,.hero .get p{font-size:16px;color:var(--soft);margin-top:14px;max-width:34em;line-height:1.5}
+.hero .get p{margin-left:auto;margin-right:auto}
+.end .btn,.next .btn{background:#141414;color:#fff}.end .get p,.next .get p{color:#141414;font-size:17px;line-height:1.5;margin-top:16px}
+.next .get{margin-top:34px}.next>div>p{font-size:clamp(20px,2vw,27px);line-height:1.35;margin-top:22px}.next nav{margin-top:56px!important;font-size:clamp(20px,2vw,26px)!important;letter-spacing:-.015em!important}
+dd a{text-decoration-color:var(--dot);text-decoration-thickness:2px;text-underline-offset:4px}
+/* the clip at the top of an app's page */
+.app .clip{padding:0;border-radius:36px;overflow:hidden;line-height:0;display:block;position:relative}.clip video{width:100%;height:100%;object-fit:cover}
+.hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:820px){.app .clip{border-radius:26px;max-width:none}.trap{padding-bottom:130px}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}}

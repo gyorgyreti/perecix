@@ -3,7 +3,9 @@ import os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 
-MADE = ("Készül", "In the making")
+ORDER = ["safe", "notes", "home"]
+MADE = {"notes": ("Hamarosan", "Soon"), "home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
+GET = {"safe": "perecix-safe"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
 US = "Perecix "
 APPS = {
  "home": dict(
@@ -15,6 +17,7 @@ APPS = {
   demo=("Kiesik a központ? Jön a következő.", "The hub goes down? The next one steps up.",
         "Bosszantó, ha az egész otthonod egyetlen dobozon múlik. Itt három géptől kezdve egy másik pár másodperc alatt átveszi a központ szerepét. Csak a kiesett géphez kötött eszközök várják meg, amíg visszatér. Próbáld ki: kapcsold ki azt, amelyiken a pont van.",
         "It is maddening when your whole home hangs on a single box. Here, with three or more machines, another takes over as the hub within seconds. Only the devices tied to the failed machine wait for its return. Try it: switch off the one with the dot."),
+  end=("Neked való, ha unod, hogy minden lámpához más app kell.", "For you, if you are tired of a different app for every lamp."),
   why_title=("Amiért szeretni fogod", "Why you will love it"),
   why=[(("Ingyen a tiéd", "Yours for free"), ("Nincs próbaidő, és az apphoz nem kell előfizetés. A pénzed maradhat az eszközökre.", "No trial period, and no subscription for the app. Keep your money for the devices.")),
        (("Net nélkül is működik", "Works without the internet"), ("Az eszközeidet közvetlenül éri el, a saját hálózatodon, ahol csak lehet. Nem kell hozzá egy távoli szerver engedélye, hogy felkapcsold a villanyt.", "It reaches your devices directly, on your own network, wherever it can. You don’t need a distant server’s permission to turn on a light.")),
@@ -44,6 +47,7 @@ APPS = {
   demo=("Egér oda. Kattintás. Kész.", "Hover. Click. Done.",
         "Nem nyitsz meg semmit, nem keresgélsz. A jelszó már a vágólapon van.",
         "Nothing to open, nothing to look for. The password is already on the clipboard."),
+  end=("Neked való, ha eleged van a jelszókeresgélésből.", "For you, if you are done hunting for passwords."),
   why_title=("Amiért rábízhatod", "Why you can trust it"),
   why=[(("Biztonság, ingyen", "Safety, for free"), ("A jó jelszó ne legyen pénzkérdés. A kétlépcsős kódok és a jelszógenerátor is benne van.", "Good passwords shouldn’t be a matter of money. Two-step codes and the password generator are included.")),
        (("Be is lép helyetted", "Signs in for you"), ("A Chrome-bővítmény kitölti a nevet, a jelszót és a kétlépcsős kódot. Ha kéred, a belépés gombot is megnyomja.", "The Chrome extension fills in the name, the password and the two-step code. If you ask it to, it presses the sign-in button too.")),
@@ -74,6 +78,7 @@ APPS = {
   demo=("Fogd meg. Írj rá. Ennyi.", "Grab it. Write on it. That’s it.",
         "Odahúzod, ahol jó helyen van, kattintasz, és már írod is.",
         "Drag it where it belongs, click, and write."),
+  end=("Neked való, ha amit nem látsz, azt elfelejted.", "For you, if out of sight means out of mind."),
   why_title=("Amiért nem engeded el", "Why you’ll keep it"),
   why=[(("Ingyenes, reklám nélkül", "Free, with no ads"), ("Egy cetliért ne kelljen előfizetni. Felteszed, és a tiéd.", "Nobody should need a subscription for a sticky note. Install it and it’s yours.")),
        (("Mindig felül", "Always on top"), ("Nyithatsz bármennyi ablakot, a cetli nem bújik el alájuk.", "Open as many windows as you like. The note won’t hide behind them.")),
@@ -120,6 +125,36 @@ MORE = {"home": f'''<section class="block">
   <script>document.querySelectorAll('.talk button').forEach((b,i,all)=>b.onclick=()=>{{all.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));document.querySelectorAll('.talk p').forEach((p,k)=>p.hidden=k!==i)}})</script>
 </section>'''}
 
+TRAP = [
+    (('Nincs csapda', 'There isn’t one'), ('Az appok a te gépeden futnak, a szinkron a saját Google Drive-odon át megy. Nincs mögöttük drága szerver, amelynek az árát valakinek meg kellene fizetnie.', 'The apps run on your machine and sync through your own Google Drive. There is no costly server behind them that somebody has to pay for.')),
+    (('Akkor ki csinálja?', 'So who makes it?'), ('Kicsi, független magyar projekt, nem egy nagy cég. Nincs benne reklám, és nem gyűjt rólad semmit, amit el lehetne adni.', 'A small, independent project from Hungary, not a big company. It has no ads, and collects nothing about you that could be sold.')),
+    (('Ezt bárki mondhatja', 'Anyone can say that'), ('Ezért nyilvános a kód. Megnézheted, vagy megnézetheted valakivel, akiben megbízol: <a href="https://github.com/gyorgyreti/perecix-safe">a Safe forráskódja</a>.', 'That is why the code is public. Look for yourself, or ask someone you trust to look: <a href="https://github.com/gyorgyreti/perecix-safe">the source of Safe</a>.')),
+    (('És ha meggondolod magad?', 'And if you change your mind?'), ('Viszed, ami a tiéd. A jelszavaidat egy fájlba mented, és már mehetsz is velük bárhová.', 'Take what is yours. Save your passwords to a file and go anywhere with them.')),
+]
+MORE_END = {"safe": f'''<section class="block">
+  <h3>{two("Ingyenes? Hol&nbsp;a&nbsp;csapda?", "Free? What’s the&nbsp;catch?")}</h3>
+  <dl>
+{"".join(f"    <div><dt>{two(*t)}</dt><dd>{two(*d)}</dd></div>" + chr(10) for t, d in TRAP)}  </dl>
+</section>'''}
+
+
+def get(key):
+    """The download of the app; one that is not out yet leads to Safe, so every page has one goal."""
+    k = key if key in GET else "safe"
+    other = "" if k == key else f'<p>{two("Addig is: a jelszavad már ma kéznél lehet.", "Until then: your password can be at hand today.")}</p>'
+    return f'''{other}<div class="get" data-repo="{GET[k]}">
+      <a class="btn" href="https://github.com/gyorgyreti/{GET[k]}/releases/latest"><b>{two(k.capitalize() + " letöltése", "Download " + k.capitalize())}</b><small></small></a>
+      <p>{two(*APPS[k]["fine"])}</p>
+    </div>'''
+
+
+def tile(key):
+    """The move itself, silent and over and over, when it was filmed (<app>/clip-hu.mp4, clip-en.mp4); else the logo."""
+    if not os.path.exists(os.path.join(ROOT, key, "clip-hu.mp4")):
+        return f'<div class="tile"><perecix-logo variant="{key}"></perecix-logo></div>'
+    clips = "".join(f'<video data-{l} src="clip-{l}.mp4" poster="clip-{l}.jpg" width="800" height="800" preload="none" muted loop playsinline></video>' for l in ("hu", "en"))
+    return f'<button type="button" class="tile clip">{clips}<span class="hid">{two("Mozgókép: megállítás, indítás", "Clip: pause, play")}</span></button>'
+
 
 def show(key, a):
     """What the app does, seen: its demo, or its video once <app>/video-hu.mp4 and video-en.mp4 are there; nothing until then."""
@@ -141,6 +176,8 @@ def page(key, a):
     head = f'<th scope="col" role="columnheader"><span hidden>-</span></th><th scope="col" role="columnheader" class="us">{US}{name}</th>' + "".join(f'<th scope="col" role="columnheader">{c}</th>' for c in a["cols"])
     rows = ""
     names = [US + name] + a["cols"]
+    ours = ("A mi oszlopunk a mostani változat.", "Our column is the version you can download today.") if key in GET else ("A mi oszlopunk a most készülő változat.", "Our column is the version in the making.")
+    filmed = 'class="tile clip"' in tile(key)
     for title, us, others, strong in a["rows"]:      # strong: who is good at this, 0 is us
         rows += f'<tr role="row"><th scope="row" role="rowheader">{two(*title)}</th>' + "".join(
             f'<td role="cell" data-name="{names[i]}" class="{"us " if i == 0 else ""}{"best" if i in strong else ""}">{two(*c)}</td>' for i, c in enumerate([us] + others)) + "</tr>\n"
@@ -149,7 +186,7 @@ def page(key, a):
     def source(t, u):
         base, _, rest = t.partition(": "); en = f"{base}: {SRC_EN.get(rest, rest)}" if rest else t
         return f'<a href="{u}">{two(t, en)}</a>'
-    others = "".join(f'<a data-in href="../{k}/">{k.capitalize()}</a>' for k in APPS if k != key)
+    others = "".join(f'<a data-in href="../{k}/">{k.capitalize()}</a>' for k in ORDER if k != key)
     return f'''<!DOCTYPE html>
 <!-- made by source/pages.py -->
 <html lang="hu">
@@ -167,21 +204,19 @@ def page(key, a):
 <body class="product">
 <header>
   <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
-  {"".join(f'<a class="x" data-in href="../{k}/"{" aria-current=page" if k == key else ""}>{k.capitalize()}</a>' for k in APPS)}
+  {"".join(f'<a class="x" data-in href="../{k}/"{" aria-current=page" if k == key else ""}>{k.capitalize()}</a>' for k in ORDER)}
   <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 </header>
 <main>
 <section class="app">
-  <div class="tile"><perecix-logo variant="{key}"></perecix-logo></div>
+  {tile(key)}
   <div>
-    <span class="soon">{two(*MADE)}</span>
+    {f'<span class="soon">{two(*MADE[key])}</span>' if key in MADE else ""}
     <h1>{name}</h1>
     <p>{two(*a["claim"])}</p>
     <p class="d">{two(*a["about"])}</p>
-    <ol class="story">
-{story}
-    </ol>
-    <p class="fine">{two(*a["fine"])}</p>
+    {"" if filmed else f'<ol class="story">{chr(10)}{story}{chr(10)}    </ol>'}
+    {get(key) if key in GET else f'<p class="fine">{two(*a["fine"])}</p>'}
   </div>
 </section>
 {MORE.get(key, "")}
@@ -192,9 +227,10 @@ def page(key, a):
 {why}
   </dl>
 </section>
+{MORE_END.get(key, "")}
 <section class="block">
   <h3>{two("Nézd meg a többiek mellett.", "See it next to the others.")}</h3>
-  <p>{two("Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. A mi oszlopunk a most készülő változat.", "No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. Our column is the version in the making.")}</p>
+  <p>{two(f"Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. {ours[0]}", f"No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. {ours[1]}")}</p>
   <p class="key">{two("Ebben erős.", "Strong at this.")}</p>
   <div class="cmp"><table role="table"><thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">
 {rows}</tbody></table></div>
@@ -206,7 +242,7 @@ def page(key, a):
 {other}
   </ul>
 </section>
-<section class="next"><div><h3>{two("És ez csak az egyik.", "And that’s just one of them.")}</h3><nav>{others}<a data-in href="../">Perecix</a></nav></div></section>
+<section class="next"><div><h3>{two(*a["end"])}</h3>{get(key)}<nav>{others}<a data-in href="../">Perecix</a></nav></div></section>
 </main>
 <script type="module" src="../web/perecix-logo.js"></script>
 <script src="../site.js"></script>

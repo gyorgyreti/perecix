@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-title-en="Perecix: home, passwords, to-dos. Handled.">Perecix: otthon, jelszavak, teendők. Elintézve.</title>
-<meta name="description" content="Ingyenes appok az otthonodhoz, a jelszavaidhoz és a teendőidhez. Kevesebb keresgélés, kevesebb kattintás, több időd marad.">
+<title data-title-en="Perecix: what you need, right at hand">Perecix: ami kell, kéznél van</title>
+<meta name="description" content="A jelszavad a képernyő szélén. A teendőd az ablakok felett. Ingyen.">
 <meta property="og:title" content="Perecix">
-<meta property="og:description" content="Ingyenes appok az otthonodhoz, a jelszavaidhoz és a teendőidhez. Kevesebb keresgélés, kevesebb kattintás, több időd marad.">
+<meta property="og:description" content="A jelszavad a képernyő szélén. A teendőd az ablakok felett. Ingyen.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-icon-1024.png">
 <link rel="icon" href="icon/perecix-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon/perecix-icon-square-1024.png">
-<link rel="stylesheet" href="site.css?v=4fb3aedd">
+<link rel="stylesheet" href="site.css?v=aa19dfaa">
 </head>
 <body>
 <svg id="thread" aria-hidden="true"><path id="main"/><path id="last"/><circle id="head" r="17"/></svg>
@@ -24,37 +24,23 @@
 <main>
 <section class="hero" id="hero">
   <perecix-logo intro></perecix-logo>
-  <h1><span data-hu>Otthon. Jelszavak. Teendők. Elintézve.</span><span data-en>Home. Passwords. To-dos. Handled.</span></h1>
-  <p><span data-hu>Ingyenes appok a mindennapok apró bosszúságaira. Kevesebb keresgélés, kevesebb kattintás, több időd marad.</span><span data-en>Free apps for the little hassles of every day. Less searching, less clicking, more time for you.</span></p>
+  <h1><span data-hu>Ami kell, kéznél&nbsp;van.</span><span data-en>What you need, right&nbsp;at&nbsp;hand.</span></h1>
+  <p><span data-hu>A jelszavad a képernyő szélén. A teendőd az ablakok felett. Ingyen.</span><span data-en>Your password at the edge of the screen. Your to-do above every window. Free.</span></p>
+  <div class="get" data-repo="perecix-safe">
+    <a class="btn" href="https://github.com/gyorgyreti/perecix-safe/releases/latest"><b><span data-hu>Safe letöltése</span><span data-en>Download Safe</span></b><small></small></a>
+    <p><span data-hu>Ingyenes. Windows, macOS, Android.</span><span data-en>Free. Windows, macOS, Android.</span></p>
+  </div>
 </section>
 
 <section class="what">
   <p class="q"><span data-hu>Mi az a Perecix?</span><span data-en>What is Perecix?</span></p>
-  <p><span data-hu>Hányszor kerestél ma valamit? <i>A jelszót, a távirányítót, azt a cetlit, amire felírtad. A Perecixszel ott van előtted, amikor kell.</i></span><span data-en>How many times did you look for something today? <i>The password, the remote, the note you wrote it on. With Perecix it is right there when you need it.</i></span></p>
+  <p><span data-hu>Hányszor kerestél ma valamit? <i>A jelszót, azt a cetlit, amire felírtad, a távirányítót. A Perecixszel ott van előtted, amikor kell.</i></span><span data-en>How many times did you look for something today? <i>The password, the note you wrote it on, the remote. With Perecix it is right there when you need it.</i></span></p>
 </section>
 
 <div id="apps"></div>
-<section class="app" data-app="home">
-  <div class="tile"><perecix-logo variant="home"></perecix-logo></div>
-  <div>
-    <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
-    <h2>Home</h2>
-    <p><span data-hu>Egy app. Az egész ház.</span><span data-en>One app. The whole house.</span></p>
-    <p class="d"><span data-hu>Klíma, lámpa, kamera, redőny: eddig mindegyikhez másik app kellett. Itt egy helyen vannak. Írd be magyarul, mit szeretnél, és megcsinálja. Akkor is, ha épp nincs internet.</span><span data-en>Air conditioner, lights, cameras, blinds: each used to need its own app. Here they are together. Type what you want and it gets done. Even when the internet is down.</span></p>
-    <ol class="story">
-      <li><button type="button" data-s="default"><span data-hu>Filmezni készülsz?</span><span data-en>Movie night?</span></button></li>
-      <li><button type="button" data-s="updating"><span data-hu>Lekapcsolja a lámpát, leengedi a redőnyt.</span><span data-en>Lights off, blinds down.</span></button></li>
-      <li><button type="button" data-s="ok"><span data-hu>Kezdődhet a film.</span><span data-en>On with the film.</span></button></li>
-    </ol>
-    <p class="fine"><span data-hu>Ingyenes. Raspberry Pi, Windows, Mac, Linux. Telefonról is, böngészőből.</span><span data-en>Free. Raspberry Pi, Windows, Mac, Linux. From your phone too, in the browser.</span></p>
-    <a class="more" data-in href="home/"><span data-hu>Ismerd meg a Home-ot</span><span data-en>Meet Home</span></a>
-  </div>
-</section>
-
 <section class="app" data-app="safe">
   <div class="tile"><perecix-logo variant="safe"></perecix-logo></div>
   <div>
-    <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
     <h2>Safe</h2>
     <p><span data-hu>Soha többé „elfelejtett jelszó”.</span><span data-en>Never click “Forgot password” again.</span></p>
     <p class="d"><span data-hu>A jelszavaid a képernyő szélén várnak. Odaviszed az egeret, kattintasz, és már illesztheted is be. Neked egyetlen mesterjelszót kell megjegyezned, a többit rábízhatod.</span><span data-en>Your passwords wait at the edge of the screen. Move the mouse there, click, paste. You remember one master password and leave the rest to Safe.</span></p>
@@ -71,7 +57,7 @@
 <section class="app" data-app="notes">
   <div class="tile"><perecix-logo variant="notes"></perecix-logo></div>
   <div>
-    <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
+    <span class="soon"><span data-hu>Hamarosan</span><span data-en>Soon</span></span>
     <h2>Notes</h2>
     <p><span data-hu>Nem felejted el. Ott van előtted.</span><span data-en>You won’t forget. It’s right in front of you.</span></p>
     <p class="d"><span data-hu>A jegyzetappot meg kell nyitni. A Notes cetlijei maguktól ott vannak, minden ablak felett. Felírod, a helyére húzod, és mehetsz tovább. A másik gépeden is ott vár.</span><span data-en>A notes app has to be opened. These notes are simply there, above every window. Write it down, drag it into place and move on. It waits on your other machine too.</span></p>
@@ -82,6 +68,23 @@
     </ol>
     <p class="fine"><span data-hu>Ingyenes. Windows, macOS.</span><span data-en>Free. Windows, macOS.</span></p>
     <a class="more" data-in href="notes/"><span data-hu>Ismerd meg a Notes-ot</span><span data-en>Meet Notes</span></a>
+  </div>
+</section>
+
+<section class="app" data-app="home">
+  <div class="tile"><perecix-logo variant="home"></perecix-logo></div>
+  <div>
+    <span class="soon"><span data-hu>Utána ez jön</span><span data-en>Up next</span></span>
+    <h2>Home</h2>
+    <p><span data-hu>Egy app. Az egész ház.</span><span data-en>One app. The whole house.</span></p>
+    <p class="d"><span data-hu>Klíma, lámpa, kamera, redőny: eddig mindegyikhez másik app kellett. Itt egy helyen vannak. Írd be magyarul, mit szeretnél, és megcsinálja. Akkor is, ha épp nincs internet.</span><span data-en>Air conditioner, lights, cameras, blinds: each used to need its own app. Here they are together. Type what you want and it gets done. Even when the internet is down.</span></p>
+    <ol class="story">
+      <li><button type="button" data-s="default"><span data-hu>Filmezni készülsz?</span><span data-en>Movie night?</span></button></li>
+      <li><button type="button" data-s="updating"><span data-hu>Lekapcsolja a lámpát, leengedi a redőnyt.</span><span data-en>Lights off, blinds down.</span></button></li>
+      <li><button type="button" data-s="ok"><span data-hu>Kezdődhet a film.</span><span data-en>On with the film.</span></button></li>
+    </ol>
+    <p class="fine"><span data-hu>Ingyenes. Raspberry Pi, Windows, Mac, Linux. Telefonról is, böngészőből.</span><span data-en>Free. Raspberry Pi, Windows, Mac, Linux. From your phone too, in the browser.</span></p>
+    <a class="more" data-in href="home/"><span data-hu>Ismerd meg a Home-ot</span><span data-en>Meet Home</span></a>
   </div>
 </section>
 
@@ -98,21 +101,35 @@
 <section class="who">
   <h3><span data-hu>Ismerős?</span><span data-en>Sound familiar?</span></h3>
   <ul>
-    <li><span data-hu><b>Öt app kell</b> ahhoz, hogy lekapcsold a villanyt.</span><span data-en><b>You need five apps</b> to turn off the lights.</span></li>
     <li><span data-hu><b>Mindenhol ugyanaz a jelszavad,</b> mert többet nem tudnál megjegyezni.</span><span data-en><b>You use the same password everywhere,</b> because who could remember more?</span></li>
     <li><span data-hu><b>Felírtad valahová.</b> Csak már nem tudod, hová.</span><span data-en><b>You wrote it down somewhere.</b> You just can’t remember where.</span></li>
+    <li><span data-hu><b>Öt app kell</b> ahhoz, hogy lekapcsold a villanyt.</span><span data-en><b>You need five apps</b> to turn off the lights.</span></li>
     <li><span data-hu><b>Az appjaid többet tudnak rólad,</b> mint te róluk.</span><span data-en><b>Your apps know more about you</b> than you know about them.</span></li>
   </ul>
 </section>
 
+<section class="why trap">
+  <h3><span data-hu>Ingyenes? Hol&nbsp;a&nbsp;csapda?</span><span data-en>Free? What’s the&nbsp;catch?</span></h3>
+  <dl>
+    <div><dt><span data-hu>Nincs csapda</span><span data-en>There isn’t one</span></dt><dd><span data-hu>A Safe és a Notes a te gépeden fut, a szinkron a saját Google Drive-odon át megy. Nincs mögöttük drága szerver, amelynek az árát valakinek meg kellene fizetnie.</span><span data-en>Safe and Notes run on your machine and sync through your own Google Drive. There is no costly server behind them that somebody has to pay for.</span></dd></div>
+    <div><dt><span data-hu>Akkor ki csinálja?</span><span data-en>So who makes it?</span></dt><dd><span data-hu>Kicsi, független magyar projekt, nem egy nagy cég. Nincs benne reklám, és nem gyűjt rólad semmit, amit el lehetne adni.</span><span data-en>A small, independent project from Hungary, not a big company. It has no ads, and collects nothing about you that could be sold.</span></dd></div>
+    <div><dt><span data-hu>Ezt bárki mondhatja</span><span data-en>Anyone can say that</span></dt><dd><span data-hu>Ezért nyilvános a kód. Megnézheted, vagy megnézetheted valakivel, akiben megbízol: <a href="https://github.com/gyorgyreti/perecix-safe">Safe</a>, <a href="https://github.com/gyorgyreti/perecix-notes">Notes</a>.</span><span data-en>That is why the code is public. Look for yourself, or ask someone you trust to look: <a href="https://github.com/gyorgyreti/perecix-safe">Safe</a>, <a href="https://github.com/gyorgyreti/perecix-notes">Notes</a>.</span></dd></div>
+    <div><dt><span data-hu>És ha meggondolod magad?</span><span data-en>And if you change your mind?</span></dt><dd><span data-hu>Viszed, ami a tiéd. A jelszavaidat egy fájlba mented, és már mehetsz is velük bárhová.</span><span data-en>Take what is yours. Save your passwords to a file and go anywhere with them.</span></dd></div>
+  </dl>
+</section>
+
 <section class="end" id="end">
-  <h3><span data-hu>Hamarosan</span><span data-en>Soon</span><span id="stop"></span></h3>
-  <p><span data-hu>Már dolgozunk rajta, hogy ne kelljen többé keresgélned. Nézz vissza, és légy az elsők között.</span><span data-en>We are working on it, so you can stop searching. Come back and be among the first.</span></p>
+  <h3><span data-hu>Kéznél van</span><span data-en>At hand</span><span id="stop"></span></h3>
+  <p><span data-hu>Kezdd a jelszavaiddal. Töltsd le a Safe-et, és a következő belépésnél már nem kell keresgélned.</span><span data-en>Start with your passwords. Download Safe, and stop searching from your very next sign-in.</span></p>
+  <div class="get" data-repo="perecix-safe">
+    <a class="btn" href="https://github.com/gyorgyreti/perecix-safe/releases/latest"><b><span data-hu>Safe letöltése</span><span data-en>Download Safe</span></b><small></small></a>
+    <p><span data-hu>Ingyenes. Windows, macOS, Android.</span><span data-en>Free. Windows, macOS, Android.</span></p>
+  </div>
   <nav><a data-in href="design/"><span data-hu>Így néz ki a Perecix</span><span data-en>How Perecix looks</span></a><a href="https://github.com/gyorgyreti/perecix">GitHub</a></nav>
 </section>
 </main>
 <script type="module" src="web/perecix-logo.js?v=c15926c6"></script>
-<script src="site.js?v=3b16fe1b"></script>
+<script src="site.js?v=c8ce8438"></script>
 <script>
 
 /* the line that runs through the page and ends as the full stop */

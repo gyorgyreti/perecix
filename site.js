@@ -3,13 +3,30 @@ const $=i=>document.getElementById(i),root=document.documentElement,calm=matchMe
 
 /* every app tells a short story once, when it comes into view */
 const seen=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){seen.unobserve(e.target);e.target.closest('.app').play()}}),{threshold:.6});
-document.querySelectorAll('.app').forEach(s=>{
+document.querySelectorAll('.app:has(.story)').forEach(s=>{
   const logo=s.querySelector('perecix-logo'),steps=[...s.querySelectorAll('.story button')];let timer;
   const show=i=>{logo.setAttribute('status',steps[i].dataset.s);steps.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
   steps.forEach((b,i)=>b.onclick=()=>{clearTimeout(timer);show(i)});
   s.play=()=>{if(calm.matches)return;let i=0;const next=()=>{if(++i<steps.length){show(i);timer=setTimeout(next,2600)}};timer=setTimeout(next,1300)};
   show(0);seen.observe(s.querySelector('.tile'));
 });
+
+/* the clip of an app: the one in the page's language plays, a click stops it */
+const clip=document.querySelector('.clip');let still=calm.matches;
+if(clip){const run=()=>clip.querySelectorAll('video').forEach(v=>v.offsetWidth&&!still?v.play().catch(()=>{}):v.pause());
+  clip.onclick=()=>{still=!still;run()};addEventListener('language',run)}
+
+/* the download button offers the installer for this machine; without an answer from GitHub it opens the page of the releases */
+const ua=navigator.userAgent,sys=/Android/.test(ua)?'android':/iPhone|iPad/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Windows/.test(ua)?'windows':/Mac/.test(ua)?'mac':'';
+const FILE={windows:/_x64-setup\.exe$/,mac:/_aarch64\.dmg$/,android:/^perecix.*\.apk$/},FOR={windows:'Windows',mac:'macOS, Apple Silicon',android:'Android'};
+const HELP={hu:{windows:'Az első indításkor a Windows rákérdez, mert még új neki: További információ, majd Futtatás mindenképp.',mac:'Az első indítást a Mac külön engedélyhez köti: Rendszerbeállítások, Adatvédelem és biztonság, majd Megnyitás mindenképp.',android:'A telefon engedélyt kér a letöltött app telepítéséhez. Elég egyszer megadni.',ios:'iPhone-ra és iPadre még nincs. Nyisd meg ezt az oldalt a gépeden vagy egy androidos telefonon.'},
+  en:{windows:'Windows asks before the first start, because it does not know the app yet: More info, then Run anyway.',mac:'Your Mac wants a one-time permission for the first start: System Settings, Privacy & Security, then Open Anyway.',android:'Your phone asks for permission to install a downloaded app. Once is enough.',ios:'Not on iPhone or iPad yet. Open this page on your computer or an Android phone.'}};
+const gets=[...document.querySelectorAll('.get')],found={};
+const offer=()=>gets.forEach(g=>{const r=found[g.dataset.repo],p=g.querySelector('p');if(r){g.querySelector('a').href=r.url;g.querySelector('small').textContent=FOR[sys]+' · '+r.version}
+  g.querySelector('.how')?.remove();const h=HELP[root.lang][sys];if(h&&(r||sys==='ios'))p.insertAdjacentHTML('afterend','<p class="how"></p>'),g.querySelector('.how').textContent=h});
+if(FILE[sys])new Set(gets.map(g=>g.dataset.repo)).forEach(repo=>fetch('https://api.github.com/repos/gyorgyreti/'+repo+'/releases?per_page=5').then(a=>a.ok?a.json():[]).then(list=>{
+  for(const r of list){const f=!r.draft&&!r.prerelease&&r.assets.find(x=>FILE[sys].test(x.name));if(f){found[repo]={url:f.browser_download_url,version:r.tag_name.replace(/^v/,'')};return offer()}}}).catch(()=>{}));
+addEventListener('language',offer);
 
 const TITLE={hu:document.title,en:document.querySelector('title').dataset.titleEn};
 function lang(l){root.lang=l;document.title=TITLE[l];$('hu').setAttribute('aria-pressed',l==='hu');$('en').setAttribute('aria-pressed',l==='en');

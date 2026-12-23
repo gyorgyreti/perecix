@@ -2,7 +2,7 @@
 
 Brand files of the Perecix app family (working name). Magyarul: [README.hu.md](README.hu.md)
 
-Website: https://perecix.hu/ (`index.html`), design page: https://perecix.hu/design/ (`design/`), apps: `home/`, `safe/`, `notes/` (made by `python3 source/pages.py`; every claim about another product needs a source there)
+Website: https://perecix.hu/ (`index.html`), design page: https://perecix.hu/design/ (`design/`), apps: `home/`, `safe/`, `notes/` (made by `python3 source/pages.py`; the silent clip at the top of a page is `clip-hu.mp4` and `clip-en.mp4`, and the download button takes the file for the visitor’s machine from the GitHub releases; every claim about another product needs a source there)
 
 | Folder | Content |
 |---|---|

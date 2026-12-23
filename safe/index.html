@@ -10,28 +10,27 @@
 <meta property="og:description" content="Soha többé „elfelejtett jelszó”.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-safe-512.png">
 <link rel="icon" href="../icon/perecix-safe.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=4fb3aedd">
+<link rel="stylesheet" href="../site.css?v=aa19dfaa">
 </head>
 <body class="product">
 <header>
   <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
-  <a class="x" data-in href="../home/">Home</a><a class="x" data-in href="../safe/" aria-current=page>Safe</a><a class="x" data-in href="../notes/">Notes</a>
+  <a class="x" data-in href="../safe/" aria-current=page>Safe</a><a class="x" data-in href="../notes/">Notes</a><a class="x" data-in href="../home/">Home</a>
   <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 </header>
 <main>
 <section class="app">
-  <div class="tile"><perecix-logo variant="safe"></perecix-logo></div>
+  <button type="button" class="tile clip"><video data-hu src="clip-hu.mp4" poster="clip-hu.jpg" width="800" height="800" preload="none" muted loop playsinline></video><video data-en src="clip-en.mp4" poster="clip-en.jpg" width="800" height="800" preload="none" muted loop playsinline></video><span class="hid"><span data-hu>Mozgókép: megállítás, indítás</span><span data-en>Clip: pause, play</span></span></button>
   <div>
-    <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
+    
     <h1>Safe</h1>
     <p><span data-hu>Soha többé „elfelejtett jelszó”.</span><span data-en>Never click “Forgot password” again.</span></p>
     <p class="d"><span data-hu>Egyetlen mesterjelszót jegyzel meg. A többi ott vár a képernyő szélén, titkosítva, egyetlen mozdulatra tőled.</span><span data-en>You remember one master password. The rest wait at the edge of your screen, encrypted, one move away.</span></p>
-    <ol class="story">
-      <li><button type="button" data-s="default"><span data-hu>Kell egy jó jelszó?</span><span data-en>Need a good password?</span></button></li>
-      <li><button type="button" data-s="updating"><span data-hu>Kitalál egy erőset, és el is menti.</span><span data-en>It makes up a strong one and saves it.</span></button></li>
-      <li><button type="button" data-s="ok"><span data-hu>Neked már nem kell megjegyezned.</span><span data-en>You never have to remember it.</span></button></li>
-    </ol>
-    <p class="fine"><span data-hu>Ingyenes. Windows, macOS, Android.</span><span data-en>Free. Windows, macOS, Android.</span></p>
+    
+    <div class="get" data-repo="perecix-safe">
+      <a class="btn" href="https://github.com/gyorgyreti/perecix-safe/releases/latest"><b><span data-hu>Safe letöltése</span><span data-en>Download Safe</span></b><small></small></a>
+      <p><span data-hu>Ingyenes. Windows, macOS, Android.</span><span data-en>Free. Windows, macOS, Android.</span></p>
+    </div>
   </div>
 </section>
 
@@ -56,8 +55,17 @@
   </dl>
 </section>
 <section class="block">
+  <h3><span data-hu>Ingyenes? Hol&nbsp;a&nbsp;csapda?</span><span data-en>Free? What’s the&nbsp;catch?</span></h3>
+  <dl>
+    <div><dt><span data-hu>Nincs csapda</span><span data-en>There isn’t one</span></dt><dd><span data-hu>Az appok a te gépeden futnak, a szinkron a saját Google Drive-odon át megy. Nincs mögöttük drága szerver, amelynek az árát valakinek meg kellene fizetnie.</span><span data-en>The apps run on your machine and sync through your own Google Drive. There is no costly server behind them that somebody has to pay for.</span></dd></div>
+    <div><dt><span data-hu>Akkor ki csinálja?</span><span data-en>So who makes it?</span></dt><dd><span data-hu>Kicsi, független magyar projekt, nem egy nagy cég. Nincs benne reklám, és nem gyűjt rólad semmit, amit el lehetne adni.</span><span data-en>A small, independent project from Hungary, not a big company. It has no ads, and collects nothing about you that could be sold.</span></dd></div>
+    <div><dt><span data-hu>Ezt bárki mondhatja</span><span data-en>Anyone can say that</span></dt><dd><span data-hu>Ezért nyilvános a kód. Megnézheted, vagy megnézetheted valakivel, akiben megbízol: <a href="https://github.com/gyorgyreti/perecix-safe">a Safe forráskódja</a>.</span><span data-en>That is why the code is public. Look for yourself, or ask someone you trust to look: <a href="https://github.com/gyorgyreti/perecix-safe">the source of Safe</a>.</span></dd></div>
+    <div><dt><span data-hu>És ha meggondolod magad?</span><span data-en>And if you change your mind?</span></dt><dd><span data-hu>Viszed, ami a tiéd. A jelszavaidat egy fájlba mented, és már mehetsz is velük bárhová.</span><span data-en>Take what is yours. Save your passwords to a file and go anywhere with them.</span></dd></div>
+  </dl>
+</section>
+<section class="block">
   <h3><span data-hu>Nézd meg a többiek mellett.</span><span data-en>See it next to the others.</span></h3>
-  <p><span data-hu>Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. A mi oszlopunk a most készülő változat.</span><span data-en>No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. Our column is the version in the making.</span></p>
+  <p><span data-hu>Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. A mi oszlopunk a mostani változat.</span><span data-en>No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. Our column is the version you can download today.</span></p>
   <p class="key"><span data-hu>Ebben erős.</span><span data-en>Strong at this.</span></p>
   <div class="cmp"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span hidden>-</span></th><th scope="col" role="columnheader" class="us">Perecix Safe</th><th scope="col" role="columnheader">Bitwarden</th><th scope="col" role="columnheader">1Password</th><th scope="col" role="columnheader">KeePassXC</th></tr></thead><tbody role="rowgroup">
 <tr role="row"><th scope="row" role="rowheader"><span data-hu>Ár</span><span data-en>Price</span></th><td role="cell" data-name="Perecix Safe" class="us best"><span data-hu>Ingyenes</span><span data-en>Free</span></td><td role="cell" data-name="Bitwarden" class="best"><span data-hu>Az alap ingyenes, a többi fizetős</span><span data-en>The core is free, the rest is paid</span></td><td role="cell" data-name="1Password" class=""><span data-hu>Előfizetés, 14 napos próbával</span><span data-en>Subscription, with a 14-day trial</span></td><td role="cell" data-name="KeePassXC" class="best"><span data-hu>Ingyenes</span><span data-en>Free</span></td></tr>
@@ -79,9 +87,12 @@
     <li><span data-hu><b>KeePassXC</b>, ha semmilyen felhőt nem akarsz, és szívesen intézed magad a másolást a gépek között.</span><span data-en><b>KeePassXC</b> if you want no cloud at all and are happy to move the file between machines yourself.</span></li>
   </ul>
 </section>
-<section class="next"><div><h3><span data-hu>És ez csak az egyik.</span><span data-en>And that’s just one of them.</span></h3><nav><a data-in href="../home/">Home</a><a data-in href="../notes/">Notes</a><a data-in href="../">Perecix</a></nav></div></section>
+<section class="next"><div><h3><span data-hu>Neked való, ha eleged van a jelszókeresgélésből.</span><span data-en>For you, if you are done hunting for passwords.</span></h3><div class="get" data-repo="perecix-safe">
+      <a class="btn" href="https://github.com/gyorgyreti/perecix-safe/releases/latest"><b><span data-hu>Safe letöltése</span><span data-en>Download Safe</span></b><small></small></a>
+      <p><span data-hu>Ingyenes. Windows, macOS, Android.</span><span data-en>Free. Windows, macOS, Android.</span></p>
+    </div><nav><a data-in href="../notes/">Notes</a><a data-in href="../home/">Home</a><a data-in href="../">Perecix</a></nav></div></section>
 </main>
 <script type="module" src="../web/perecix-logo.js?v=c15926c6"></script>
-<script src="../site.js?v=3b16fe1b"></script>
+<script src="../site.js?v=c8ce8438"></script>
 </body>
 </html>

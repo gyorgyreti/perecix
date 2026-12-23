@@ -10,27 +10,23 @@
 <meta property="og:description" content="Nem felejted el. Ott van előtted.">
 <meta property="og:image" content="https://perecix.hu/icon/perecix-notes-512.png">
 <link rel="icon" href="../icon/perecix-notes.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../site.css?v=4fb3aedd">
+<link rel="stylesheet" href="../site.css?v=aa19dfaa">
 </head>
 <body class="product">
 <header>
   <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
-  <a class="x" data-in href="../home/">Home</a><a class="x" data-in href="../safe/">Safe</a><a class="x" data-in href="../notes/" aria-current=page>Notes</a>
+  <a class="x" data-in href="../safe/">Safe</a><a class="x" data-in href="../notes/" aria-current=page>Notes</a><a class="x" data-in href="../home/">Home</a>
   <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
 </header>
 <main>
 <section class="app">
-  <div class="tile"><perecix-logo variant="notes"></perecix-logo></div>
+  <button type="button" class="tile clip"><video data-hu src="clip-hu.mp4" poster="clip-hu.jpg" width="800" height="800" preload="none" muted loop playsinline></video><video data-en src="clip-en.mp4" poster="clip-en.jpg" width="800" height="800" preload="none" muted loop playsinline></video><span class="hid"><span data-hu>Mozgókép: megállítás, indítás</span><span data-en>Clip: pause, play</span></span></button>
   <div>
-    <span class="soon"><span data-hu>Készül</span><span data-en>In the making</span></span>
+    <span class="soon"><span data-hu>Hamarosan</span><span data-en>Soon</span></span>
     <h1>Notes</h1>
     <p><span data-hu>Nem felejted el. Ott van előtted.</span><span data-en>You won’t forget. It’s right in front of you.</span></p>
     <p class="d"><span data-hu>Cetlik a képernyődön, minden ablak felett. Nem kell megnyitni, nem kell keresni, és nem lehet nem észrevenni.</span><span data-en>Notes on your screen, above every window. Nothing to open, nothing to look for, and impossible to miss.</span></p>
-    <ol class="story">
-      <li><button type="button" data-s="default"><span data-hu>Ott van, ahol hagytad.</span><span data-en>Right where you left it.</span></button></li>
-      <li><button type="button" data-s="updating"><span data-hu>Ráírtál. Már megy is a másik gépedre.</span><span data-en>You added a line. It’s already on its way to your other machine.</span></button></li>
-      <li><button type="button" data-s="ok"><span data-hu>Mindkettőn ugyanaz vár.</span><span data-en>The same note waits on both.</span></button></li>
-    </ol>
+    
     <p class="fine"><span data-hu>Ingyenes. Windows, macOS.</span><span data-en>Free. Windows, macOS.</span></p>
   </div>
 </section>
@@ -55,6 +51,7 @@
     <div><dt><span data-hu>Pont olyan, amilyennek szereted</span><span data-en>Just the way you like it</span></dt><dd><span data-hu>Szín, méret, betű, átlátszóság. Ferdén is felteheted, mint az igazit.</span><span data-en>Colour, size, text, transparency. You can even stick it on crooked, like a real one.</span></dd></div>
   </dl>
 </section>
+
 <section class="block">
   <h3><span data-hu>Nézd meg a többiek mellett.</span><span data-en>See it next to the others.</span></h3>
   <p><span data-hu>Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. A mi oszlopunk a most készülő változat.</span><span data-en>No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. Our column is the version in the making.</span></p>
@@ -77,9 +74,12 @@
     <li><span data-hu><b>Google Keep</b>, ha a telefonodon is kell, emlékeztetőt kérsz, vagy másokkal közösen írnátok.</span><span data-en><b>Google Keep</b> if you need it on your phone, want reminders, or write notes together with others.</span></li>
   </ul>
 </section>
-<section class="next"><div><h3><span data-hu>És ez csak az egyik.</span><span data-en>And that’s just one of them.</span></h3><nav><a data-in href="../home/">Home</a><a data-in href="../safe/">Safe</a><a data-in href="../">Perecix</a></nav></div></section>
+<section class="next"><div><h3><span data-hu>Neked való, ha amit nem látsz, azt elfelejted.</span><span data-en>For you, if out of sight means out of mind.</span></h3><p><span data-hu>Addig is: a jelszavad már ma kéznél lehet.</span><span data-en>Until then: your password can be at hand today.</span></p><div class="get" data-repo="perecix-safe">
+      <a class="btn" href="https://github.com/gyorgyreti/perecix-safe/releases/latest"><b><span data-hu>Safe letöltése</span><span data-en>Download Safe</span></b><small></small></a>
+      <p><span data-hu>Ingyenes. Windows, macOS, Android.</span><span data-en>Free. Windows, macOS, Android.</span></p>
+    </div><nav><a data-in href="../safe/">Safe</a><a data-in href="../home/">Home</a><a data-in href="../">Perecix</a></nav></div></section>
 </main>
 <script type="module" src="../web/perecix-logo.js?v=c15926c6"></script>
-<script src="../site.js?v=3b16fe1b"></script>
+<script src="../site.js?v=c8ce8438"></script>
 </body>
 </html>
