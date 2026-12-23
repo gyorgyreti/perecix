@@ -13,13 +13,13 @@ APPS = {
   about=("Klíma, lámpa, kamera, konnektor, hőmérő. Gree, Philips Hue, Shelly, Tapo, Xiaomi, végre egy helyen. A saját gépeden fut, így a villany net nélkül is felkapcsol.",
          "Air conditioners, lights, cameras, plugs, thermometers. Gree, Philips Hue, Shelly, Tapo, Xiaomi, together at last. It runs on your own machine, so the lights come on even when the internet is down."),
   story=[("default", "Filmezni készülsz?", "Movie night?"), ("updating", "Lekapcsolja a lámpát, leengedi a redőnyt.", "Lights off, blinds down."), ("ok", "Kezdődhet a film.", "On with the film.")],
-  fine=("Ingyenes. Raspberry Pi, Windows, Mac, Linux. Telefonról is, böngészőből.", "Free. Raspberry Pi, Windows, Mac, Linux. From your phone too, in the browser."),
+  fine=("Raspberry Pi, Windows, Mac, Linux. Telefonról is, böngészőből.", "Raspberry Pi, Windows, Mac, Linux. From your phone too, in the browser."),
   demo=("Kiesik a központ? Jön a következő.", "The hub goes down? The next one steps up.",
         "Bosszantó, ha az egész otthonod egyetlen dobozon múlik. Itt három géptől kezdve egy másik pár másodperc alatt átveszi a központ szerepét. Csak a kiesett géphez kötött eszközök várják meg, amíg visszatér. Próbáld ki: kapcsold ki azt, amelyiken a pont van.",
         "It is maddening when your whole home hangs on a single box. Here, with three or more machines, another takes over as the hub within seconds. Only the devices tied to the failed machine wait for its return. Try it: switch off the one with the dot."),
   end=("Neked való, ha unod, hogy minden lámpához más app kell.", "For you, if you are tired of a different app for every lamp."),
   why_title=("Amiért szeretni fogod", "Why you will love it"),
-  why=[(("Ingyen a tiéd", "Yours for free"), ("Nincs próbaidő, és az apphoz nem kell előfizetés. A pénzed maradhat az eszközökre.", "No trial period, and no subscription for the app. Keep your money for the devices.")),
+  why=[(("Nem jár le", "It doesn’t expire"), ("Nincs próbaidő, és az apphoz nem kell előfizetés. A pénzed maradhat az eszközökre.", "No trial period, and no subscription for the app. Keep your money for the devices.")),
        (("Net nélkül is működik", "Works without the internet"), ("Az eszközeidet közvetlenül éri el, a saját hálózatodon, ahol csak lehet. Nem kell hozzá egy távoli szerver engedélye, hogy felkapcsold a villanyt.", "It reaches your devices directly, on your own network, wherever it can. You don’t need a distant server’s permission to turn on a light.")),
        (("Magától teszi a dolgát", "Does its job by itself"), ("Napnyugtakor felkapcsolja a lámpát, reggel hétkor felhúzza a redőnyt. Egyszer beállítod, aztán elfelejtheted.", "Lights on at sunset, blinds up at seven. Set it once, then forget about it.")),
        (("Szól, ha baj van", "Tells you when something is wrong"), ("Víz a mosógép alatt? Nyitva maradt az ajtó? Értesítést kapsz a telefonodra vagy e-mailben.", "Water under the washing machine? A door left open? You get a notification on your phone or by email.")),
@@ -43,13 +43,13 @@ APPS = {
   claim=("Soha többé „elfelejtett jelszó”.", "Never click “Forgot password” again."),
   about=("Egyetlen mesterjelszót jegyzel meg. A többi ott vár a képernyő szélén, titkosítva, egyetlen mozdulatra tőled.", "You remember one master password. The rest wait at the edge of your screen, encrypted, one move away."),
   story=[("default", "Kell egy jó jelszó?", "Need a good password?"), ("updating", "Kitalál egy erőset, és el is menti.", "It makes up a strong one and saves it."), ("ok", "Neked már nem kell megjegyezned.", "You never have to remember it.")],
-  fine=("Ingyenes. Windows, macOS, Android.", "Free. Windows, macOS, Android."),
+  fine=("Windows, macOS, Android.", "Windows, macOS, Android."),
   demo=("Egér oda. Kattintás. Kész.", "Hover. Click. Done.",
         "Nem nyitsz meg semmit, nem keresgélsz. A jelszó már a vágólapon van.",
         "Nothing to open, nothing to look for. The password is already on the clipboard."),
   end=("Neked való, ha eleged van a jelszókeresgélésből.", "For you, if you are done hunting for passwords."),
   why_title=("Amiért rábízhatod", "Why you can trust it"),
-  why=[(("Biztonság, ingyen", "Safety, for free"), ("A jó jelszó ne legyen pénzkérdés. A kétlépcsős kódok és a jelszógenerátor is benne van.", "Good passwords shouldn’t be a matter of money. Two-step codes and the password generator are included.")),
+  why=[(("Minden benne van", "Everything included"), ("A jó jelszó ne legyen pénzkérdés. A kétlépcsős kódok és a jelszógenerátor is benne van.", "Good passwords shouldn’t be a matter of money. Two-step codes and the password generator are included.")),
        (("Be is lép helyetted", "Signs in for you"), ("A Chrome-bővítmény kitölti a nevet, a jelszót és a kétlépcsős kódot. Ha kéred, a belépés gombot is megnyomja.", "The Chrome extension fills in the name, the password and the two-step code. If you ask it to, it presses the sign-in button too.")),
        (("Tudja, hol kell kitölteni", "Knows where to fill in"), ("Pontosan azon az oldalon írja be a jelszavad, amelyikhez tartozik. Máshol nem.", "It enters your password on exactly the site it belongs to. Nowhere else.")),
        (("Mi sem látjuk", "Not even we can see it"), ("Nálunk nincs fiókod, és nincs szerverünk, ahol a jelszavaid lennének. A széfed titkosítva utazik a gépeid között, a saját Google Drive-odon át.", "You have no account with us, and we have no server holding your passwords. Your vault travels between your machines encrypted, through your own Google Drive.")),
@@ -74,13 +74,13 @@ APPS = {
   claim=("Nem felejted el. Ott van előtted.", "You won’t forget. It’s right in front of you."),
   about=("Cetlik a képernyődön, minden ablak felett. Nem kell megnyitni, nem kell keresni, és nem lehet nem észrevenni.", "Notes on your screen, above every window. Nothing to open, nothing to look for, and impossible to miss."),
   story=[("default", "Ott van, ahol hagytad.", "Right where you left it."), ("updating", "Ráírtál. Már megy is a másik gépedre.", "You added a line. It’s already on its way to your other machine."), ("ok", "Mindkettőn ugyanaz vár.", "The same note waits on both.")],
-  fine=("Ingyenes. Windows, macOS.", "Free. Windows, macOS."),
+  fine=("Windows, macOS.", "Windows, macOS."),
   demo=("Fogd meg. Írj rá. Ennyi.", "Grab it. Write on it. That’s it.",
         "Odahúzod, ahol jó helyen van, kattintasz, és már írod is.",
         "Drag it where it belongs, click, and write."),
   end=("Neked való, ha amit nem látsz, azt elfelejted.", "For you, if out of sight means out of mind."),
   why_title=("Amiért nem engeded el", "Why you’ll keep it"),
-  why=[(("Ingyenes, reklám nélkül", "Free, with no ads"), ("Egy cetliért ne kelljen előfizetni. Felteszed, és a tiéd.", "Nobody should need a subscription for a sticky note. Install it and it’s yours.")),
+  why=[(("Felteszed, és a tiéd", "Install it and it’s yours"), ("Ingyenes, és reklám sincs benne. Egy cetliért ne kelljen előfizetni.", "It is free and has no ads. Nobody should need a subscription for a sticky note.")),
        (("Mindig felül", "Always on top"), ("Nyithatsz bármennyi ablakot, a cetli nem bújik el alájuk.", "Open as many windows as you like. The note won’t hide behind them.")),
        (("Átlátszik, ha útban van", "See-through when it’s in the way"), ("Átkattintható módban az egér átmegy rajta. A cetli marad, te pedig dolgozol alatta tovább.", "In click-through mode the mouse goes right through. The note stays, and you keep working underneath.")),
        (("Jön a főnök? Eltűnt.", "Boss coming? Gone."), ("Egy billentyűkombináció, és az összes cetli elrejtőzik. Még egy, és mind ott van, ahol volt. Képernyőmegosztás előtt aranyat ér.", "One shortcut hides every note. Press it again and they are all back where they were. Priceless before you share your screen.")),
@@ -126,13 +126,13 @@ MORE = {"home": f'''<section class="block">
 </section>'''}
 
 TRAP = [
-    (('Nincs csapda', 'There isn’t one'), ('Az appok a te gépeden futnak, a szinkron a saját Google Drive-odon át megy. Nincs mögöttük drága szerver, amelynek az árát valakinek meg kellene fizetnie.', 'The apps run on your machine and sync through your own Google Drive. There is no costly server behind them that somebody has to pay for.')),
-    (('Akkor ki csinálja?', 'So who makes it?'), ('Kicsi, független magyar projekt, nem egy nagy cég. Nincs benne reklám, és nem gyűjt rólad semmit, amit el lehetne adni.', 'A small, independent project from Hungary, not a big company. It has no ads, and collects nothing about you that could be sold.')),
+    (('Kicsi és független', 'Small and independent'), ('Magyar projekt, nem egy nagy cég. Nincs benne reklám, és nem gyűjt rólad semmit, amit el lehetne adni.', 'A project from Hungary, not a big company. It has no ads, and collects nothing about you that could be sold.')),
+    (('Nincs mögötte szerverpark', 'No server farm behind it'), ('Az appok a te gépeden futnak, a szinkron a saját Google Drive-odon át megy. Nincs drága szerver, amelynek az árát valakinek meg kellene fizetnie.', 'The apps run on your machine and sync through your own Google Drive. There is no costly server that somebody has to pay for.')),
     (('Ezt bárki mondhatja', 'Anyone can say that'), ('Ezért nyilvános a kód. Megnézheted, vagy megnézetheted valakivel, akiben megbízol: <a href="https://github.com/gyorgyreti/perecix-safe">a Safe forráskódja</a>.', 'That is why the code is public. Look for yourself, or ask someone you trust to look: <a href="https://github.com/gyorgyreti/perecix-safe">the source of Safe</a>.')),
     (('És ha meggondolod magad?', 'And if you change your mind?'), ('Viszed, ami a tiéd. A jelszavaidat egy fájlba mented, és már mehetsz is velük bárhová.', 'Take what is yours. Save your passwords to a file and go anywhere with them.')),
 ]
 MORE_END = {"safe": f'''<section class="block">
-  <h3>{two("Ingyenes? Hol&nbsp;a&nbsp;csapda?", "Free? What’s the&nbsp;catch?")}</h3>
+  <h3>{two("Ki áll mögötte?", "Who is behind&nbsp;it?")}</h3>
   <dl>
 {"".join(f"    <div><dt>{two(*t)}</dt><dd>{two(*d)}</dd></div>" + chr(10) for t, d in TRAP)}  </dl>
 </section>'''}
