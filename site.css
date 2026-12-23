@@ -138,3 +138,4 @@ dt small::before,.devices li::before{content:"";flex:none;width:12px;height:12px
 .devices summary{cursor:pointer;padding:12px 0;margin-top:6px;font-weight:600;color:var(--ink);font-size:17px}.devices summary:focus-visible{outline:3px solid var(--dot);outline-offset:3px;border-radius:8px}
 .devices ul{list-style:none;padding:0;font-size:17px;line-height:1.4}.devices li{display:flex;align-items:baseline;gap:10px;padding:5px 0}.devices li.hit{color:var(--ink);font-weight:600}
 #none{padding:40px 0;font-size:clamp(20px,2vw,27px)}
+.get[hidden]{display:none}

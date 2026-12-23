@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://perecix.hu/icon/perecix-icon-1024.png">
 <link rel="icon" href="icon/perecix-icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon/perecix-icon-square-1024.png">
-<link rel="stylesheet" href="site.css?v=742ca7b2">
+<link rel="stylesheet" href="site.css?v=b5013c8e">
 <link rel="stylesheet" href="bar.css?v=4976d8d1">
 </head>
 <body>
@@ -41,7 +41,11 @@
   <perecix-logo intro></perecix-logo>
   <h1><span data-hu>Ami kell, kéznél&nbsp;van.</span><span data-en>What you need, right&nbsp;at&nbsp;hand.</span></h1>
   <p><span data-hu>A jelszavad a képernyő szélén. A teendőd az ablakok felett.</span><span data-en>Your password at the edge of the screen. Your to-do above every window.</span></p>
-  <div class="get" data-repo="perecix-safe">
+  <div class="get" data-repo="perecix-app" data-on="computer">
+    <a class="btn" href="https://github.com/gyorgyreti/perecix-app/releases/latest"><b><span data-hu>Telepítsd a Perecixet</span><span data-en>Install Perecix</span></b><small></small></a>
+    <p><span data-hu>Egyszer kell letölteni. A többi app onnan egy kattintás, és a frissítésekről is szól. Windows, macOS.</span><span data-en>You download it once. Every other app is one click from there, and it tells you about updates too. Windows, macOS.</span></p>
+  </div>
+  <div class="get" data-repo="perecix-safe" data-on="phone" hidden>
     <a class="btn" href="https://github.com/gyorgyreti/perecix-safe/releases/latest"><b><span data-hu>Safe letöltése</span><span data-en>Download Safe</span></b><small></small></a>
     <p><span data-hu>Windows, macOS, Android.</span><span data-en>Windows, macOS, Android.</span></p>
   </div>
@@ -135,8 +139,12 @@
 
 <section class="end" id="end">
   <h3><span data-hu>Kéznél van</span><span data-en>At hand</span><span id="stop"></span></h3>
-  <p><span data-hu>Kezdd a jelszavaiddal. Töltsd le a Safe-et, és a következő belépésnél már nem kell keresgélned.</span><span data-en>Start with your passwords. Download Safe, and stop searching from your very next sign-in.</span></p>
-  <div class="get" data-repo="perecix-safe">
+  <p><span data-hu>Kezdd a jelszavaiddal: tedd fel a Safe-et, és a következő belépésnél már nem kell keresgélned.</span><span data-en>Start with your passwords: install Safe, and stop searching from your very next sign-in.</span></p>
+  <div class="get" data-repo="perecix-app" data-on="computer">
+    <a class="btn" href="https://github.com/gyorgyreti/perecix-app/releases/latest"><b><span data-hu>Telepítsd a Perecixet</span><span data-en>Install Perecix</span></b><small></small></a>
+    <p><span data-hu>Egyszer kell letölteni. A többi app onnan egy kattintás, és a frissítésekről is szól. Windows, macOS.</span><span data-en>You download it once. Every other app is one click from there, and it tells you about updates too. Windows, macOS.</span></p>
+  </div>
+  <div class="get" data-repo="perecix-safe" data-on="phone" hidden>
     <a class="btn" href="https://github.com/gyorgyreti/perecix-safe/releases/latest"><b><span data-hu>Safe letöltése</span><span data-en>Download Safe</span></b><small></small></a>
     <p><span data-hu>Windows, macOS, Android.</span><span data-en>Windows, macOS, Android.</span></p>
   </div>
@@ -145,7 +153,7 @@
 </main>
 <script type="module" src="web/perecix-logo.js?v=c15926c6"></script>
 <script src="bar.js?v=23d0e63e"></script>
-<script src="site.js?v=0c95a642"></script>
+<script src="site.js?v=fa8599ce"></script>
 <script>
 
 /* the line that runs through the page and ends as the full stop */

@@ -139,14 +139,22 @@ MORE_END = {"safe": f'''<section class="block">
 </section>'''}
 
 
-def get(key):
-    """The download of the app; one that is not out yet leads to Safe, so every page has one goal."""
-    k = key if key in GET else "safe"
-    other = "" if k == key else f'<p>{two("Addig is: a jelszavad már ma kéznél lehet.", "Until then: your password can be at hand today.")}</p>'
-    return f'''{other}<div class="get" data-repo="{GET[k]}">
-      <a class="btn" href="https://github.com/gyorgyreti/{GET[k]}/releases/latest"><b>{two(k.capitalize() + " letöltése", "Download " + k.capitalize())}</b><small></small></a>
-      <p>{two(*APPS[k]["fine"])}</p>
+def button(repo, label, note, more=""):
+    return f'''<div class="get" data-repo="{repo}"{more}>
+      <a class="btn" href="https://github.com/gyorgyreti/{repo}/releases/latest"><b>{two(*label)}</b><small></small></a>
+      <p>{two(*note)}</p>
     </div>'''
+
+
+def get(key):
+    """The download of the app; before it is out, Perecix, from where it can be installed later (on a phone: Safe)."""
+    own = lambda k, more="": button(GET[k], (k.capitalize() + " letöltése", "Download " + k.capitalize()), APPS[k]["fine"], more)
+    if key in GET:
+        return own(key)
+    name = key.capitalize()
+    later = {"notes": ("Amint a Notes elkészül, innen egy kattintással felteheted. Windows, macOS.", "As soon as Notes is out, it is one click from here. Windows, macOS."),
+             "home": ("Innen éred el a többi Perecix appot, és itt a Home telepítési útmutatója is. Windows, macOS.", "Your way to the other Perecix apps, and to the guide for installing Home. Windows, macOS.")}[key]
+    return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + own("safe", ' data-on="phone" hidden')
 
 
 PAGES = {"home": [("eszkozok", "Mit ismer már?", "What it knows already"), ("telepites", "Mi kell hozzá?", "What it needs"), ("dev", "Fejlesztőknek", "For developers")]}
