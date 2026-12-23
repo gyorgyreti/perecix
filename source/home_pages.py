@@ -131,12 +131,19 @@ CARE = [
 
 def installing():
     dl = lambda items: "\n".join(f"    <div><dt>{two(*t)}</dt><dd>{two(*d)}</dd></div>" for t, d in items)
+    films = "\n  ".join(f'<video class="demo" data-{l} src="video-{l}.mp4" poster="video-{l}.jpg" preload="none" playsinline controls></video>' for l in ("hu", "en"))
     body = f'''<section class="block first">
   <p class="note"><b>{two("Még nem tölthető le.", "Not available for download yet.")}</b> {two("A Home most készül. Ezen az oldalon megnézheted, mire lesz szükséged, és ha kész, a telepítője is ide kerül.", "Home is in the making. This page shows what you will need, and its installer will be here once it is ready.")}</p>
   <h3>{two("Ami kell hozzá", "What you need")}</h3>
   <dl>
 {dl(NEED)}
   </dl>
+</section>
+<section class="block" id="video">
+  <h3>{two("Nézd végig videón.", "Watch it from start to finish.")}</h3>
+  <p>{two("Így kerül majd a Home egy Raspberry Pi-re, lépésről lépésre. A képfájl, amelyet a videó letölt, még nincs kint. Ha kész, itt találod.", "How Home will get onto a Raspberry Pi, step by step. The image the video downloads is not out yet. Once it is ready, you will find it here.")}</p>
+  {films}
+  <script>addEventListener('language',()=>document.querySelectorAll('video.demo').forEach(v=>v.pause()))</script>
 </section>
 <section class="block">
   <h3>{two("Így megy majd", "How it will go")}</h3>

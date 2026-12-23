@@ -156,7 +156,7 @@ def get(key):
     return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + own("safe", ' data-on="phone" hidden')
 
 
-PAGES = {"home": [("eszkozok", "Mit ismer már?", "What it knows already"), ("telepites", "Mi kell hozzá?", "What it needs"), ("dev", "Fejlesztőknek", "For developers")]}
+PAGES = {"home": [("eszkozok", "Mit ismer már?", "What it knows already"), ("telepites", "Mi kell hozzá?", "What it needs"), ("telepites/#video", "A telepítés videón", "Watch the installation"), ("dev", "Fejlesztőknek", "For developers")]}
 
 
 def tile(key):
@@ -224,7 +224,7 @@ def page(key, a):
     <p>{two(*a["claim"])}</p>
     <p class="d">{two(*a["about"])}</p>
     {"" if filmed else f'<ol class="story">{chr(10)}{story}{chr(10)}    </ol>'}
-    {get(key) if key in GET else f'<p class="fine">{two(*a["fine"])}</p>'}{"".join(f'<a class="more" data-in href="{u}/">{two(h, e)}</a> ' for u, h, e in PAGES.get(key, []))}
+    {get(key) if key in GET else f'<p class="fine">{two(*a["fine"])}</p>'}{"".join(f'<a class="more" data-in href="{u if "#" in u else u + "/"}">{two(h, e)}</a> ' for u, h, e in PAGES.get(key, []))}
   </div>
 </section>
 {MORE.get(key, "")}
