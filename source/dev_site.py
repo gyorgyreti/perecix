@@ -22,6 +22,13 @@ EDITOR = """<!DOCTYPE html>
 """
 
 
+def editor():
+    for name in ("editor", "osszerako"):      # the second is its old address
+        os.makedirs(os.path.join(OUT, name), exist_ok=True)
+        with open(os.path.join(OUT, name, "index.html"), "w", encoding="utf-8") as f:
+            f.write(EDITOR)
+
+
 def main(home):
     subprocess.run(["npm", "run", "build", "--workspace", "@george-home/devtool"], cwd=home, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     built = os.path.join(home, "devtool", "dist")
@@ -36,9 +43,7 @@ def main(home):
                     sys.exit(f"{name}: {found.group()[:40]!r} must not go out")
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(built, OUT)
-    os.makedirs(os.path.join(OUT, "osszerako"))
-    with open(os.path.join(OUT, "osszerako", "index.html"), "w", encoding="utf-8") as f:
-        f.write(EDITOR)
+    editor()
     with open(os.path.join(OUT, "licences.txt"), "w", encoding="utf-8") as f:
         for name, source in LICENCES:
             package = next(p for p in (os.path.join(home, place, "node_modules", name) for place in ("devtool", "")) if os.path.isdir(p))
