@@ -156,7 +156,7 @@ def get(key):
     return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + own("safe", ' data-on="phone" hidden')
 
 
-PAGES = {"home": [("eszkozok", "Mit ismer már?", "What it knows already"), ("telepites", "Mi kell hozzá?", "What it needs"), ("telepites/#video", "A telepítés videón", "Watch the installation"), ("dev", "Fejlesztőknek", "For developers")]}
+PAGES = {"home": [("devices", "Mit ismer már?", "What it knows already"), ("install", "Mi kell hozzá?", "What it needs"), ("install/#video", "A telepítés videón", "Watch the installation"), ("dev", "Fejlesztőknek", "For developers")]}
 
 
 def tile(key):

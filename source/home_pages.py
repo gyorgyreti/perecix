@@ -104,8 +104,8 @@ def devices():
   <p id="none" hidden>{two("Ez még nincs a listán. Folyamatosan bővül, nézz vissza később.", "Not on the list yet. It keeps growing, so do come back.")} <a data-in href="../dev/">{two("Programozol? Bekötheted te is.", "Do you code? You can add it yourself.")}</a></p>
   <p class="src">{two("A Home még készül. Minden típust szimulátoron próbálunk végig, és a listán jelöljük, mit láttunk már igazi eszközön is működni. A terméknevek a tulajdonosaikéi.", "Home is still in the making. Every model is tried on a simulator, and the list marks what we have seen working on a real device too. Product names belong to their owners.")}</p>
 </section>
-<section class="next"><div><h3>{two("Megvan a tiéd?", "Found yours?")}</h3><p>{two("Nézd meg, mi kell a Home-hoz, és hogyan kerül majd a gépedre.", "See what Home needs, and how it will get onto your machine.")}</p><nav><a data-in href="../telepites/">{two("Telepítés", "Installing")}</a><a data-in href="../">Home</a><a data-in href="../../">Perecix</a></nav></div></section>'''
-    return shell("eszkozok", ("Eszközök", "Devices"), ("Ami már otthon van, azzal kezdd. Írd be, mid van, és kiderül, mit kezd vele a Home.", "Start with what you already have. Type it in and see what Home can do with it."), body, script=SEARCH)
+<section class="next"><div><h3>{two("Megvan a tiéd?", "Found yours?")}</h3><p>{two("Nézd meg, mi kell a Home-hoz, és hogyan kerül majd a gépedre.", "See what Home needs, and how it will get onto your machine.")}</p><nav><a data-in href="../install/">{two("Telepítés", "Installing")}</a><a data-in href="../">Home</a><a data-in href="../../">Perecix</a></nav></div></section>'''
+    return shell("devices", ("Eszközök", "Devices"), ("Ami már otthon van, azzal kezdd. Írd be, mid van, és kiderül, mit kezd vele a Home.", "Start with what you already have. Type it in and see what Home can do with it."), body, script=SEARCH)
 
 
 NEED = [
@@ -157,15 +157,32 @@ def installing():
 {dl(CARE)}
   </dl>
 </section>
-<section class="next"><div><h3>{two("Mivel kezdenéd?", "What would you start with?")}</h3><p>{two("Nézd meg, melyik eszközeidet ismeri már a Home.", "See which of your devices Home already knows.")}</p><nav><a data-in href="../eszkozok/">{two("Eszközök", "Devices")}</a><a data-in href="../">Home</a><a data-in href="../../">Perecix</a></nav></div></section>'''
-    return shell("telepites", ("Telepítés", "Installing"), ("Egyetlen gép viszi az egész házat. A többihez elég egy böngésző.", "One machine runs the whole house. For the rest, a browser is enough."), body)
+<section class="next"><div><h3>{two("Mivel kezdenéd?", "What would you start with?")}</h3><p>{two("Nézd meg, melyik eszközeidet ismeri már a Home.", "See which of your devices Home already knows.")}</p><nav><a data-in href="../devices/">{two("Eszközök", "Devices")}</a><a data-in href="../">Home</a><a data-in href="../../">Perecix</a></nav></div></section>'''
+    return shell("install", ("Telepítés", "Installing"), ("Egyetlen gép viszi az egész házat. A többihez elég egy böngésző.", "One machine runs the whole house. For the rest, a browser is enough."), body)
+
+
+# The old Hungarian addresses lead to the new ones, with the language and the place on the page kept.
+MOVED = {"home/eszkozok": "../devices/", "home/telepites": "../install/"}
+
+
+def moved(to):
+    return f'''<!DOCTYPE html>
+<!-- made by source/pages.py -->
+<html lang="hu"><head><meta charset="utf-8"><title>Perecix Home</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><script>location.replace('{to}' + location.search + location.hash)</script><meta http-equiv="refresh" content="1;url={to}"></head>
+<body><a href="{to}">Perecix Home</a></body></html>
+'''
 
 
 def make():
     """Writes the pages, gives back their paths."""
-    pages = {"home/eszkozok/index.html": devices(), "home/telepites/index.html": installing()}
+    pages = {"home/devices/index.html": devices(), "home/install/index.html": installing()}
     for path, text in pages.items():
         os.makedirs(os.path.join(ROOT, os.path.dirname(path)), exist_ok=True)
         with open(os.path.join(ROOT, path), "w", encoding="utf-8") as f:
             f.write(text)
+    for path, to in MOVED.items():
+        os.makedirs(os.path.join(ROOT, path), exist_ok=True)
+        with open(os.path.join(ROOT, path, "index.html"), "w", encoding="utf-8") as f:
+            f.write(moved(to))
     return list(pages)
