@@ -2,7 +2,7 @@
 Then python3 source/pages.py makes the page. Only names and "was it tried on a real device" go in."""
 import glob, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-FROM = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "george-home")
+FROM = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "..", "perecix-home")
 
 
 def load(*path):
@@ -17,7 +17,7 @@ for path in sorted(glob.glob(os.path.join(FROM, "drivers", "*", "manifest.json")
     models = []
     for m in load("drivers", key, "models.json")["models"]:
         said = real.get(f"{key}/{m['name']}", real.get(key, ""))
-        tried = "yes" if said.startswith("igen") else "part" if said.startswith(("részben", "folyamatban")) else "no"
+        tried = "yes" if said.startswith("yes") else "part" if said.startswith(("partly", "in progress")) else "no"
         models.append([hungarian.get(m["name"], m["name"]), m["name"], tried])
     out[key] = models
 with open(os.path.join(HERE, "devices.json"), "w", encoding="utf-8") as f:
