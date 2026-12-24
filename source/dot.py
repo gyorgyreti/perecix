@@ -39,7 +39,7 @@ def svg(v):
     d=f'<circle cx="138" cy="62" r="19" fill="none" stroke="{G}" stroke-width="5" opacity="0">{an("r",[f"{q[5]:.1f}" for q in Q])}{an("opacity",[f"{q[6]:.2f}" for q in Q])}</circle>'
     d+=f'<ellipse cx="138" cy="62" rx="19" ry="19" fill="{G}">'+"".join(an(a,[f"{q[k]:.1f}" for q in Q]) for k,a in enumerate(("cx","cy","rx","ry")))+an("fill",[q[4] for q in Q])+"</ellipse>"
     return s[:i]+d+s[j:]
-NM={"A":"A  Kipattan","B":"B  Vezeti a vonalat","C":"C  Hullámot vet"}
+NM={"A":"A  Pops out","B":"B  Leads the line","C":"C  Makes a wave"}
 FW,FH=868,1260; COL=4; PARTS=4
 def full(t): return "".join(f'<svg y="{i*420}" width="868" height="420" viewBox="0 0 {W} {H}">{fr(v,t)}<text x="22" y="34" font-size="17" fill="#888">{NM[v]}</text></svg>' for i,v in enumerate("ABC"))
 if __name__=="__main__":
