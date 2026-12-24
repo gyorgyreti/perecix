@@ -147,13 +147,27 @@ def button(repo, label, note, more=""):
     </div>'''
 
 
+def phone(root):
+    """Perecix itself is for computers: a phone gets the apps that run on it, side by side. index.html has the same by hand."""
+    for_what = {"safe": ("A jelszavaidnak", "Your passwords"), "notes": ("A teendőidnek", "Your to-dos")}
+    cards = "".join(f'''
+      <div class="get" data-repo="{GET[k]}">
+        <img src="{root}icon/perecix-{k}.svg" alt="" width="72" height="72">
+        <strong>{k.capitalize()}</strong>
+        <p>{two(*for_what[k])}</p>
+        <a class="btn" href="https://github.com/gyorgyreti/{GET[k]}/releases/latest"><b>{two("Letöltés", "Download")}<span class="hid">: {k.capitalize()}</span></b><small></small></a>
+      </div>''' for k in GET)
+    return f'''<div class="phone" data-on="phone" hidden>{cards}
+    </div>'''
+
+
 def get(key):
-    """The download of the app; for Home, Perecix, which shows how to install it (on a phone: Safe)."""
+    """The download of the app; for Home, Perecix, which shows how to install it (on a phone: the apps for phones)."""
     own = lambda k, more="": button(GET[k], (k.capitalize() + " letöltése", "Download " + k.capitalize()), APPS[k]["fine"], more)
     if key in GET:
         return own(key)
     later = {"home": ("Innen éred el a többi Perecix appot, és itt a Home telepítési útmutatója is. Windows, macOS.", "Your way to the other Perecix apps, and to the guide for installing Home. Windows, macOS.")}[key]
-    return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + own("safe", ' data-on="phone" hidden')
+    return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + phone("../")
 
 
 PAGES = {"home": [("devices", "Mit ismer már?", "What it knows already"), ("install", "Mi kell hozzá?", "What it needs"), ("install/#video", "A telepítés videón", "Watch the installation"), ("dev", "Fejlesztőknek", "For developers")]}

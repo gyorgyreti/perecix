@@ -22,11 +22,11 @@ const ua=navigator.userAgent,sys=/Android/.test(ua)?'android':/iPhone|iPad/.test
 const FILE={windows:/_x64-setup\.exe$/,mac:/_(universal|aarch64)\.dmg$/,android:/^perecix.*\.apk$/},FOR={windows:'Windows',mac:'macOS',android:'Android'};
 const HELP={hu:{windows:'Az első indításkor a Windows rákérdez, mert még új neki: További információ, majd Futtatás mindenképp.',mac:'Az első indítást a Mac külön engedélyhez köti: Rendszerbeállítások, Adatvédelem és biztonság, majd Megnyitás mindenképp.',android:'A telefon engedélyt kér a letöltött app telepítéséhez. Elég egyszer megadni.',ios:'iPhone-ra és iPadre még nincs. Nyisd meg ezt az oldalt a gépeden vagy egy androidos telefonon.'},
   en:{windows:'Windows asks before the first start, because it does not know the app yet: More info, then Run anyway.',mac:'Your Mac wants a one-time permission for the first start: System Settings, Privacy & Security, then Open Anyway.',android:'Your phone asks for permission to install a downloaded app. Once is enough.',ios:'Not on iPhone or iPad yet. Open this page on your computer or an Android phone.'}};
-/* Perecix itself is for computers; a phone is offered the app that runs on it */
-document.querySelectorAll('.get[data-on]').forEach(g=>g.hidden=(g.dataset.on==='phone')!==(sys==='android'||sys==='ios'));
-const gets=[...document.querySelectorAll('.get:not([hidden])')],found={};
+/* Perecix itself is for computers; a phone is offered the apps that run on it */
+document.querySelectorAll('[data-on]').forEach(g=>g.hidden=(g.dataset.on==='phone')!==(sys==='android'||sys==='ios'));
+const gets=[...document.querySelectorAll('.get')].filter(g=>!g.closest('[hidden]')),found={};
 const offer=()=>gets.forEach(g=>{const r=found[g.dataset.repo],p=g.querySelector('p');if(r){g.querySelector('a').href=r.url;g.querySelector('small').textContent=(sys==='mac'&&/aarch64/.test(r.url)?'macOS, Apple Silicon':FOR[sys])+' · '+r.version}
-  g.querySelector('.how')?.remove();const h=HELP[root.lang][sys];if(h&&(r||sys==='ios'))p.insertAdjacentHTML('afterend','<p class="how"></p>'),g.querySelector('.how').textContent=h});
+  const box=g.closest('.phone')||g;box.querySelector('.how')?.remove();const h=HELP[root.lang][sys];if(h&&(r||sys==='ios'))(box===g?p:box.lastElementChild).insertAdjacentHTML('afterend','<p class="how"></p>'),box.querySelector('.how').textContent=h});
 if(FILE[sys])new Set(gets.map(g=>g.dataset.repo)).forEach(repo=>{
   const [v,files]=KNOWN[repo]||[],key='release '+repo;if(files?.[sys])found[repo]={version:v,url:'https://github.com/gyorgyreti/'+repo+'/releases/download/v'+v+'/'+files[sys]};
   let kept;try{kept=JSON.parse(sessionStorage.getItem(key))}catch{}

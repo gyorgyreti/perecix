@@ -138,7 +138,14 @@ dt small::before,.devices li::before{content:"";flex:none;width:12px;height:12px
 .devices summary{cursor:pointer;padding:12px 0;margin-top:6px;font-weight:600;color:var(--ink);font-size:17px}.devices summary:focus-visible{outline:3px solid var(--dot);outline-offset:3px;border-radius:8px}
 .devices ul{list-style:none;padding:0;font-size:17px;line-height:1.4}.devices li{display:flex;align-items:baseline;gap:10px;padding:5px 0}.devices li.hit{color:var(--ink);font-weight:600}
 #none{padding:40px 0;font-size:clamp(20px,2vw,27px)}
-.get[hidden]{display:none}
+.get[hidden],.phone[hidden]{display:none}
+/* on a phone: the apps for it side by side */
+.phone{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:440px;margin-top:34px}
+.phone .get{margin:0;padding:22px 12px 14px;border-radius:26px;background:var(--tile);display:flex;flex-direction:column;align-items:center;text-align:center}
+.phone img{width:72px;height:72px}.phone strong{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:12px}
+.phone .get p{margin:2px 0 16px;font-size:16px;line-height:1.35}.phone .btn{width:100%;min-height:60px;padding:8px 10px;margin-top:auto}.phone .btn b{font-size:19px}
+.phone .how{grid-column:1/-1;margin:4px auto 0;font-size:16px;line-height:1.5;color:var(--soft)}
+.next .phone{margin:34px 0 0;max-width:440px}.end .phone .get,.next .phone .get{background:#ffffff40}.end .phone .how,.next .phone .how{color:#141414}
 /* phones: what the page is about and its button come before the clip; the tabs already lead to the pages under home/ */
 @media(max-width:820px){.product .app .clip{order:1}.app .more[data-in]{display:none}.nodes{gap:8px;padding:16px}.node{padding:14px 12px}}
 @media(max-width:350px){.cmp td{grid-template-columns:12px minmax(0,1fr)}.cmp td::before{grid-column:1;grid-row:2}.cmp td::after{grid-column:1/-1}.cmp td>span{grid-column:2;grid-row:2}}
