@@ -27,12 +27,15 @@ document.querySelectorAll('[data-on]').forEach(g=>g.hidden=(g.dataset.on==='phon
 const gets=[...document.querySelectorAll('.get')].filter(g=>!g.closest('[hidden]')),found={};
 const offer=()=>gets.forEach(g=>{const r=found[g.dataset.repo],p=g.querySelector('p');if(r){g.querySelector('a').href=r.url;g.querySelector('small').textContent=(sys==='mac'&&/aarch64/.test(r.url)?'macOS, Apple Silicon':FOR[sys])+' · '+r.version}
   const box=g.closest('.phone')||g;box.querySelector('.how')?.remove();const h=HELP[root.lang][sys];if(h&&(r||sys==='ios'))(box===g?p:box.lastElementChild).insertAdjacentHTML('afterend','<p class="how"></p>'),box.querySelector('.how').textContent=h});
+/* GitHub's answer is kept for ten minutes; an older version never takes the place of a newer one, wherever it comes from */
+const older=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number),i=x.findIndex((n,k)=>n!==y[k]);return i>=0&&x[i]<(y[i]||0)};
+const take=(repo,r)=>{if(!found[repo]||!older(r.version,found[repo].version))found[repo]=r};
 if(FILE[sys])new Set(gets.map(g=>g.dataset.repo)).forEach(repo=>{
   const [v,files]=KNOWN[repo]||[],key='release '+repo;if(files?.[sys])found[repo]={version:v,url:'https://github.com/gyorgyreti/'+repo+'/releases/download/v'+v+'/'+files[sys]};
   let kept;try{kept=JSON.parse(sessionStorage.getItem(key))}catch{}
-  if(kept){found[repo]=kept;return}
+  if(kept?.version&&Date.now()-kept.at<6e5){take(repo,kept);return}
   fetch('https://api.github.com/repos/gyorgyreti/'+repo+'/releases?per_page=5').then(a=>a.ok?a.json():[]).then(list=>{
-    for(const r of list){const f=!r.draft&&!r.prerelease&&r.assets.find(x=>FILE[sys].test(x.name));if(f){found[repo]={url:f.browser_download_url,version:r.tag_name.replace(/^v/,'')};try{sessionStorage.setItem(key,JSON.stringify(found[repo]))}catch{}return offer()}}}).catch(()=>{})});
+    for(const r of list){const f=!r.draft&&!r.prerelease&&r.assets.find(x=>FILE[sys].test(x.name));if(f){const now={url:f.browser_download_url,version:r.tag_name.replace(/^v/,''),at:Date.now()};take(repo,now);try{sessionStorage.setItem(key,JSON.stringify(now))}catch{}return offer()}}}).catch(()=>{})});
 addEventListener('language',offer);
 
 const TITLE={hu:document.title,en:document.querySelector('title').dataset.titleEn};
