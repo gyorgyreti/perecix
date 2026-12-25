@@ -16,7 +16,7 @@ const TEXTS = {
 
 /** Runs in the editor's demo page. */
 async function make(T) {
-  const { newDoc, makeFx, STYLES } = await import('/src/editor/doc.ts');
+  const { newDoc, makeFx } = await import('/src/editor/doc.ts');
   const { renderSaved } = await import('/src/editor/render.ts');
   const { toAsset } = await import('/src/editor/state.svelte.ts');
   const { thumbnail } = await import('/src/editor/export.ts');
@@ -46,16 +46,16 @@ async function make(T) {
   doc.shapes = [
     { id: 'a', k: 'cover', mode: 'solid', c: '#141414', ...box2(from - 4, row(4) - 13, from + card + 4, row(4) + 13) },
     { id: 'b', k: 'ellipse', c: paint, w: 3.5 * K, hand: true, ...box2(504, row(1) - 21, 640, row(1) + 21) },
-    { id: 'c', k: 'arrow', c: paint, w: 4 * K, ...box2(T.ask.length > 15 ? 445 : 432, row(1) - 4, 498, row(1)), mid: at(468, row(1) - 10) },
+    { id: 'c', k: 'arrow', c: paint, w: 4 * K, ...box2(T.ask.length > 15 ? 445 : 432, row(1) - 4, 498, row(1)), ends: ['none', 'arrow'], bend: [at(455, row(1) - 26), at(478, row(1) - 14)] },
     { id: 'd', k: 'text', c: paint, t: T.ask, size: 21 * K, ...box2(T.ask.length > 15 ? 226 : 290, row(1) - 14, 0, 0) },
   ];
-  doc.fx = makeFx(STYLES.find(([k]) => k === 'present')[1]); doc.fx.back = { ...doc.fx.back, bg: 6, pad: 44 };
+  doc.fx = makeFx({ round: { on: true, r: 16 }, shadow: { on: true, dist: 14, blur: 22, op: 50 }, back: { on: true, bg: 6, pad: 44 } });
   const assets = new Map([['base', await toAsset(blob)]]);
   const url = (c) => c.toDataURL('image/webp', 0.9);
   const it = items.get('orders');
   Object.assign(it, { doc, assets: new Map([['base', blob]]), w: W * K, h: H * K, name: T.name, title: '', thumb: URL.createObjectURL(await thumbnail(doc, assets)) });
   items.delete('phone'); for (const [k, name] of Object.entries(T.others)) items.get(k).name = name;
-  await ed.refresh(); await ed.open('map'); await ed.open('orders'); ed.tool = 'fx';
+  await ed.refresh(); await ed.open('map'); await ed.open('orders'); ed.tool = 'arrow'; ed.sel = 'c';
   return { before: url(sheet), after: url(renderSaved(doc, assets)) };
 }
 
