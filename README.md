@@ -2,12 +2,12 @@
 
 Brand files of the Perecix app family (working name). Magyarul: [README.hu.md](README.hu.md)
 
-Website: https://perecix.hu/ (`index.html`), design page: https://perecix.hu/design/ (`design/`), apps: `home/`, `safe/`, `notes/` (made by `python3 source/pages.py`; the silent clip at the top of a page is `clip-hu.mp4` and `clip-en.mp4`, and the download button takes the file for the visitor’s machine from the GitHub releases; every claim about another product needs a source there)
+Website: https://perecix.hu/ (`index.html`), design page: https://perecix.hu/design/ (`design/`), apps: `home/`, `safe/`, `notes/`, `capture/` (made by `python3 source/pages.py`; the silent clip at the top of a page is `clip-hu.mp4` and `clip-en.mp4`, and the download button takes the file for the visitor’s machine from the GitHub releases; every claim about another product needs a source there)
 
 | Folder | Content |
 |---|---|
 | `logo/` | the mark and the logo with lettering, for light and dark (`-dark`) backgrounds, transparent |
-| `icon/` | app icons (Perecix, Home, Safe, Notes): rounded, and square for stores that round it themselves |
+| `icon/` | app icons (Perecix, Home, Safe, Notes, Capture): rounded, and square for stores that round it themselves |
 | `animation/` | the logo animation as SVG (plays once) and MP4 (no sound) |
 | `web/` | the logo as an element for any front end, see below |
 | `source/` | the code that draws all of it: `python3 build.py`, with the video: `python3 build.py video` |
@@ -39,7 +39,7 @@ import "./perecix-logo.js";
 
 | Attribute | Value |
 |---|---|
-| `variant` | `logo` (default), `mark`, or an app: `home`, `safe`, `notes` |
+| `variant` | `logo` (default), `mark`, or an app: `home`, `safe`, `notes`, `capture` |
 | `status` | `default` (the dot in its gap), `ok`, `offline`, `loading`, `updating`, `warning`, `error`, `paused`: the dot turns into it |
 | `theme` | `auto` (default, follows the system), `light`, `dark` |
 | `intro` | plays the animation once (`logo` and `mark`); `introend` is sent at its end, `replay()` plays it again |
@@ -54,7 +54,7 @@ import "./perecix-logo.js";
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
 import type { PerecixLogo, PerecixStatus } from "./perecix-logo.js";
 type Props = DetailedHTMLProps<HTMLAttributes<PerecixLogo>, PerecixLogo> & {
-  variant?: "logo" | "mark" | "home" | "safe" | "notes"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
+  variant?: "logo" | "mark" | "home" | "safe" | "notes" | "capture"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
 };
 declare module "react" {
   namespace JSX { interface IntrinsicElements { "perecix-logo": Props } }
@@ -122,9 +122,10 @@ Every app has both a light and a dark theme.
 
 ## The site's pages
 
-`python3 source/pages.py` makes `home/`, `safe/`, `notes/` and the pages under `home/`; `index.html` and `design/index.html` are written by hand, but the bar at the top of every page comes from `source/nav.py`: a new app goes into its list.
+`python3 source/pages.py` makes `home/`, `safe/`, `notes/`, `capture/` and the pages under `home/`; `index.html` and `design/index.html` are written by hand, but the bar at the top of every page comes from `source/nav.py`: a new app goes into its list.
 The device list comes from the Home repository: `python3 source/devices.py ../perecix-home`, then `pages.py`.
 The developer pages and the editor (`home/dev/`) are built from the Home repository, after every Home release: `python3 source/dev_site.py ../perecix-home`.
+The pictures of `capture/` are made by the app's own editor from a made up shop: `node source/capture_pictures.mjs` (its first lines tell how).
 
 ## Open points
 

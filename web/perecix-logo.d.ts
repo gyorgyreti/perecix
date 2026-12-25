@@ -5,7 +5,7 @@ export type PerecixStatus = "default" | "ok" | "offline" | "loading" | "updating
 export interface LogoShape { line: string; whole: string; gap: string[]; dot: [number, number]; status: [number, number] }
 
 export class PerecixLogo extends HTMLElement {
-  variant: "logo" | "mark" | "home" | "safe" | "notes";
+  variant: "logo" | "mark" | "home" | "safe" | "notes" | "capture";
   status: PerecixStatus;
   theme: "auto" | "light" | "dark";
   intro: boolean;

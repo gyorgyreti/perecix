@@ -1,12 +1,13 @@
-"""Makes the pages of the apps (home/, safe/, notes/) from the texts below: python3 source/pages.py"""
+"""Makes the pages of the apps (home/, safe/, notes/, capture/) from the texts below: python3 source/pages.py"""
 import os, re
 import nav
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 
-ORDER = ["safe", "notes", "home"]
+ORDER = ["safe", "notes", "capture", "home"]
 MADE = {"home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
-GET = {"safe": "perecix-safe", "notes": "perecix-notes"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
+GET = {"safe": "perecix-safe", "notes": "perecix-notes", "capture": "perecix-capture"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
+PHONE = ["safe", "notes"]      # these have a version for phones too
 US = "Perecix "
 APPS = {
  "home": dict(
@@ -101,8 +102,40 @@ APPS = {
          (("Stickies", "egyetlen Maced van. Ott van rajta, és lebegni is tud."), ("Stickies", "you have a single Mac. It is already there, and it can float.")),
          (("Google Keep", "iPhone-od van, emlékeztetőt kérsz, vagy másokkal közösen írnátok."), ("Google Keep", "you have an iPhone, want reminders, or write notes together with others."))],
   src=[("Microsoft: Sticky Notes", "https://support.microsoft.com/en-us/windows/apps/stickynotes/get-started-with-sticky-notes"), ("Microsoft: más eszközökön", "https://support.microsoft.com/en-us/windows/apps/stickynotes/see-your-sticky-notes-on-other-devices-and-the-web"), ("Apple: Stickies", "https://support.apple.com/guide/stickies/welcome/mac"), ("Google Keep", "https://support.google.com/keep/answer/2888240"), ("Google Keep: emlékeztetők", "https://support.google.com/keep/answer/3187168"), ("Google Keep: megosztás", "https://support.google.com/keep/answer/6101196")]),
+ "capture": dict(
+  claim=("Megmutatni gyorsabb, mint leírni.", "Showing is faster than explaining."),
+  about=("Lefotózol bármit a képernyődön, rányilazol, és már küldheted is. Ami nem tartozik másra, letakarod. Ami felesleges, kiveszed a közepéből.", "Take a picture of anything on your screen, point an arrow at it, and send it. Cover what is nobody else’s business. Cut the dull part out of the middle."),
+  story=[("default", "Meg kell mutatnod valamit?", "Something to show?"), ("updating", "Kijelölöd, rányilazol, letakarod, ami titkos.", "Select it, add an arrow, cover the secrets."), ("ok", "Másolás, beillesztés. Kész.", "Copy, paste. Done.")],
+  fine=("Windows, macOS 14-től. A Mac az első képnél engedélyt kér, hogy az app láthassa a képernyőt.", "Windows, macOS 14 or newer. At the first picture your Mac asks whether the app may see the screen."),
+  demo=("Ezt látod. Ezt küldöd.", "What you see. What you send.",
+        "Ugyanaz a kép, fél perc különbséggel. Nyíl, bekarikázás, letakart kártyaszám, és két felesleges sor kitépve a közepéből.",
+        "The same picture, half a minute apart. An arrow, a circle, a covered card number, and two dull rows torn out of the middle."),
+  end=("Neked való, ha gyakran írod azt, hogy „nézd, itt”.", "For you, if you often write “look, here”."),
+  why_title=("Amiért ez lesz a kedvenced", "Why it will be your favourite"),
+  why=[(("Megállítja a képernyőt", "Freezes the screen"), ("Amíg kijelölsz, minden mozdulatlan. A lenyíló menü sem csukódik be, mire odaérsz.", "Everything stands still while you select. The open menu won’t close before you get there.")),
+       (("Pontosan ott vágja el", "Cuts exactly there"), ("Nagyító mutatja, hol jársz, a nyilakkal pedig képpontonként igazíthatsz. Egy ablakhoz elég rákattintani.", "A loupe shows where you are, and the arrow keys move the edge pixel by pixel. For a window, one click is enough.")),
+       (("Tépett szél, mintha papír volna", "Torn edges, like paper"), ("Hosszú a kép? Kiveszel belőle egy sávot, és tépett, hullámos vagy egyenes széllel illeszti össze. Rögtön látszik, hogy ott hiányzik valami.", "Is the picture long? Take a band out of it, and it joins the rest with a torn, wavy or straight edge. Everyone sees that something was left out.")),
+       (("Ami letakart, az letakart", "Covered means covered"), ("A teli kitakarás alól a mentett képben semmi nem marad meg. Az eredeti csak nálad van meg. Az elmosás és a mozaik szép, de titokhoz ezt válaszd.", "Nothing of what is under a solid cover stays in the saved picture. Only you have the original. Blur and mosaic look nice, but for secrets choose this one.")),
+       (("Meggondoltad? Átírod.", "Changed your mind? Change it."), ("A nyíl holnap is nyíl. Mentés után is elhúzhatod, átszínezheted vagy kitörölheted.", "Tomorrow the arrow is still an arrow. Move it, recolour it or delete it, even after saving.")),
+       (("Két képből egy", "Two pictures into one"), ("A korábbi képeid ott sorakoznak a szerkesztő alján. Ráhúzod az egyiket a másikra, és egymás mellé kerülnek.", "Your earlier pictures wait at the bottom of the editor. Drag one onto the other and they stand side by side.")),
+       (("Szép is lehet", "It can look good too"), ("Árnyék, keret, lekerekített sarok, színes háttér, telefon- vagy laptopkeret. A bevált beállításaidat elmentheted saját stílusnak.", "Shadow, outline, round corners, a coloured background, a phone or laptop frame. Keep the settings you like as a style of your own.")),
+       (("Nálad marad", "Stays with you"), ("A képeid a gépeden vannak, egy mappában. Nincs fiók, és nem töltjük fel őket sehová.", "Your pictures are on your machine, in a folder. There is no account, and we don’t upload them anywhere."))],
+  asof=("2026. december 25-i", "25 December 2026"),
+  cols=["Snipping Tool (Windows)", "Screenshot (Mac)", "Snagit"],
+  rows=[(("Ár", "Price"), ("Ingyenes", "Free"), [("A Windows része", "Part of Windows"), ("A macOS része", "Part of macOS"), ("Előfizetés, évi 40 euró körül; ingyen kipróbálható", "Subscription, around 40 euros a year; free to try")], {0, 1, 2}),
+        (("Windowson és Macen", "On Windows and Mac"), ("Mindkettőn, ugyanúgy", "On both, the same way"), [("Csak Windowson", "Windows only"), ("Csak Macen", "Mac only"), ("Mindkettőn", "On both")], {0, 3}),
+        (("Teljes weboldal egy képen", "A whole web page in one picture"), ("Chrome-ban, a bővítménnyel", "In Chrome, with the extension"), [("A leírása nem említi", "Its guide does not mention it"), ("A leírása nem említi", "Its guide does not mention it"), ("Igen, görgetve", "Yes, by scrolling")], {0, 3}),
+        (("Sáv kivétele a kép közepéből", "Taking a band out of the middle"), ("Egyenes, tépett vagy hullámos széllel", "With a straight, torn or wavy edge"), [("A leírása nem említi", "Its guide does not mention it"), ("A leírása nem említi", "Its guide does not mention it"), ("Igen, tépett vagy hullámos széllel is", "Yes, with torn or wavy edges too")], {0, 3}),
+        (("Kitakarás", "Hiding details"), ("Teli szín, elmosás, mozaik, kézzel", "Solid colour, blur, mosaic, by hand"), [("Az e-mail-címet és a telefonszámot magától megtalálja", "Finds e-mail addresses and phone numbers by itself"), ("A leírása nem említi", "Its guide does not mention it"), ("Elmosás, és magától is megtalálja, ami érzékeny", "Blur, and it finds sensitive details by itself")], {1, 3}),
+        (("Mentés után is átírható", "Can be changed after saving"), ("Igen", "Yes"), [("A leírása nem említi", "Its guide does not mention it"), ("A rajz mentés után már nem módosítható", "Drawings can’t be changed once saved"), ("Igen, a saját fájlformátumában", "Yes, in its own file format")], {0, 3}),
+        (("Szöveg kimásolása a képből", "Copying text out of a picture"), ("Nincs", "No"), [("Van", "Yes"), ("Van, a Megtekintő appban", "Yes, in the Preview app"), ("Van", "Yes")], {1, 2, 3}),
+        (("Videófelvétel", "Video recording"), ("Még nincs", "Not yet"), [("Van", "Yes"), ("Van", "Yes"), ("Van", "Yes")], {1, 2, 3})],
+  other=[(("Snipping Tool", "csak Windowst használsz, és elég egy gyors kivágás. Már ott van a gépeden, és a szöveget is kimásolja a képből."), ("Snipping Tool", "you only use Windows and a quick snip is enough. It is already on your computer, and it copies the text out of a picture too.")),
+         (("A Mac saját képernyőképe", "egyetlen Maced van, és ritkán rajzolsz a képre. Telepíteni sem kell hozzá semmit."), ("Your Mac’s own screenshot", "you have a single Mac and rarely draw on a picture. There is nothing to install.")),
+         (("Snagit", "videót is felvennél, vagy naponta készítesz útmutatókat, és nem gond az előfizetés. Többet tud nálunk."), ("Snagit", "you record video too, or write guides every day, and don’t mind a subscription. It can do more than we can."))],
+  src=[("Microsoft: Snipping Tool", "https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b"), ("Apple: képernyőkép", "https://support.apple.com/guide/mac-help/mh26782/mac"), ("Apple: rajzolás a képre", "https://support.apple.com/guide/preview/annotate-an-image-prvw1501/mac"), ("Apple: szöveg a képen", "https://support.apple.com/guide/preview/prvw625a5b2c/mac"), ("Snagit: ár", "https://www.techsmith.com/store/snagit"), ("Snagit: funkciók", "https://www.techsmith.com/snagit/features/"), ("Snagit: fájlformátum", "https://www.techsmith.com/learn/tutorials/snagit/file-save-tips/")]),
 }
-SRC_EN = {"ár": "price", "hangvezérlés": "voice control", "magyar mondatok": "Hungarian sentences", "a Siri nyelvei": "Siri languages", "telepítés": "installation", "kérés az átvételre": "request for takeover", "otthoni központ": "home hub", "csomagok": "plans", "vizsgálatok": "audits", "vizsgálat": "audit", "dokumentáció": "documentation", "más eszközökön": "on other devices", "emlékeztetők": "reminders", "megosztás": "sharing", "2FA-kódok": "2FA codes"}
+SRC_EN = {"képernyőkép": "screenshots", "rajzolás a képre": "drawing on a picture", "szöveg a képen": "text in a picture", "funkciók": "features", "fájlformátum": "file format", "ár": "price", "hangvezérlés": "voice control", "magyar mondatok": "Hungarian sentences", "a Siri nyelvei": "Siri languages", "telepítés": "installation", "kérés az átvételre": "request for takeover", "otthoni központ": "home hub", "csomagok": "plans", "vizsgálatok": "audits", "vizsgálat": "audit", "dokumentáció": "documentation", "más eszközökön": "on other devices", "emlékeztetők": "reminders", "megosztás": "sharing", "2FA-kódok": "2FA codes"}
 
 DEMO = {
  "home": '''<div class="demo"><div class="nodes" id="nodes">''' + "".join(f'<button type="button" class="node{" lead" if i == 0 else ""}" aria-pressed="true"><b>{two(h, e)}</b><small></small><i></i></button>' for i, (h, e) in enumerate((("Nappali", "Living room"), ("Padlás", "Attic"), ("Műhely", "Workshop")))) + '''</div><p class="say" id="say" role="status"></p></div>
@@ -112,6 +145,12 @@ const show=()=>{const t=L[root.lang];N.forEach((n,i)=>{n.classList.toggle('off',
 N.forEach((n,i)=>n.onclick=()=>{on[i]=on[i]?0:1;const up=on.filter(Boolean).length;
  if(lead<0||!on[lead]){lead=-1;clearTimeout(timer);if(up>=2){msg='move';timer=setTimeout(()=>{lead=on.findIndex(Boolean);msg='took';show()},1100)}else msg='low'}else msg=up<2?'low':'calm';show()});
 addEventListener('language',show);show()})</script>''',
+ "capture": '<div class="demo pair"><div class="switch">' + "".join(f'<button type="button" aria-pressed="{str(i == 1).lower()}">{two(*t)}</button>' for i, t in enumerate((("Ezt látod", "What you see"), ("Ezt küldöd", "What you send")))) + '</div><div class="pics">'
+   + "".join(f'<div aria-hidden="{str(i == 0).lower()}">' + "".join(f'<img data-{l} src="{name}-{l}.webp" alt="{alt[l]}" width="{w}" height="{h}" loading="lazy">' for l in ("hu", "en")) + "</div>" for i, (name, w, h, alt) in enumerate((
+     ("before", 1800, 1040, {"hu": "Egy mintabolt rendeléseinek listája, benne egy kártyaszám.", "en": "The list of orders of a sample shop, with a card number in it."}),
+     ("after", 1976, 1042, {"hu": "Ugyanaz a lista színes háttéren: egy nyíl és az „Ez miért vár?” felirat egy bekarikázott állapotra mutat, a kártyaszám le van takarva, két sor ki van tépve.", "en": "The same list on a coloured background: an arrow with “Why is this waiting?” points at a circled state, the card number is covered, two rows are torn out."}))))
+   + """</div></div>
+<script>document.querySelectorAll('.pair .switch button').forEach((b,i,all)=>b.onclick=()=>{all.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));document.querySelectorAll('.pair .pics>div').forEach((d,k)=>d.setAttribute('aria-hidden',k!==i))})</script>""",
 }
 
 TALK = [(("Kapcsold le az összes lámpát.", "Turn off all the lights."), ("Kikapcsoltam: Nappali lámpa, Állólámpa és Konyhai lámpa.", "Turned off: Living room lamp, Floor lamp and Kitchen lamp.")),
@@ -137,6 +176,20 @@ MORE_END = {"safe": f'''<section class="block">
   <h3>{two("Ki áll mögötte?", "Who is behind&nbsp;it?")}</h3>
   <dl>
 {"".join(f"    <div><dt>{two(*t)}</dt><dd>{two(*d)}</dd></div>" + chr(10) for t, d in TRAP)}  </dl>
+</section>''',
+ "capture": f'''<section class="block">
+  <h3>{two("Minden eszköz egy ablakban.", "Every tool in one window.")}</h3>
+  <p>{two("Balra, amivel rajzolsz. Jobbra, amitől szép lesz. Alul a korábbi képeid.", "On the left, what you draw with. On the right, what makes it look good. At the bottom, your earlier pictures.")}</p>
+  <div class="demo window">{"".join(f'<img data-{l} src="editor-{l}.webp" alt="{alt}" width="2560" height="1600" loading="lazy">' for l, alt in (("hu", "A Perecix Capture szerkesztője egy mintaképpel."), ("en", "The editor of Perecix Capture with a sample picture.")))}</div>
+</section>
+<section class="block">
+  <h3>{two("Egész weboldal? Egyetlen kép.", "A whole web page? One picture.")}</h3>
+  <p>{two("A Chrome-bővítmény végiggörgeti az oldalt, és egy képpé vagy PDF-fé rakja össze. Egyetlen elemet is kijelölhetsz rajta. Csak azt a lapot látja, amelyiken rákattintasz.", "The Chrome extension scrolls through the page and puts it together as one picture or a PDF. You can pick a single element too. It sees only the tab you click it on.")}</p>
+  <dl class="steps">
+    <div><dt>{two("Töltsd le", "Download it")}</dt><dd>{two('A <a href="https://github.com/gyorgyreti/perecix-capture/releases/latest">kiadások oldalán</a> a perecix-capture-extension kezdetű zip az. Csomagold ki egy mappába, amely ott is marad.', 'On the <a href="https://github.com/gyorgyreti/perecix-capture/releases/latest">releases page</a> it is the zip that starts with perecix-capture-extension. Unpack it into a folder that stays there.')}</dd></div>
+    <div><dt>{two("Nyisd meg a bővítményeket", "Open the extensions")}</dt><dd>{two("Írd a Chrome címsorába: chrome://extensions, és kapcsold be a Fejlesztői módot.", "Type chrome://extensions into Chrome’s address bar, and turn on Developer mode.")}</dd></div>
+    <div><dt>{two("Töltsd be", "Load it")}</dt><dd>{two("Kicsomagolt bővítmény betöltése, majd válaszd ki a mappát. Az új változatot később is így kell feltenni, mert a Chrome áruházában még nincs bent.", "Click Load unpacked and choose the folder. New versions are added the same way, because it is not in the Chrome Web Store yet.")}</dd></div>
+  </dl>
 </section>'''}
 
 
@@ -156,7 +209,7 @@ def phone(root):
         <strong>{k.capitalize()}</strong>
         <p>{two(*for_what[k])}</p>
         <a class="btn" href="https://github.com/gyorgyreti/{GET[k]}/releases/latest"><b>{two("Letöltés", "Download")}<span class="hid">: {k.capitalize()}</span></b><small></small></a>
-      </div>''' for k in GET)
+      </div>''' for k in PHONE)
     return f'''<div class="phone" data-on="phone" hidden>{cards}
     </div>'''
 
@@ -165,7 +218,7 @@ def get(key):
     """The download of the app; for Home, Perecix, which shows how to install it (on a phone: the apps for phones)."""
     own = lambda k, more="": button(GET[k], (k.capitalize() + " letöltése", "Download " + k.capitalize()), APPS[k]["fine"], more)
     if key in GET:
-        return own(key)
+        return own(key, "" if key in PHONE else ' data-for="computer"')
     later = {"home": ("Innen éred el a többi Perecix appot, és itt a Home telepítési útmutatója is. Windows, macOS.", "Your way to the other Perecix apps, and to the guide for installing Home. Windows, macOS.")}[key]
     return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + phone("../")
 
@@ -203,6 +256,7 @@ def page(key, a):
     names = [US + name] + a["cols"]
     ours = ("A mi oszlopunk a mostani változat.", "Our column is the version you can download today.") if key in GET else ("A mi oszlopunk a most készülő változat.", "Our column is the version in the making.")
     filmed = 'class="tile clip"' in tile(key)
+    asof = a.get("asof", ("2026. december 22-i", "22 December 2026"))
     for title, us, others, strong in a["rows"]:      # strong: who is good at this, 0 is us
         rows += f'<tr role="row"><th scope="row" role="rowheader">{two(*title)}</th>' + "".join(
             f'<td role="cell" data-name="{names[i]}" class="{"us " if i == 0 else ""}{"best" if i in strong else ""}">{two(*c)}</td>' for i, c in enumerate([us] + others)) + "</tr>\n"
@@ -256,7 +310,7 @@ def page(key, a):
   <p class="key">{two("Ebben erős.", "Strong at this.")}</p>
   <div class="cmp"><table role="table"><thead role="rowgroup"><tr role="row">{head}</tr></thead><tbody role="rowgroup">
 {rows}</tbody></table></div>
-  <p class="src">{two("Források, 2026. december 22-i állapot:", "Sources, as of 22 December 2026:")} {", ".join(source(*s) for s in a["src"])}. {two("A terméknevek a tulajdonosaikéi.", "Product names belong to their owners.")}</p>
+  <p class="src">{two(f"Források, {asof[0]} állapot:", f"Sources, as of {asof[1]}:")} {", ".join(source(*s) for s in a["src"])}. {two("A terméknevek a tulajdonosaikéi.", "Product names belong to their owners.")}</p>
 </section>
 <section class="block">
   <h3>{two("Őszintén: mikor válassz mást?", "Honestly: when to pick something else")}</h3>

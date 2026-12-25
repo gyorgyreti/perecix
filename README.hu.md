@@ -2,12 +2,12 @@
 
 A Perecix appcsalád (munkanév) arculati fájljai. In English: [README.md](README.md)
 
-Weboldal: https://perecix.hu/ (`index.html`), dizájn oldal: https://perecix.hu/design/ (`design/`), appok: `home/`, `safe/`, `notes/` (a `python3 source/pages.py` készíti; az oldal tetején futó néma mozgókép a `clip-hu.mp4` és a `clip-en.mp4`, a letöltőgomb a látogató gépéhez való fájlt a GitHub kiadásaiból veszi; más termékről csak ott megadott forrással állítunk bármit)
+Weboldal: https://perecix.hu/ (`index.html`), dizájn oldal: https://perecix.hu/design/ (`design/`), appok: `home/`, `safe/`, `notes/`, `capture/` (a `python3 source/pages.py` készíti; az oldal tetején futó néma mozgókép a `clip-hu.mp4` és a `clip-en.mp4`, a letöltőgomb a látogató gépéhez való fájlt a GitHub kiadásaiból veszi; más termékről csak ott megadott forrással állítunk bármit)
 
 | Mappa | Tartalom |
 |---|---|
 | `logo/` | a jel és a feliratos logó, világos és sötét (`-dark`) háttérre, átlátszó |
-| `icon/` | appikonok (Perecix, Home, Safe, Notes): lekerekített, és szögletes azokhoz az áruházakhoz, amelyek maguk kerekítik le |
+| `icon/` | appikonok (Perecix, Home, Safe, Notes, Capture): lekerekített, és szögletes azokhoz az áruházakhoz, amelyek maguk kerekítik le |
 | `animation/` | a logó animációja SVG-ben (egyszer játszódik le) és MP4-ben (hang nélkül) |
 | `web/` | a logó bármely frontendbe beépíthető elemként, lásd lent |
 | `source/` | a kód, amely mindezt megrajzolja: `python3 build.py`, videóval együtt: `python3 build.py video` |
@@ -39,7 +39,7 @@ import "./perecix-logo.js";
 
 | Attribútum | Érték |
 |---|---|
-| `variant` | `logo` (alapérték), `mark` (csak a jel), vagy egy app: `home`, `safe`, `notes` |
+| `variant` | `logo` (alapérték), `mark` (csak a jel), vagy egy app: `home`, `safe`, `notes`, `capture` |
 | `status` | `default` (alapérték, a pont a résben), `ok`, `offline`, `loading`, `updating`, `warning`, `error`, `paused`: a pont átalakul |
 | `theme` | `auto` (alapérték, a rendszert követi), `light`, `dark` |
 | `intro` | egyszer lejátssza az animációt (`logo` és `mark`); a végén `introend` esemény jön, a `replay()` újra lejátssza |
@@ -54,7 +54,7 @@ import "./perecix-logo.js";
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
 import type { PerecixLogo, PerecixStatus } from "./perecix-logo.js";
 type Props = DetailedHTMLProps<HTMLAttributes<PerecixLogo>, PerecixLogo> & {
-  variant?: "logo" | "mark" | "home" | "safe" | "notes"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
+  variant?: "logo" | "mark" | "home" | "safe" | "notes" | "capture"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
 };
 declare module "react" {
   namespace JSX { interface IntrinsicElements { "perecix-logo": Props } }
@@ -121,9 +121,10 @@ Minden appnak van világos és sötét témája.
 
 ## Az oldal lapjai
 
-A `python3 source/pages.py` készíti a `home/`, `safe/`, `notes/` oldalt és a `home/` alatti lapokat; az `index.html` és a `design/index.html` kézzel készül, de minden oldal felső menüje a `source/nav.py`-ból jön: egy új appot annak a listájába kell felvenni.
+A `python3 source/pages.py` készíti a `home/`, `safe/`, `notes/`, `capture/` oldalt és a `home/` alatti lapokat; az `index.html` és a `design/index.html` kézzel készül, de minden oldal felső menüje a `source/nav.py`-ból jön: egy új appot annak a listájába kell felvenni.
 Az eszközlista a Home repójából jön: `python3 source/devices.py ../perecix-home`, aztán `pages.py`.
 A fejlesztői oldal és a szerkesztő (`home/dev/`) a Home repójából épül, minden Home-kiadás után: `python3 source/dev_site.py ../perecix-home`.
+A `capture/` képeit az app saját szerkesztője készíti egy kitalált boltról: `node source/capture_pictures.mjs` (az első sorai leírják, hogyan).
 
 ## Nyitott kérdések
 

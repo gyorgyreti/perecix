@@ -4,6 +4,7 @@ import re
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 APPS = [("safe", "Safe", ("Jelszavak a képernyő szélén", "Passwords at the edge of the screen"), None),
         ("notes", "Notes", ("Cetlik minden ablak felett", "Notes above every window"), None),
+        ("capture", "Capture", ("Képernyőkép, nyíllal és tépett széllel", "Screenshots with arrows and torn edges"), None),
         ("home", "Home", ("Az egész ház egy helyen", "The whole house in one place"), ("Készül", "In the making"))]
 # Every address is in English (George, 2026-12-24); the texts are in both languages.
 HOME = [("", "Áttekintés", "Overview"), ("devices", "Eszközök", "Devices"), ("install", "Telepítés", "Installing"), ("dev", "Fejlesztőknek", "Developers")]

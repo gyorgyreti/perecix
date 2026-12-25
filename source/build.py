@@ -21,8 +21,9 @@ APPS = {   # in a 200 x 200 square: the line with its gap, what closes the gap, 
     "notes": dict(line="M112 52H70a14 14 0 0 0-14 14V132a14 14 0 0 0 14 14H122L144 124V86M144 124H128a6 6 0 0 0-6 6V146",
                   gap=["M112 52H130a14 14 0 0 1 9.9 4.1", "M144 86V66a14 14 0 0 0-4.1-9.9"],
                   whole="M70 52H130a14 14 0 0 1 14 14V124L122 146H70a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14ZM144 124H128a6 6 0 0 0-6 6V146", dot=(138, 58), status=(98, 96)),
+    "capture": dict(line="M72 48V128H152M48 72H102M128 98V152", gap=["M102 72H128", "M128 98V72"], whole="M72 48V128H152M48 72H128V152", dot=(128, 72), status=(100, 100)),
 }
-CENTRE = {"home": (100, 101), "safe": (100, 100), "notes": (100, 99)}   # the middle of the closed shape, without the dot
+CENTRE = {"home": (100, 101), "safe": (100, 100), "notes": (100, 99), "capture": (100, 100)}   # the middle of the closed shape, without the dot
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 
 
