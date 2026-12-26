@@ -107,6 +107,9 @@ APPS = {
   about=("Lefotózol bármit a képernyődön, rányilazol, és már küldheted is. Ami nem tartozik másra, letakarod. Ami felesleges, kiveszed a közepéből. Ha mozog, felveszed videóra, hanggal.", "Take a picture of anything on your screen, point an arrow at it, and send it. Cover what is nobody else’s business. Cut the dull part out of the middle. If it moves, record it as a video, with sound."),
   story=[("default", "Meg kell mutatnod valamit?", "Something to show?"), ("updating", "Kijelölöd, rányilazol, letakarod, ami titkos.", "Select it, add an arrow, cover the secrets."), ("ok", "Másolás, beillesztés. Kész.", "Copy, paste. Done.")],
   fine=("Windows, macOS 14-től. A Mac az első képnél engedélyt kér, hogy az app láthassa a képernyőt, a mikrofonhoz pedig külön is.", "Windows, macOS 14 or newer. At the first picture your Mac asks whether the app may see the screen, and separately for the microphone."),
+  film=("Nézd meg működés közben.", "Watch it at work.",
+        "Két perc az első képtől a videó vágásáig: kijelölés, nyíl, kitakarás, effektek, felvétel, mentés.",
+        "Two minutes from the first picture to cutting a video: selecting, an arrow, covering, effects, recording, saving."),
   demo=("Ezt látod. Ezt küldöd.", "What you see. What you send.",
         "Ugyanaz a kép, fél perc különbséggel. Nyíl, bekarikázás, letakart kártyaszám, és két felesleges sor kitépve a közepéből.",
         "The same picture, half a minute apart. An arrow, a circle, a covered card number, and two dull rows torn out of the middle."),
@@ -244,16 +247,26 @@ def tile(key):
 
 
 def show(key, a):
-    """What the app does, seen: its demo, or its video once <app>/video-hu.mp4 and video-en.mp4 are there; nothing until then."""
+    """What the app does, seen: its demo, or its video once <app>/video-hu.mp4 and video-en.mp4 are there; nothing until then. With texts of its own ("film") the video comes first and the demo stays."""
+    if "film" in a:
+        return film(key, a["film"]) + "\n" + block(a["demo"], DEMO[key])
+    return film(key, a["demo"])
+
+
+def block(text, seen):
+    return f'''<section class="block">
+  <h3>{two(text[0], text[1])}</h3>
+  <p>{two(text[2], text[3])}</p>
+  {seen}
+</section>'''
+
+
+def film(key, text):
     seen = DEMO.get(key)
     if all(os.path.exists(os.path.join(ROOT, key, f"video-{l}.mp4")) for l in ("hu", "en")):
         seen = "\n  ".join(f'<video class="demo" data-{l} src="video-{l}.mp4" poster="video-{l}.jpg" preload="none" playsinline controls></video>' for l in ("hu", "en"))
         seen += "\n  <script>addEventListener('language',()=>document.querySelectorAll('video.demo').forEach(v=>v.pause()))</script>"
-    return f'''<section class="block">
-  <h3>{two(a["demo"][0], a["demo"][1])}</h3>
-  <p>{two(a["demo"][2], a["demo"][3])}</p>
-  {seen}
-</section>''' if seen else ""
+    return block(text, seen) if seen else ""
 
 
 def page(key, a):

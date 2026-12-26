@@ -39,17 +39,13 @@
 <!-- /bar -->
 <main>
 <section class="app">
-  <div class="tile"><perecix-logo variant="capture"></perecix-logo></div>
+  <button type="button" class="tile clip"><video data-hu src="clip-hu.mp4" poster="clip-hu.jpg" width="800" height="800" preload="none" muted loop playsinline></video><video data-en src="clip-en.mp4" poster="clip-en.jpg" width="800" height="800" preload="none" muted loop playsinline></video><span class="hid"><span data-hu>Mozgókép: megállítás, indítás</span><span data-en>Clip: pause, play</span></span></button>
   <div>
     
     <h1>Capture</h1>
     <p><span data-hu>Megmutatni gyorsabb, mint leírni.</span><span data-en>Showing is faster than explaining.</span></p>
     <p class="d"><span data-hu>Lefotózol bármit a képernyődön, rányilazol, és már küldheted is. Ami nem tartozik másra, letakarod. Ami felesleges, kiveszed a közepéből. Ha mozog, felveszed videóra, hanggal.</span><span data-en>Take a picture of anything on your screen, point an arrow at it, and send it. Cover what is nobody else’s business. Cut the dull part out of the middle. If it moves, record it as a video, with sound.</span></p>
-    <ol class="story">
-      <li><button type="button" data-s="default"><span data-hu>Meg kell mutatnod valamit?</span><span data-en>Something to show?</span></button></li>
-      <li><button type="button" data-s="updating"><span data-hu>Kijelölöd, rányilazol, letakarod, ami titkos.</span><span data-en>Select it, add an arrow, cover the secrets.</span></button></li>
-      <li><button type="button" data-s="ok"><span data-hu>Másolás, beillesztés. Kész.</span><span data-en>Copy, paste. Done.</span></button></li>
-    </ol>
+    
     <div class="get" data-repo="perecix-capture" data-for="computer">
       <a class="btn" href="https://github.com/gyorgyreti/perecix-capture/releases/latest"><b><span data-hu>Capture letöltése</span><span data-en>Download Capture</span></b><small></small></a>
       <p><span data-hu>Windows, macOS 14-től. A Mac az első képnél engedélyt kér, hogy az app láthassa a képernyőt, a mikrofonhoz pedig külön is.</span><span data-en>Windows, macOS 14 or newer. At the first picture your Mac asks whether the app may see the screen, and separately for the microphone.</span></p>
@@ -57,6 +53,13 @@
   </div>
 </section>
 
+<section class="block">
+  <h3><span data-hu>Nézd meg működés közben.</span><span data-en>Watch it at work.</span></h3>
+  <p><span data-hu>Két perc az első képtől a videó vágásáig: kijelölés, nyíl, kitakarás, effektek, felvétel, mentés.</span><span data-en>Two minutes from the first picture to cutting a video: selecting, an arrow, covering, effects, recording, saving.</span></p>
+  <video class="demo" data-hu src="video-hu.mp4" poster="video-hu.jpg" preload="none" playsinline controls></video>
+  <video class="demo" data-en src="video-en.mp4" poster="video-en.jpg" preload="none" playsinline controls></video>
+  <script>addEventListener('language',()=>document.querySelectorAll('video.demo').forEach(v=>v.pause()))</script>
+</section>
 <section class="block">
   <h3><span data-hu>Ezt látod. Ezt küldöd.</span><span data-en>What you see. What you send.</span></h3>
   <p><span data-hu>Ugyanaz a kép, fél perc különbséggel. Nyíl, bekarikázás, letakart kártyaszám, és két felesleges sor kitépve a közepéből.</span><span data-en>The same picture, half a minute apart. An arrow, a circle, a covered card number, and two dull rows torn out of the middle.</span></p>
