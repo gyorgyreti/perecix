@@ -110,6 +110,9 @@ APPS = {
   film=("Nézd meg működés közben.", "Watch it at work.",
         "Két perc az első képtől a videó vágásáig: kijelölés, nyíl, kitakarás, effektek, felvétel, mentés.",
         "Two minutes from the first picture to cutting a video: selecting, an arrow, covering, effects, recording, saving."),
+  more=("draw-en", "Rajzolj a videóidra.", "Draw on your videos.",
+        "Nyíl, felirat, keret és kitakarás a kész felvételen, pont addig, ameddig kell. Bő egy perc, angolul.",
+        "An arrow, a text, a frame and a cover on a finished recording, for just as long as you need them. A little over a minute."),
   demo=("Ezt látod. Ezt küldöd.", "What you see. What you send.",
         "Ugyanaz a kép, fél perc különbséggel. Nyíl, bekarikázás, letakart kártyaszám, és két felesleges sor kitépve a közepéből.",
         "The same picture, half a minute apart. An arrow, a circle, a covered card number, and two dull rows torn out of the middle."),
@@ -247,9 +250,10 @@ def tile(key):
 
 
 def show(key, a):
-    """What the app does, seen: its demo, or its video once <app>/video-hu.mp4 and video-en.mp4 are there; nothing until then. With texts of its own ("film") the video comes first and the demo stays."""
+    """What the app does, seen: its demo, or its video once <app>/video-hu.mp4 and video-en.mp4 are there; nothing until then. With texts of its own ("film") the video comes first and the demo stays. "more": one more video after it, the same one in both languages."""
     if "film" in a:
-        return film(key, a["film"]) + "\n" + block(a["demo"], DEMO[key])
+        more = "\n" + block(a["more"][1:], f'<video class="demo" src="{a["more"][0]}.mp4" poster="{a["more"][0]}.jpg" preload="none" playsinline controls></video>') if "more" in a else ""
+        return film(key, a["film"]) + more + "\n" + block(a["demo"], DEMO[key])
     return film(key, a["demo"])
 
 
