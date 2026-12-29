@@ -97,7 +97,7 @@ class Dot {
   #raf = 0; #blobs = [0, 1, 2].map(() => make("path")); #shapes = make("g", {class: "t"}, ...this.#blobs); #now;
   #arc = make("path", {d: "M0 -13A13 13 0 0 1 13 0", class: "r", "stroke-width": 7, "stroke-linecap": "round", pathLength: 1});
   #turn = make("g", {}, this.#arc);
-  #inner = make("g", {}, this.#shapes, this.#turn); #gap = []; #cutout; #line; #app; #rest = [0, 0];
+  #inner = make("g", {}, this.#shapes, this.#turn); #gap = []; #line; #app; #rest = [0, 0];
   /* app: at rest its dot sits in the gap of its line; for a status it goes inside, and the line closes behind it */
   constructor(status, attrs, app) {
     this.g = make("g", {...attrs, part: "dot"}, this.#inner);
@@ -106,14 +106,6 @@ class Dot {
       this.#gap = app.gap.map(d => make("path", {d, class: "l", "stroke-width": 13, pathLength: 1}));
       this.#app = app; this.#line = make("path", {class: "l", "stroke-width": 13});
       this.lines = make("g", {}, this.#line, ...this.#gap);
-      if (app.junction) {
-        // Clear the branch behind hollow and split indicators on any background.
-        const id = "junction" + ++count;
-        this.#cutout = make("circle", {cx: app.status[0], cy: app.status[1], fill: "black"});
-        this.lines.prepend(make("defs", {}, make("mask", {id},
-          make("rect", {width: 200, height: 200, fill: "white"}), this.#cutout)));
-        this.#line.setAttribute("mask", `url(#${id})`);
-      }
     }
     this.to(status, false);
   }
@@ -151,10 +143,9 @@ class Dot {
   #draw(v) {
     this.#now = v;
     let transform = `translate(${f(v.at[0])} ${f(v.at[1])})`;
-    if (this.#cutout) {
+    if (this.#app?.statusScale) {
       const near = 1 - smooth(Math.hypot(...v.at), 0, 40);
-      this.#cutout.setAttribute("r", f(this.#app.junction * near));
-      transform += ` scale(${f(lerp(1, .72, near))})`;
+      transform += ` scale(${f(lerp(1, this.#app.statusScale, near))})`;
     }
     this.#inner.setAttribute("transform", transform);
     for (const g of this.#gap) { g.setAttribute("stroke-dasharray", `${f(v.shut)} 2`); g.setAttribute("opacity", v.shut < .02 || v.shut === 1 ? 0 : 1); }
