@@ -167,7 +167,7 @@ export class PerecixLogo extends Base {
   static between = Dot.between;
   /** One more app's mark: {line, whole, gap: [path, ...], dot: [x, y], status: [x, y]}, drawn in 200 by 200. */
   static add(name, shape) { G.apps[name] = shape; }
-  static has(name) { return Object.hasOwn(G.apps, name); }
+  static has(name) { return name === "app" || Object.hasOwn(G.apps, name); }
   static observedAttributes = ["variant", "status", "intro"];
   #root; #raf = 0; #played = false; #parts; #name; #dot;
 
@@ -188,7 +188,7 @@ export class PerecixLogo extends Base {
   #label() {   // an aria-label given by the app stays
     const now = this.getAttribute("aria-label"), v = this.variant;
     if (now !== null && now !== this.#name) return;
-    this.#name = G.apps[v] ? "Perecix " + v[0].toUpperCase() + v.slice(1) : "Perecix";
+    this.#name = PerecixLogo.has(v) ? "Perecix " + v[0].toUpperCase() + v.slice(1) : "Perecix";
     this.setAttribute("aria-label", this.#name);
   }
   disconnectedCallback() { cancelAnimationFrame(this.#raf); this.#raf = 0; }
@@ -205,7 +205,7 @@ export class PerecixLogo extends Base {
   }
   #look() { const s = this.status; return s === "default" && !G.apps[this.variant] ? "ok" : s; }   // the dot of the logo is the big one
 
-  get variant() { const v = this.getAttribute("variant"); return v === "mark" || Object.hasOwn(G.apps, v) ? v : "logo"; }
+  get variant() { const v = this.getAttribute("variant"); return v === "mark" || PerecixLogo.has(v) ? v : "logo"; }
   set variant(v) { this.#set("variant", v); }
   get status() { const s = this.getAttribute("status"); return STATUS.includes(s) ? s : "default"; }
   set status(v) { this.#set("status", v); }
@@ -245,7 +245,7 @@ export class PerecixLogo extends Base {
     return word;
   }
   #place(t) {
-    if (this.variant === "mark") return "translate(0 0)";
+    if (this.variant === "mark" || this.variant === "app") return "translate(0 0)";
     const s = smooth(t, G.TE - .5, G.TE + .5), k = lerp(.9, G.mark, s);
     return `translate(${f(lerp(310, G.x, s) - 100 * k)} ${f(lerp(150, G.y, s) - 100 * k)}) scale(${k.toFixed(4)})`;
   }

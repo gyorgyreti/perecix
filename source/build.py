@@ -13,6 +13,14 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 INK, GREEN = "#141414", "#1FA971"            # light background
 PAPER, MINT, NIGHT = "#F2F2EF", "#3CCB8B", "#17191C"   # dark background
+DEPLOY_LINE = (
+    "M68 100a15 15 0 1 1-30 0a15 15 0 1 1 30 0Z"
+    "M68 100H91M91 100V78Q91 62 107 62H124"
+    "M91 100V122Q91 138 107 138H124"
+    "M124 138a18 18 0 1 1 36 0a18 18 0 1 1-36 0Z"
+    "M126 54a18 18 0 0 0 25 24"
+)
+DEPLOY_CLOSE = "A18 18 0 1 0 126 54"
 APPS = {   # in a 200 x 200 square: the line with its gap, what closes the gap, the closed line, the dot in the gap, the place of a status
     "home": dict(line="M52 98L100 56L117 71M64 90V146H136V117", gap=["M117 71L148 98", "M136 117V90"], whole="M52 98L100 56L148 98M64 90V146H136V90", dot=(139, 90), status=(100, 118)),
     "safe": dict(line="M76 90V74a24 24 0 0 1 48 0V90H70a14 14 0 0 0-14 14V136a14 14 0 0 0 14 14H130a14 14 0 0 0 14-14V117",
@@ -22,8 +30,10 @@ APPS = {   # in a 200 x 200 square: the line with its gap, what closes the gap, 
                   gap=["M112 52H130a14 14 0 0 1 9.9 4.1", "M144 86V66a14 14 0 0 0-4.1-9.9"],
                   whole="M70 52H130a14 14 0 0 1 14 14V124L122 146H70a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14ZM144 124H128a6 6 0 0 0-6 6V146", dot=(138, 58), status=(98, 96)),
     "capture": dict(line="M72 48V128H152M48 72H102M128 98V152", gap=["M102 72H128", "M128 98V72"], whole="M72 48V128H152M48 72H128V152", dot=(128, 72), status=(100, 100)),
+    "deploy": dict(line=DEPLOY_LINE, gap=["M151 78" + DEPLOY_CLOSE], whole=DEPLOY_LINE + DEPLOY_CLOSE,
+                   dot=(158, 47), status=(62, 54)),
 }
-CENTRE = {"home": (100, 101), "safe": (100, 100), "notes": (100, 99), "capture": (100, 100)}   # the middle of the closed shape, without the dot
+CENTRE = {"home": (100, 101), "safe": (100, 100), "notes": (100, 99), "capture": (100, 100), "deploy": (99, 100)}   # the middle of the closed shape, without the dot
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 
 
@@ -46,12 +56,20 @@ def icon(radius):
             f'<g transform="translate(20 20) scale(.8)">{mark("#FFFFFF", GREEN)}</g></svg>')
 
 
+def app_mark(name, line, point):
+    shape = APPS[name]
+    x, y = shape["dot"]
+    return (f'<path d="{shape["line"]}" fill="none" stroke="{line}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
+            f'<circle cx="{x}" cy="{y}" r="13" fill="{point}"/>')
+
+
 def app(name, radius, scale=1.25):
     """The icon of an app. The closed shape is in the middle of the tile, the dot does not count: it hangs out."""
-    d, (x, y), (cx, cy) = APPS[name]["line"], APPS[name]["dot"], CENTRE[name]
+    if name == "app":
+        return icon(radius)
+    cx, cy = CENTRE[name]
     return (f'<svg {NS} viewBox="0 0 200 200"><rect width="200" height="200" rx="{radius}" fill="{INK}"/>'
-            f'<g transform="translate(100 100) scale({scale}) translate({-cx} {-cy})"><path d="{d}" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<circle cx="{x}" cy="{y}" r="13" fill="{GREEN}"/></g></svg>')
+            f'<g transform="translate(100 100) scale({scale}) translate({-cx} {-cy})">{app_mark(name, "#FFFFFF", GREEN)}</g></svg>')
 
 
 def element():
@@ -109,6 +127,8 @@ if __name__ == "__main__":
     save("logo/perecix-mark-dark.svg", f'<svg {NS} viewBox="0 0 200 200">{mark(PAPER, MINT)}</svg>')
     save("logo/perecix-logo.svg", lockup(INK, GREEN)); save("logo/perecix-logo-dark.svg", lockup(PAPER, MINT))
     save("icon/perecix-icon.svg", icon(46)); save("icon/perecix-icon-square.svg", icon(0))
+    for suffix, line, point in (("", INK, GREEN), ("-dark", PAPER, MINT)):
+        save(f"logo/perecix-deploy{suffix}.svg", f'<svg {NS} viewBox="0 0 200 200">{app_mark("deploy", line, point)}</svg>')
     moving = ending.moving()
     save("animation/perecix-animation.svg", moving)
     for a, b in ((INK, PAPER), ("#FFFFFF", NIGHT), ('"#fff"', f'"{NIGHT}"'), ("#ffffff", NIGHT), (GREEN, MINT), (GREEN.lower(), MINT)):

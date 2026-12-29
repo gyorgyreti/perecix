@@ -7,7 +7,7 @@ Weboldal: https://perecix.hu/ (`index.html`), dizájn oldal: https://perecix.hu/
 | Mappa | Tartalom |
 |---|---|
 | `logo/` | a jel és a feliratos logó, világos és sötét (`-dark`) háttérre, átlátszó |
-| `icon/` | appikonok (Perecix, Home, Safe, Notes, Capture): lekerekített, és szögletes azokhoz az áruházakhoz, amelyek maguk kerekítik le |
+| `icon/` | appikonok (Perecix App, Home, Safe, Notes, Capture, Deploy): lekerekített, és szögletes azokhoz az áruházakhoz, amelyek maguk kerekítik le |
 | `animation/` | a logó animációja SVG-ben (egyszer játszódik le) és MP4-ben (hang nélkül) |
 | `web/` | a logó bármely frontendbe beépíthető elemként, lásd lent |
 | `source/` | a kód, amely mindezt megrajzolja: `python3 build.py`, videóval együtt: `python3 build.py video` |
@@ -39,7 +39,7 @@ import "./perecix-logo.js";
 
 | Attribútum | Érték |
 |---|---|
-| `variant` | `logo` (alapérték), `mark` (csak a jel), vagy egy app: `home`, `safe`, `notes`, `capture` |
+| `variant` | `logo` (alapérték), `mark` (csak a jel), vagy egy app: `app`, `home`, `safe`, `notes`, `capture`, `deploy` |
 | `status` | `default` (alapérték, a pont a résben), `ok`, `offline`, `loading`, `updating`, `warning`, `error`, `paused`: a pont átalakul |
 | `theme` | `auto` (alapérték, a rendszert követi), `light`, `dark` |
 | `intro` | egyszer lejátssza az animációt (`logo` és `mark`); a végén `introend` esemény jön, a `replay()` újra lejátssza |
@@ -54,7 +54,7 @@ import "./perecix-logo.js";
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
 import type { PerecixLogo, PerecixStatus } from "./perecix-logo.js";
 type Props = DetailedHTMLProps<HTMLAttributes<PerecixLogo>, PerecixLogo> & {
-  variant?: "logo" | "mark" | "home" | "safe" | "notes" | "capture"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
+  variant?: "logo" | "mark" | "app" | "home" | "safe" | "notes" | "capture" | "deploy"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
 };
 declare module "react" {
   namespace JSX { interface IntrinsicElements { "perecix-logo": Props } }
@@ -77,7 +77,13 @@ declare module "react" {
 
 ## Logó és appnév
 
-Minden app (Safe, Home, Notes és a későbbiek) ugyanúgy írja ki a nevét: az app jele és a „Perecix Safe” felirat együtt egy
+A **Perecix App** (`variant="app"`) a hivatalos X-jelet (`mark`) használja, önálló alkalmazásnévvel.
+A **Perecix Deploy** (`variant="deploy"`) folyamatábrájának forrása a `source/build.py` fájlban a `DEPLOY_LINE` és az `APPS["deploy"]`.
+A generátor ebből készíti a webkomponenst és az ikonokat. A háttér nélküli jelek a `logo/` mappában
+`perecix-mark.svg` és `perecix-deploy.svg` néven találhatók, sötét háttérhez a `-dark.svg` végű változatot használd.
+A rendszerikonok fájlneve az `icon/` mappában `perecix-icon`, illetve `perecix-deploy` előtaggal kezdődik.
+
+Minden app ugyanúgy írja ki a nevét: az app jele és a „Perecix Safe” felirat együtt egy
 logó. Először a Perecix Safe 0.7.1-ben készült el (`perecix-safe`, `app/src/lib/Logo.svelte`).
 
 - **A jel mögött nincs tábla.** A jel színe a mellette álló névé, csak a pont zöld (`#1FA971`, sötétben `#3CCB8B`).

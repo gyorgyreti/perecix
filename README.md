@@ -7,7 +7,7 @@ Website: https://perecix.hu/ (`index.html`), design page: https://perecix.hu/des
 | Folder | Content |
 |---|---|
 | `logo/` | the mark and the logo with lettering, for light and dark (`-dark`) backgrounds, transparent |
-| `icon/` | app icons (Perecix, Home, Safe, Notes, Capture): rounded, and square for stores that round it themselves |
+| `icon/` | app icons (Perecix App, Home, Safe, Notes, Capture, Deploy): rounded, and square for stores that round it themselves |
 | `animation/` | the logo animation as SVG (plays once) and MP4 (no sound) |
 | `web/` | the logo as an element for any front end, see below |
 | `source/` | the code that draws all of it: `python3 build.py`, with the video: `python3 build.py video` |
@@ -39,7 +39,7 @@ import "./perecix-logo.js";
 
 | Attribute | Value |
 |---|---|
-| `variant` | `logo` (default), `mark`, or an app: `home`, `safe`, `notes`, `capture` |
+| `variant` | `logo` (default), `mark`, or an app: `app`, `home`, `safe`, `notes`, `capture`, `deploy` |
 | `status` | `default` (the dot in its gap), `ok`, `offline`, `loading`, `updating`, `warning`, `error`, `paused`: the dot turns into it |
 | `theme` | `auto` (default, follows the system), `light`, `dark` |
 | `intro` | plays the animation once (`logo` and `mark`); `introend` is sent at its end, `replay()` plays it again |
@@ -54,7 +54,7 @@ import "./perecix-logo.js";
 import type { DetailedHTMLProps, HTMLAttributes } from "react";
 import type { PerecixLogo, PerecixStatus } from "./perecix-logo.js";
 type Props = DetailedHTMLProps<HTMLAttributes<PerecixLogo>, PerecixLogo> & {
-  variant?: "logo" | "mark" | "home" | "safe" | "notes" | "capture"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
+  variant?: "logo" | "mark" | "app" | "home" | "safe" | "notes" | "capture" | "deploy"; status?: PerecixStatus; theme?: "auto" | "light" | "dark"; intro?: boolean | "";
 };
 declare module "react" {
   namespace JSX { interface IntrinsicElements { "perecix-logo": Props } }
@@ -77,7 +77,13 @@ declare module "react" {
 
 ## Logo and app name
 
-Every app (Safe, Home, Notes and the later ones) shows its name the same way: the app's mark and "Perecix Safe" together
+**Perecix App** (`variant="app"`) uses the official X (`mark`) with its own accessible app name.
+The **Perecix Deploy** flowchart (`variant="deploy"`) is defined by `DEPLOY_LINE` and `APPS["deploy"]` in `source/build.py`.
+The generator uses this geometry for both the web component and the icons. The transparent marks in `logo/`
+are `perecix-mark.svg` and `perecix-deploy.svg`. Use the `-dark.svg` files on dark backgrounds.
+System icons in `icon/` use the prefixes `perecix-icon` and `perecix-deploy` respectively.
+
+Every app shows its name the same way: the app's mark and "Perecix Safe" together
 are one logo. First made in Perecix Safe 0.7.1 (`app/src/lib/Logo.svelte` in `perecix-safe`).
 
 - **No tile behind the mark.** The mark has the colour of the name beside it, only the dot is green
