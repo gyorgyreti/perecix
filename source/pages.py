@@ -5,8 +5,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 
 ORDER = ["safe", "notes", "capture", "scripts", "home"]
-MADE = {"scripts": ("Hamarosan", "Coming soon"), "home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
-GET = {"safe": "perecix-safe", "notes": "perecix-notes", "capture": "perecix-capture"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
+MADE = {"home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
+GET = {"safe": "perecix-safe", "notes": "perecix-notes", "capture": "perecix-capture", "scripts": "perecix-scripts"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
 PHONE = ["safe", "notes"]      # these have a version for phones too
 US = "Perecix "
 APPS = {
@@ -148,7 +148,7 @@ APPS = {
   claim=("Add át, ami mindig ugyanaz.", "Hand over what is always the same."),
   about=("Belép, letölt, kattint, kitölt, elment. A gép megcsinálja helyetted, lépésről lépésre, és szól, ha te következel. Ahol gondolkodni kell, átadja az AI-dnak.", "Signing in, downloading, clicking, filling in, saving. Your computer does it for you, step by step, and tells you when it is your turn. Where some thinking is needed, it hands over to your AI."),
   story=[("default", "Megint ugyanaz a tíz kattintás?", "The same ten clicks again?"), ("updating", "Csinálja. Te közben mást csinálsz.", "It is on it. You do something else."), ("ok", "Kész. Csak rá kell nézned.", "Done. Just take a look.")],
-  fine=("Windowsra készül. Amint letölthető, itt lesz a gombja.", "In the making, for Windows. The button will be here as soon as you can download it."),
+  fine=("Windows. Rendszergazdaként fut, ezért indításkor a Windows engedélyt kér.", "Windows. It runs as administrator, so Windows asks for permission when it starts."),
   demo=("Látod, hol tart.", "You see where it is.",
         "Minden script egy kép: mi van kész, mi fut, és kire vár. Itt épp az AI-n a sor.",
         "Every script is a picture: what is done, what is running, and who it waits for. Here it is the AI’s turn."),
@@ -275,8 +275,6 @@ def get(key):
     own = lambda k, more="": button(GET[k], (k.capitalize() + " letöltése", "Download " + k.capitalize()), APPS[k]["fine"], more)
     if key in GET:
         return own(key, "" if key in PHONE else ' data-for="computer"')
-    if key == "scripts":      # until its first installer is out
-        return f'<p class="fine">{two(*APPS[key]["fine"])}</p>'
     later = {"home": ("Innen éred el a többi Perecix appot, és itt a Home telepítési útmutatója is. Windows, macOS.", "Your way to the other Perecix apps, and to the guide for installing Home. Windows, macOS.")}[key]
     return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + phone("../")
 
