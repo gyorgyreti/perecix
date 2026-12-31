@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- made by source/pages.py -->
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-title-en="Perecix Scripts: Hand over what is always the same.">Perecix Scripts: Add át, ami mindig ugyanaz.</title>
+<meta name="description" content="Add át, ami mindig ugyanaz. Belép, letölt, kattint, kitölt, elment. A gép megcsinálja helyetted, lépésről lépésre, és szól, ha te következel. Ahol gondolkodni kell, átadja az AI-dnak.">
+<meta property="og:title" content="Perecix Scripts">
+<meta property="og:description" content="Add át, ami mindig ugyanaz.">
+<meta property="og:image" content="https://perecix.hu/icon/perecix-scripts-512.png">
+<link rel="icon" href="../icon/perecix-scripts.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css?v=355f90db">
+<link rel="stylesheet" href="../bar.css?v=5ff3df96">
+</head>
+<body class="product">
+<!-- bar -->
+<div class="bar">
+<header>
+  <a class="m" data-in href="../" aria-label="Perecix"><perecix-logo variant="mark" aria-hidden="true"></perecix-logo></a>
+  <a class="here" data-in href="../scripts/">Scripts</a>
+  <button type="button" class="open" id="open" aria-expanded="false" aria-controls="menu"><span><span data-hu>Menü</span><span data-en>Menu</span></span><i aria-hidden="true"></i></button>
+  <nav id="menu" aria-label="Perecix">
+    <div class="pick">
+      <button type="button" id="pick" aria-expanded="false" aria-controls="apps-list"><span data-hu>Appok</span><span data-en>Apps</span><svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <ul id="apps-list">
+        <li><a data-in href="../safe/"><span class="ic"><perecix-logo variant="safe" aria-hidden="true"></perecix-logo></span><span><b>Safe</b><small><span data-hu>Jelszavak a képernyő szélén</span><span data-en>Passwords at the edge of the screen</span></small></span></a></li>
+        <li><a data-in href="../notes/"><span class="ic"><perecix-logo variant="notes" aria-hidden="true"></perecix-logo></span><span><b>Notes</b><small><span data-hu>Cetlik minden ablak felett</span><span data-en>Notes above every window</span></small></span></a></li>
+        <li><a data-in href="../capture/"><span class="ic"><perecix-logo variant="capture" aria-hidden="true"></perecix-logo></span><span><b>Capture</b><small><span data-hu>Képernyőkép és videó, nyíllal, vágással</span><span data-en>Screenshots and video, with arrows and cuts</span></small></span></a></li>
+        <li><a data-in href="../scripts/" aria-current="page"><span class="ic"><perecix-logo variant="scripts" aria-hidden="true"></perecix-logo></span><span><b>Scripts</b><em><span data-hu>Hamarosan</span><span data-en>Coming soon</span></em><small><span data-hu>A gép elvégzi, ami mindig ugyanaz</span><span data-en>Your computer does what is always the same</span></small></span></a></li>
+        <li><a data-in href="../home/"><span class="ic"><perecix-logo variant="home" aria-hidden="true"></perecix-logo></span><span><b>Home</b><em><span data-hu>Készül</span><span data-en>In the making</span></em><small><span data-hu>Az egész ház egy helyen</span><span data-en>The whole house in one place</span></small></span></a></li>
+      </ul>
+    </div>
+    <a data-in href="../#why"><span data-hu>Miért Perecix?</span><span data-en>Why Perecix?</span></a>
+    <a data-in href="../design/"><span data-hu>Dizájn</span><span data-en>Design</span></a>
+  </nav>
+  <div class="lang"><button type="button" id="hu" lang="hu" aria-label="Magyar" aria-pressed="true">HU</button><button type="button" id="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+</header>
+</div>
+<!-- /bar -->
+<main>
+<section class="app">
+  <div class="tile"><perecix-logo variant="scripts"></perecix-logo></div>
+  <div>
+    <span class="soon"><span data-hu>Hamarosan</span><span data-en>Coming soon</span></span>
+    <h1>Scripts</h1>
+    <p><span data-hu>Add át, ami mindig ugyanaz.</span><span data-en>Hand over what is always the same.</span></p>
+    <p class="d"><span data-hu>Belép, letölt, kattint, kitölt, elment. A gép megcsinálja helyetted, lépésről lépésre, és szól, ha te következel. Ahol gondolkodni kell, átadja az AI-dnak.</span><span data-en>Signing in, downloading, clicking, filling in, saving. Your computer does it for you, step by step, and tells you when it is your turn. Where some thinking is needed, it hands over to your AI.</span></p>
+    <ol class="story">
+      <li><button type="button" data-s="default"><span data-hu>Megint ugyanaz a tíz kattintás?</span><span data-en>The same ten clicks again?</span></button></li>
+      <li><button type="button" data-s="updating"><span data-hu>Csinálja. Te közben mást csinálsz.</span><span data-en>It is on it. You do something else.</span></button></li>
+      <li><button type="button" data-s="ok"><span data-hu>Kész. Csak rá kell nézned.</span><span data-en>Done. Just take a look.</span></button></li>
+    </ol>
+    <p class="fine"><span data-hu>Windowsra készül. Amint letölthető, itt lesz a gombja.</span><span data-en>In the making, for Windows. The button will be here as soon as you can download it.</span></p>
+  </div>
+</section>
+
+<section class="block">
+  <h3><span data-hu>Látod, hol tart.</span><span data-en>You see where it is.</span></h3>
+  <p><span data-hu>Minden script egy kép: mi van kész, mi fut, és kire vár. Itt épp az AI-n a sor.</span><span data-en>Every script is a picture: what is done, what is running, and who it waits for. Here it is the AI’s turn.</span></p>
+  <div class="demo window"><img data-hu src="run-hu.webp" alt="Egy futás képe a Perecix Scriptsben: két lépés kész, az AI következik." width="2560" height="1600" loading="lazy"><img data-en src="run-en.webp" alt="A run in Perecix Scripts: two steps are done, and it is the AI’s turn." width="2560" height="1600" loading="lazy"></div>
+</section>
+<section class="block">
+  <h3><span data-hu>Amiért megéri</span><span data-en>Why it is worth it</span></h3>
+  <dl>
+    <div><dt><span data-hu>A gép nem unja meg</span><span data-en>Computers don’t get bored</span></dt><dd><span data-hu>Programot indít, ablakban kattint, mezőt tölt ki, webes szolgáltatást hív. Századszorra is ugyanúgy.</span><span data-en>It starts programs, clicks in windows, fills in fields, calls web services. The hundredth time just like the first.</span></dd></div>
+    <div><dt><span data-hu>Nem az AI csinál mindent</span><span data-en>The AI doesn’t do everything</span></dt><dd><span data-hu>Ami mindig ugyanúgy megy, az script. Gyors, és nem fogyaszt AI-keretet. Az AI csak azt kapja, amihez ész kell.</span><span data-en>What always goes the same way is a script. It is quick, and uses none of your AI allowance. The AI gets only what needs a mind.</span></dd></div>
+    <div><dt><span data-hu>Te is lehetsz egy lépés</span><span data-en>You can be a step too</span></dt><dd><span data-hu>Átnézed, megnyomod, hogy mehet, és folytatja onnan, ahol megállt.</span><span data-en>You read it through, press go, and it carries on from where it stopped.</span></dd></div>
+    <div><dt><span data-hu>Hiba? Nem kezdi elölről.</span><span data-en>An error? It doesn’t start over.</span></dt><dd><span data-hu>A hibás lépést újrapróbálhatod, befejezheted te, vagy átadhatod az AI-nak. A többi megmarad.</span><span data-en>Try the failed step again, finish it yourself, or give it to the AI. The rest is kept.</span></dd></div>
+    <div><dt><span data-hu>A jelszavad a Safe-ben marad</span><span data-en>Your password stays in Safe</span></dt><dd><span data-hu>A script a Perecix Safe másolás gombját nyomja meg, és beilleszt. A jelszó nem kerül a naplóba, és az AI sem kapja meg.</span><span data-en>The script presses the copy button of Perecix Safe, and pastes. The password does not go into the log, and the AI never gets it.</span></dd></div>
+    <div><dt><span data-hu>Az AI-d is elindíthatja</span><span data-en>Your AI can start it</span></dt><dd><span data-hu>Claude Code, Codex vagy más, MCP-t ismerő program. Csak azt a scriptet, amelyiknél megengedted.</span><span data-en>Claude Code, Codex, or any other program that knows MCP. Only the scripts you have allowed.</span></dd></div>
+    <div><dt><span data-hu>Űrlap magától</span><span data-en>Forms by themselves</span></dt><dd><span data-hu>Ha egy scriptnek adat kell, űrlapot kapsz hozzá. Szól, ha valami kimaradt vagy hibás.</span><span data-en>If a script needs something from you, you get a form. It tells you if anything is missing or wrong.</span></dd></div>
+    <div><dt><span data-hu>Egy gomb mindent megállít</span><span data-en>One shortcut stops it all</span></dt><dd><span data-hu>Ctrl+Alt+Esc, és minden leáll, azzal együtt, amit elindított.</span><span data-en>Ctrl+Alt+Esc, and everything stops, along with whatever it has started.</span></dd></div>
+    <div><dt><span data-hu>Nálad marad</span><span data-en>Stays with you</span></dt><dd><span data-hu>Nincs fiók, nincs felhő. A scriptjeid a saját mappádban vannak, sima fájlokként.</span><span data-en>No account, no cloud. Your scripts are plain files in a folder of your own.</span></dd></div>
+  </dl>
+</section>
+<section class="block">
+  <h3><span data-hu>Semmi nem fut a tudtod nélkül.</span><span data-en>Nothing runs behind your back.</span></h3>
+  <p><span data-hu>A scriptek rendszergazdaként futnak, hogy bármelyik ablakban dolgozhassanak. Ezért minden új és minden megváltozott script megáll nálad: látod, mi változott, és mihez nyúlna. Jóváhagyni csak te tudsz, az AI nem.</span><span data-en>Scripts run as administrator, so that they can work in any window. That is why every new and every changed script stops at you: you see what has changed, and what it would touch. Only you can approve it. An AI can’t.</span></p>
+  <div class="demo window"><img data-hu src="approve-hu.webp" alt="Egy módosított script jóváhagyása: zöld és piros sorok, mellette, hogy mit használ." width="2560" height="1600" loading="lazy"><img data-en src="approve-en.webp" alt="Approving a changed script: green and red lines, and beside them what it uses." width="2560" height="1600" loading="lazy"></div>
+</section>
+<section class="block">
+  <h3><span data-hu>Nézd meg a többiek mellett.</span><span data-en>See it next to the others.</span></h3>
+  <p><span data-hu>Nem szépítünk. A pont azé, aki az adott sorban erős, akkor is, ha nem mi vagyunk azok. A mi oszlopunk a most készülő változat.</span><span data-en>No sugar-coating. The dot goes to whoever is strong in that row, even when it isn’t us. Our column is the version in the making.</span></p>
+  <p class="key"><span data-hu>Ebben erős.</span><span data-en>Strong at this.</span></p>
+  <div class="cmp"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span hidden>-</span></th><th scope="col" role="columnheader" class="us">Perecix Scripts</th><th scope="col" role="columnheader">Power Automate for desktop</th><th scope="col" role="columnheader">AutoHotkey</th></tr></thead><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Ár</span><span data-en>Price</span></th><td role="cell" data-name="Perecix Scripts" class="us best"><span data-hu>Ingyenes</span><span data-en>Free</span></td><td role="cell" data-name="Power Automate for desktop" class="best"><span data-hu>Saját gépen futtatva ingyenes; a Premium havi 15 dollár</span><span data-en>Free for running on your own computer; Premium is 15 dollars a month</span></td><td role="cell" data-name="AutoHotkey" class="best"><span data-hu>Ingyenes</span><span data-en>Free</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Fiók nélkül</span><span data-en>Without an account</span></th><td role="cell" data-name="Perecix Scripts" class="us best"><span data-hu>Igen</span><span data-en>Yes</span></td><td role="cell" data-name="Power Automate for desktop" class=""><span data-hu>Nem, be kell lépni</span><span data-en>No, you have to sign in</span></td><td role="cell" data-name="AutoHotkey" class="best"><span data-hu>A leírása nem kér fiókot</span><span data-en>Its guide asks for none</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Így készül</span><span data-en>How you make one</span></th><td role="cell" data-name="Perecix Scripts" class="us best"><span data-hu>Rövid Python-fájl. Megírod, vagy megíratod az AI-ddal.</span><span data-en>A short Python file. Write it, or have your AI write it.</span></td><td role="cell" data-name="Power Automate for desktop" class="best"><span data-hu>Lépésekből rakod össze</span><span data-en>You put it together from steps</span></td><td role="cell" data-name="AutoHotkey" class=""><span data-hu>Saját scriptnyelven írod</span><span data-en>You write it in its own language</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Felveszi, amit kattintasz</span><span data-en>Records your clicks</span></th><td role="cell" data-name="Perecix Scripts" class="us "><span data-hu>Nincs</span><span data-en>No</span></td><td role="cell" data-name="Power Automate for desktop" class="best"><span data-hu>Van</span><span data-en>Yes</span></td><td role="cell" data-name="AutoHotkey" class=""><span data-hu>A leírása nem említi</span><span data-en>Its guide does not mention it</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>AI</span><span data-en>AI</span></th><td role="cell" data-name="Perecix Scripts" class="us best"><span data-hu>A sajátod, MCP-n: indít, és elvégzi a maga lépését</span><span data-en>Your own, over MCP: it starts scripts and does its own step</span></td><td role="cell" data-name="Power Automate for desktop" class=""><span data-hu>Copilot segít megírni; csak munkahelyi vagy iskolai fiókkal, angolul</span><span data-en>Copilot helps you write one; only with a work or school account, in English</span></td><td role="cell" data-name="AutoHotkey" class=""><span data-hu>A leírása nem említi</span><span data-en>Its guide does not mention it</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader"><span data-hu>Rendszergazdai ablakok</span><span data-en>Administrator windows</span></th><td role="cell" data-name="Perecix Scripts" class="us best"><span data-hu>Mindig rendszergazdaként fut</span><span data-en>Always runs as administrator</span></td><td role="cell" data-name="Power Automate for desktop" class="best"><span data-hu>Ha rendszergazdaként indítod</span><span data-en>If you start it as administrator</span></td><td role="cell" data-name="AutoHotkey" class="best"><span data-hu>Ha rendszergazdaként vagy külön beállítással indítod</span><span data-en>If you start it as administrator, or with a special setting</span></td></tr>
+</tbody></table></div>
+  <p class="src"><span data-hu>Források, 2026. december 31-i állapot:</span><span data-en>Sources, as of 31 December 2026:</span> <a href="https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing"><span data-hu>Power Automate: árak</span><span data-en>Power Automate: prices</span></a>, <a href="https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types"><span data-hu>Power Automate: csomagok</span><span data-en>Power Automate: plans</span></a>, <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/requirements"><span data-hu>Power Automate: bejelentkezés</span><span data-en>Power Automate: signing in</span></a>, <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/recording-flow"><span data-hu>Power Automate: felvétel</span><span data-en>Power Automate: recording</span></a>, <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/copilot-in-power-automate-for-desktop"><span data-hu>Power Automate: Copilot</span><span data-en>Power Automate: Copilot</span></a>, <a href="https://learn.microsoft.com/en-us/power-automate/desktop-flows/how-to/run-power-automate-elevated-rights"><span data-hu>Power Automate: rendszergazdaként</span><span data-en>Power Automate: as administrator</span></a>, <a href="https://www.autohotkey.com/"><span data-hu>AutoHotkey</span><span data-en>AutoHotkey</span></a>, <a href="https://www.autohotkey.com/docs/v2/"><span data-hu>AutoHotkey: dokumentáció</span><span data-en>AutoHotkey: documentation</span></a>, <a href="https://www.autohotkey.com/docs/v2/FAQ.htm"><span data-hu>AutoHotkey: rendszergazdai ablakok</span><span data-en>AutoHotkey: administrator windows</span></a>. <span data-hu>A terméknevek a tulajdonosaikéi.</span><span data-en>Product names belong to their owners.</span></p>
+</section>
+<section class="block">
+  <h3><span data-hu>Őszintén: mikor válassz mást?</span><span data-en>Honestly: when to pick something else</span></h3>
+  <ul class="other">
+    <li><span data-hu><b>Power Automate for desktop</b>, ha nem akarsz kódot látni, inkább felvennéd, amit kattintasz.</span><span data-en><b>Power Automate for desktop</b> if you would rather not see any code, and record your clicks instead.</span></li>
+    <li><span data-hu><b>AutoHotkey</b>, ha gyorsbillentyűket és szövegrövidítéseket szeretnél, kicsi és régóta bevált eszközzel.</span><span data-en><b>AutoHotkey</b> if you want hotkeys and text shortcuts from a small tool that has proved itself for years.</span></li>
+  </ul>
+</section>
+<section class="next"><div><h3><span data-hu>Neked való, ha hétfőnként ugyanazt kattintod végig.</span><span data-en>For you, if every Monday is the same round of clicks.</span></h3><p class="fine"><span data-hu>Windowsra készül. Amint letölthető, itt lesz a gombja.</span><span data-en>In the making, for Windows. The button will be here as soon as you can download it.</span></p><nav><a data-in href="../safe/">Safe</a><a data-in href="../notes/">Notes</a><a data-in href="../capture/">Capture</a><a data-in href="../home/">Home</a><a data-in href="../">Perecix</a></nav></div></section>
+</main>
+<script type="module" src="../web/perecix-logo.js?v=59396f82"></script>
+<script src="../bar.js?v=63203ae8"></script>
+<script src="../site.js?v=9569c021"></script>
+</body>
+</html>

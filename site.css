@@ -117,6 +117,7 @@ td.best::before{content:"";display:inline-block;width:12px;height:12px;border-ra
 .get p,.hero .get p{font-size:16px;color:var(--soft);margin-top:14px;max-width:34em;line-height:1.5}
 .hero .get p{margin-left:auto;margin-right:auto}
 .end .btn,.next .btn{background:#141414;color:#fff}.end .get p,.next .get p{color:#141414;font-size:17px;line-height:1.5;margin-top:16px}
+.next .fine{color:inherit}
 .next .get{margin-top:34px}.next>div>p{font-size:clamp(20px,2vw,27px);line-height:1.35;margin-top:22px}.next nav{margin-top:56px!important;font-size:clamp(20px,2vw,26px)!important;letter-spacing:-.015em!important}
 dd a{text-decoration-color:var(--dot);text-decoration-thickness:2px;text-underline-offset:4px}
 /* the clip at the top of an app's page */

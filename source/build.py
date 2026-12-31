@@ -30,10 +30,11 @@ APPS = {   # in a 200 x 200 square: the line with its gap, what closes the gap, 
                   gap=["M112 52H130a14 14 0 0 1 9.9 4.1", "M144 86V66a14 14 0 0 0-4.1-9.9"],
                   whole="M70 52H130a14 14 0 0 1 14 14V124L122 146H70a14 14 0 0 1-14-14V66a14 14 0 0 1 14-14ZM144 124H128a6 6 0 0 0-6 6V146", dot=(138, 58), status=(98, 96)),
     "capture": dict(line="M72 48V128H152M48 72H102M128 98V152", gap=["M102 72H128", "M128 98V72"], whole="M72 48V128H152M48 72H128V152", dot=(128, 72), status=(100, 100)),
+    "scripts": dict(line="M84 60.7L66 50V150L150 100L132 89.3", gap=["M84 60.7L108 75", "M132 89.3L108 75"], whole="M66 50V150L150 100Z", dot=(110, 75), status=(94, 100), statusScale=.8),
     "deploy": dict(line=DEPLOY_LINE, gap=["M149.5 74.99" + DEPLOY_CLOSE], whole=DEPLOY_LINE + DEPLOY_CLOSE,
                    dot=(158, 47), status=(120, 100), statusScale=.8),
 }
-CENTRE = {"home": (100, 101), "safe": (100, 100), "notes": (100, 99), "capture": (100, 100), "deploy": (97.5, 100)}   # the middle of the closed shape, without the dot
+CENTRE = {"home": (100, 101), "safe": (100, 100), "notes": (100, 99), "capture": (100, 100), "scripts": (96, 100), "deploy": (97.5, 100)}   # the middle of the closed shape, without the dot
 NS = 'xmlns="http://www.w3.org/2000/svg"'
 
 

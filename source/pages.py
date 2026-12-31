@@ -1,11 +1,11 @@
-"""Makes the pages of the apps (home/, safe/, notes/, capture/) from the texts below: python3 source/pages.py"""
+"""Makes the pages of the apps (home/, safe/, notes/, capture/, scripts/) from the texts below: python3 source/pages.py"""
 import os, re
 import nav
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 two = lambda hu, en: f"<span data-hu>{hu}</span><span data-en>{en}</span>"
 
-ORDER = ["safe", "notes", "capture", "home"]
-MADE = {"home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
+ORDER = ["safe", "notes", "capture", "scripts", "home"]
+MADE = {"scripts": ("Hamarosan", "Coming soon"), "home": ("Utána ez jön", "Up next")}      # what can be downloaded has no such mark
 GET = {"safe": "perecix-safe", "notes": "perecix-notes", "capture": "perecix-capture"}      # the app's repository, once its installers are out; the button offers the one for the visitor's machine
 PHONE = ["safe", "notes"]      # these have a version for phones too
 US = "Perecix "
@@ -144,10 +144,46 @@ APPS = {
          (("A Mac saját képernyőképe", "egyetlen Maced van, és ritkán rajzolsz a képre. Telepíteni sem kell hozzá semmit."), ("Your Mac’s own screenshot", "you have a single Mac and rarely draw on a picture. There is nothing to install.")),
          (("Snagit", "naponta készítesz útmutatókat, és nem gond az előfizetés. Többet tud nálunk."), ("Snagit", "you write guides every day and don’t mind a subscription. It can do more than we can."))],
   src=[("Microsoft: Snipping Tool", "https://support.microsoft.com/en-us/windows/use-snipping-tool-to-capture-screenshots-00246869-1843-655f-f220-97299b865f6b"), ("Apple: képernyőkép", "https://support.apple.com/guide/mac-help/mh26782/mac"), ("Apple: rajzolás a képre", "https://support.apple.com/guide/preview/annotate-an-image-prvw1501/mac"), ("Apple: szöveg a képen", "https://support.apple.com/guide/preview/prvw625a5b2c/mac"), ("Snagit: ár", "https://www.techsmith.com/store/snagit"), ("Snagit: funkciók", "https://www.techsmith.com/snagit/features/"), ("Snagit: fájlformátum", "https://www.techsmith.com/learn/tutorials/snagit/file-save-tips/")]),
+ "scripts": dict(
+  claim=("Add át, ami mindig ugyanaz.", "Hand over what is always the same."),
+  about=("Belép, letölt, kattint, kitölt, elment. A gép megcsinálja helyetted, lépésről lépésre, és szól, ha te következel. Ahol gondolkodni kell, átadja az AI-dnak.", "Signing in, downloading, clicking, filling in, saving. Your computer does it for you, step by step, and tells you when it is your turn. Where some thinking is needed, it hands over to your AI."),
+  story=[("default", "Megint ugyanaz a tíz kattintás?", "The same ten clicks again?"), ("updating", "Csinálja. Te közben mást csinálsz.", "It is on it. You do something else."), ("ok", "Kész. Csak rá kell nézned.", "Done. Just take a look.")],
+  fine=("Windowsra készül. Amint letölthető, itt lesz a gombja.", "In the making, for Windows. The button will be here as soon as you can download it."),
+  demo=("Látod, hol tart.", "You see where it is.",
+        "Minden script egy kép: mi van kész, mi fut, és kire vár. Itt épp az AI-n a sor.",
+        "Every script is a picture: what is done, what is running, and who it waits for. Here it is the AI’s turn."),
+  end=("Neked való, ha hétfőnként ugyanazt kattintod végig.", "For you, if every Monday is the same round of clicks."),
+  why_title=("Amiért megéri", "Why it is worth it"),
+  why=[(("A gép nem unja meg", "Computers don’t get bored"), ("Programot indít, ablakban kattint, mezőt tölt ki, webes szolgáltatást hív. Századszorra is ugyanúgy.", "It starts programs, clicks in windows, fills in fields, calls web services. The hundredth time just like the first.")),
+       (("Nem az AI csinál mindent", "The AI doesn’t do everything"), ("Ami mindig ugyanúgy megy, az script. Gyors, és nem fogyaszt AI-keretet. Az AI csak azt kapja, amihez ész kell.", "What always goes the same way is a script. It is quick, and uses none of your AI allowance. The AI gets only what needs a mind.")),
+       (("Te is lehetsz egy lépés", "You can be a step too"), ("Átnézed, megnyomod, hogy mehet, és folytatja onnan, ahol megállt.", "You read it through, press go, and it carries on from where it stopped.")),
+       (("Hiba? Nem kezdi elölről.", "An error? It doesn’t start over."), ("A hibás lépést újrapróbálhatod, befejezheted te, vagy átadhatod az AI-nak. A többi megmarad.", "Try the failed step again, finish it yourself, or give it to the AI. The rest is kept.")),
+       (("A jelszavad a Safe-ben marad", "Your password stays in Safe"), ("A script a Perecix Safe másolás gombját nyomja meg, és beilleszt. A jelszó nem kerül a naplóba, és az AI sem kapja meg.", "The script presses the copy button of Perecix Safe, and pastes. The password does not go into the log, and the AI never gets it.")),
+       (("Az AI-d is elindíthatja", "Your AI can start it"), ("Claude Code, Codex vagy más, MCP-t ismerő program. Csak azt a scriptet, amelyiknél megengedted.", "Claude Code, Codex, or any other program that knows MCP. Only the scripts you have allowed.")),
+       (("Űrlap magától", "Forms by themselves"), ("Ha egy scriptnek adat kell, űrlapot kapsz hozzá. Szól, ha valami kimaradt vagy hibás.", "If a script needs something from you, you get a form. It tells you if anything is missing or wrong.")),
+       (("Egy gomb mindent megállít", "One shortcut stops it all"), ("Ctrl+Alt+Esc, és minden leáll, azzal együtt, amit elindított.", "Ctrl+Alt+Esc, and everything stops, along with whatever it has started.")),
+       (("Nálad marad", "Stays with you"), ("Nincs fiók, nincs felhő. A scriptjeid a saját mappádban vannak, sima fájlokként.", "No account, no cloud. Your scripts are plain files in a folder of your own."))],
+  asof=("2026. december 31-i", "31 December 2026"),
+  cols=["Power Automate for desktop", "AutoHotkey"],
+  rows=[(("Ár", "Price"), ("Ingyenes", "Free"), [("Saját gépen futtatva ingyenes; a Premium havi 15 dollár", "Free for running on your own computer; Premium is 15 dollars a month"), ("Ingyenes", "Free")], {0, 1, 2}),
+        (("Fiók nélkül", "Without an account"), ("Igen", "Yes"), [("Nem, be kell lépni", "No, you have to sign in"), ("A leírása nem kér fiókot", "Its guide asks for none")], {0, 2}),
+        (("Így készül", "How you make one"), ("Rövid Python-fájl. Megírod, vagy megíratod az AI-ddal.", "A short Python file. Write it, or have your AI write it."), [("Lépésekből rakod össze", "You put it together from steps"), ("Saját scriptnyelven írod", "You write it in its own language")], {0, 1}),
+        (("Felveszi, amit kattintasz", "Records your clicks"), ("Nincs", "No"), [("Van", "Yes"), ("A leírása nem említi", "Its guide does not mention it")], {1}),
+        (("AI", "AI"), ("A sajátod, MCP-n: indít, és elvégzi a maga lépését", "Your own, over MCP: it starts scripts and does its own step"), [("Copilot segít megírni; csak munkahelyi vagy iskolai fiókkal, angolul", "Copilot helps you write one; only with a work or school account, in English"), ("A leírása nem említi", "Its guide does not mention it")], {0}),
+        (("Rendszergazdai ablakok", "Administrator windows"), ("Mindig rendszergazdaként fut", "Always runs as administrator"), [("Ha rendszergazdaként indítod", "If you start it as administrator"), ("Ha rendszergazdaként vagy külön beállítással indítod", "If you start it as administrator, or with a special setting")], {0, 1, 2})],
+  other=[(("Power Automate for desktop", "nem akarsz kódot látni, inkább felvennéd, amit kattintasz."), ("Power Automate for desktop", "you would rather not see any code, and record your clicks instead.")),
+         (("AutoHotkey", "gyorsbillentyűket és szövegrövidítéseket szeretnél, kicsi és régóta bevált eszközzel."), ("AutoHotkey", "you want hotkeys and text shortcuts from a small tool that has proved itself for years."))],
+  src=[("Power Automate: árak", "https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing"), ("Power Automate: csomagok", "https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types"), ("Power Automate: bejelentkezés", "https://learn.microsoft.com/en-us/power-automate/desktop-flows/requirements"), ("Power Automate: felvétel", "https://learn.microsoft.com/en-us/power-automate/desktop-flows/recording-flow"), ("Power Automate: Copilot", "https://learn.microsoft.com/en-us/power-automate/desktop-flows/copilot-in-power-automate-for-desktop"), ("Power Automate: rendszergazdaként", "https://learn.microsoft.com/en-us/power-automate/desktop-flows/how-to/run-power-automate-elevated-rights"), ("AutoHotkey", "https://www.autohotkey.com/"), ("AutoHotkey: dokumentáció", "https://www.autohotkey.com/docs/v2/"), ("AutoHotkey: rendszergazdai ablakok", "https://www.autohotkey.com/docs/v2/FAQ.htm")]),
 }
-SRC_EN = {"képernyőkép": "screenshots", "rajzolás a képre": "drawing on a picture", "szöveg a képen": "text in a picture", "funkciók": "features", "fájlformátum": "file format", "ár": "price", "hangvezérlés": "voice control", "magyar mondatok": "Hungarian sentences", "a Siri nyelvei": "Siri languages", "telepítés": "installation", "kérés az átvételre": "request for takeover", "otthoni központ": "home hub", "csomagok": "plans", "vizsgálatok": "audits", "vizsgálat": "audit", "dokumentáció": "documentation", "más eszközökön": "on other devices", "emlékeztetők": "reminders", "megosztás": "sharing", "2FA-kódok": "2FA codes"}
+SRC_EN = {"árak": "prices", "bejelentkezés": "signing in", "felvétel": "recording", "rendszergazdaként": "as administrator", "rendszergazdai ablakok": "administrator windows", "képernyőkép": "screenshots", "rajzolás a képre": "drawing on a picture", "szöveg a képen": "text in a picture", "funkciók": "features", "fájlformátum": "file format", "ár": "price", "hangvezérlés": "voice control", "magyar mondatok": "Hungarian sentences", "a Siri nyelvei": "Siri languages", "telepítés": "installation", "kérés az átvételre": "request for takeover", "otthoni központ": "home hub", "csomagok": "plans", "vizsgálatok": "audits", "vizsgálat": "audit", "dokumentáció": "documentation", "más eszközökön": "on other devices", "emlékeztetők": "reminders", "megosztás": "sharing", "2FA-kódok": "2FA codes"}
+
+def pictures(name, hu, en):
+    """The same window in both languages (scripts/, made by scripts_pictures.py)."""
+    return '<div class="demo window">' + "".join(f'<img data-{l} src="{name}-{l}.webp" alt="{alt}" width="2560" height="1600" loading="lazy">' for l, alt in (("hu", hu), ("en", en))) + "</div>"
+
 
 DEMO = {
+ "scripts": pictures("run", "Egy futás képe a Perecix Scriptsben: két lépés kész, az AI következik.", "A run in Perecix Scripts: two steps are done, and it is the AI’s turn."),
  "home": '''<div class="demo"><div class="nodes" id="nodes">''' + "".join(f'<button type="button" class="node{" lead" if i == 0 else ""}" aria-pressed="true"><b>{two(h, e)}</b><small></small><i></i></button>' for i, (h, e) in enumerate((("Nappali", "Living room"), ("Padlás", "Attic"), ("Műhely", "Workshop")))) + '''</div><p class="say" id="say" role="status"></p></div>
 <script>addEventListener('DOMContentLoaded',()=>{const N=[...$('nodes').children],L={hu:{lead:'Ez most a központ',on:'Készen áll',off:'Kikapcsolva',calm:'Minden a helyén.',move:'Kiesett a központ. A többiek választanak…',took:n=>'A '+n+' átvette. A szabályok, a jelenetek és a család hozzáférése megmaradt.',low:'Egyetlen gép maradt. Átvenni már nincs kinek, kapcsolj vissza egyet.'},en:{lead:'This is the central now',on:'Standing by',off:'Switched off',calm:'Everything in its place.',move:'The central is gone. The others are choosing…',took:n=>'The '+n.toLowerCase()+' took over. Your rules, scenes and the family’s access are all still there.',low:'Only one machine is left. No one can take over, so switch one back on.'}};
 let on=[1,1,1],lead=0,msg='calm',timer;const name=i=>N[i].querySelector('b [data-'+root.lang+']').textContent;
@@ -186,6 +222,11 @@ MORE_END = {"safe": f'''<section class="block">
   <h3>{two("Ki áll mögötte?", "Who is behind&nbsp;it?")}</h3>
   <dl>
 {"".join(f"    <div><dt>{two(*t)}</dt><dd>{two(*d)}</dd></div>" + chr(10) for t, d in TRAP)}  </dl>
+</section>''',
+ "scripts": f'''<section class="block">
+  <h3>{two("Semmi nem fut a tudtod nélkül.", "Nothing runs behind your back.")}</h3>
+  <p>{two("A scriptek rendszergazdaként futnak, hogy bármelyik ablakban dolgozhassanak. Ezért minden új és minden megváltozott script megáll nálad: látod, mi változott, és mihez nyúlna. Jóváhagyni csak te tudsz, az AI nem.", "Scripts run as administrator, so that they can work in any window. That is why every new and every changed script stops at you: you see what has changed, and what it would touch. Only you can approve it. An AI can’t.")}</p>
+  {pictures("approve", "Egy módosított script jóváhagyása: zöld és piros sorok, mellette, hogy mit használ.", "Approving a changed script: green and red lines, and beside them what it uses.")}
 </section>''',
  "capture": f'''<section class="block">
   <h3>{two("Minden eszköz egy ablakban.", "Every tool in one window.")}</h3>
@@ -234,6 +275,8 @@ def get(key):
     own = lambda k, more="": button(GET[k], (k.capitalize() + " letöltése", "Download " + k.capitalize()), APPS[k]["fine"], more)
     if key in GET:
         return own(key, "" if key in PHONE else ' data-for="computer"')
+    if key == "scripts":      # until its first installer is out
+        return f'<p class="fine">{two(*APPS[key]["fine"])}</p>'
     later = {"home": ("Innen éred el a többi Perecix appot, és itt a Home telepítési útmutatója is. Windows, macOS.", "Your way to the other Perecix apps, and to the guide for installing Home. Windows, macOS.")}[key]
     return button("perecix-app", ("Telepítsd a Perecixet", "Install Perecix"), later, ' data-on="computer"') + phone("../")
 
